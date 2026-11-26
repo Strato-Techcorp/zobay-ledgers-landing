@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AnimatedPricingCards from "../AnimatedPricingCards";
+import FeaturesSteps from "../FeaturesSteps";
+import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import { CircularTestimonials } from "@/components/ui/circular-testimonials";
 import { appRoute } from "@/lib/appUrl";
 
@@ -254,8 +256,25 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
   const router = useRouter();
   const [solIndex, setSolIndex] = useState(0);
   const [phone, setPhone] = useState("");
+  const [phoneFocused, setPhoneFocused] = useState(false);
+  const [demoTick, setDemoTick] = useState(0);
   const [pricingPeriod, setPricingPeriod] = useState<"m" | "y">("m");
   const [heroEntered, setHeroEntered] = useState(false);
+
+  useEffect(() => {
+    if (phone || phoneFocused) return;
+    const id = setInterval(() => {
+      setDemoTick((prev) => (prev + 1) % 44);
+    }, 110);
+    return () => clearInterval(id);
+  }, [phone, phoneFocused]);
+
+  const demoPhoneFull = "+91 98765 43210";
+  const showDemoOverlay = !phone && !phoneFocused;
+  const demoCharCount = demoTick < 4 ? 0 : Math.min(demoPhoneFull.length, demoTick - 3);
+  const demoTyped = demoPhoneFull.slice(0, demoCharCount);
+  const showArrow = showDemoOverlay && demoTick >= 20 && demoTick <= 36;
+  const arrowClicking = showDemoOverlay && demoTick >= 27 && demoTick <= 32;
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -405,30 +424,110 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
   return (
     <div className={`home-view ${heroEntered ? "is-entered" : "is-entering"}`}>
       <style dangerouslySetInnerHTML={{ __html: marqueeKeyframes }} />
-      <section className="hero w home-hero">
-        <span
-          className="pill hero-animate-badge"
-          onClick={replayHeroAnimation}
-          style={{ cursor: "pointer" }}
-          title="Click to replay entrance animation"
-        >
-          <i></i>Secure · Fast · No Hidden Fees
-        </span>
-        <h1 className="hero-animate-title">The Modern Way to Bill, Track &amp; Grow Your Business.</h1>
-        <p className="hero-animate-desc">Take control of your sales, purchases, stock and accounts with one simple, GST-ready platform made for Indian businesses.</p>
-        <div className="cta hero-animate-cta">
-          <a className="btn dk" href="/register">Get Started Free</a>
-          <a className="btn lt" href="#how" data-scroll="how">See How It Works</a>
-        </div>
-      </section>
+      <div
+        className="relative w-full overflow-hidden"
+        style={{
+          background: "linear-gradient(135deg, #0b1120 0%, #132043 48%, #1e3a8a 100%)",
+          paddingBottom: "56px",
+        }}
+      >
+        {/* Subtle geometric grid & radial glow accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+            maskImage: "radial-gradient(ellipse 75% 70% at 50% 35%, black 35%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 75% 70% at 50% 35%, black 35%, transparent 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full opacity-35 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, rgba(59,130,246,0.55) 0%, rgba(99,102,241,0.2) 55%, transparent 75%)",
+          }}
+        />
 
-      <div className="w">
+        <section className="hero w home-hero relative z-10" style={{ background: "transparent", paddingBottom: "40px" }}>
+          <span
+            className="pill hero-animate-badge"
+            onClick={replayHeroAnimation}
+            style={{
+              cursor: "pointer",
+              background: "rgba(255,255,255,0.1)",
+              borderColor: "rgba(255,255,255,0.22)",
+              color: "#ffffff",
+            }}
+            title="Click to replay entrance animation"
+          >
+            <i style={{ background: "#34d399" }}></i>Secure · Fast · No Hidden Fees
+          </span>
+          <h1 className="hero-animate-title" style={{ color: "#ffffff" }}>
+            The Modern Way to Bill, Track &amp; Grow Your Business.
+          </h1>
+          <p className="hero-animate-desc" style={{ color: "rgba(255, 255, 255, 0.8)" }}>
+            Take control of your sales, purchases, stock and accounts with one simple, GST-ready platform made for Indian businesses.
+          </p>
+          <div className="cta hero-animate-cta">
+            <a
+              className="btn"
+              href="/register"
+              style={{
+                background: "#ffffff",
+                color: "#0f172a",
+                borderColor: "#ffffff",
+                boxShadow: "0 10px 28px rgba(0, 0, 0, 0.22)",
+              }}
+            >
+              Get Started Free
+            </a>
+            <a
+              className="btn"
+              href="#how"
+              data-scroll="how"
+              style={{
+                background: "rgba(255, 255, 255, 0.1)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.26)",
+                backdropFilter: "blur(8px)",
+              }}
+            >
+              See How It Works
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div className="w relative z-10" style={{ marginTop: "36px" }}>
         <div className="hv hero-animate-cards">
-          <div className="ph a">
+          <div
+            className="ph a group transition-all duration-300 hover:-translate-y-1"
+            style={{
+              border: "1px solid #e6e6ec",
+              boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
+            }}
+          >
             <img src="/images/hero/indian-man-holding-phone.png" alt="Zobay Ledgers Business Owner" />
             <div className="img-overlay" />
-            <div className="mc ov">
-              <div className="row" style={{ border: 0, padding: "0 0 6px" }}>
+            <div
+              className="mc ov"
+              style={{
+                border: "1px solid rgba(255,255,255,0.85)",
+                boxShadow: "0 16px 36px rgba(16, 17, 20, 0.14)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <div className="row" style={{ border: 0, padding: "0 0 8px" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 600, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10b981", display: "inline-block" }} />
+                  Live Collections
+                </span>
+                <span style={{ fontSize: "10px", fontWeight: 600, color: "#15803d" }}>Today</span>
+              </div>
+              <div className="row" style={{ paddingTop: "8px" }}>
                 <b>Sharma Traders</b>
                 <span className="chip">+₹24,500</span>
               </div>
@@ -438,21 +537,58 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               </div>
             </div>
           </div>
-          <div className="sky">
-            <div className="mc">
+
+          <div
+            className="sky transition-all duration-300 hover:-translate-y-1"
+            style={{
+              backgroundImage: 'url("/images/hero/hero-ledger-bg.jpg")',
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              border: "1px solid #e6e6ec",
+              boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
+              position: "relative",
+              overflow: "hidden",
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(145deg, rgba(244, 240, 234, 0.28) 0%, rgba(218, 226, 216, 0.32) 100%)",
+                pointerEvents: "none",
+              }}
+            />
+            <div
+              className="mc"
+              style={{
+                position: "relative",
+                zIndex: 1,
+                border: "1px solid #e6e6ec",
+                boxShadow: "0 20px 46px rgba(0, 0, 0, 0.25)",
+                maxWidth: "340px",
+                padding: "18px",
+              }}
+            >
               <div className="row" style={{ border: 0, padding: 0 }}>
-                <b>Zobay Ledger</b>
-                <span>Today</span>
+                <b style={{ fontSize: "12px" }}>Zobay Ledger</b>
+                <span className="chip">+18.4%</span>
               </div>
-              <span className="big">₹2,48,500</span>
-              <div className="tiles">
+              <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "6px 0 12px" }}>
+                <span className="big" style={{ margin: 0 }}>₹2,48,500</span>
+                <span style={{ fontSize: "10px", color: "#6b7280" }}>This month</span>
+              </div>
+              <div className="tiles" style={{ marginBottom: "12px" }}>
                 <span>Invoice</span>
                 <span>Quote</span>
                 <span>Purchase</span>
                 <span>Reports</span>
               </div>
-              Monthly target
-              <div className="prog"><i></i></div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "#6b7280", marginBottom: "5px" }}>
+                <span>Monthly target</span>
+                <b style={{ color: "#101114" }}>78%</b>
+              </div>
+              <div className="prog"><i style={{ width: "78%" }}></i></div>
             </div>
           </div>
         </div>
@@ -660,40 +796,121 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             Compare all plans
           </a>
         </div>
-      </section><section className="sec w" id="how"><div className="ch"><span className="pill"><i></i>How It Works</span><h2>Get Started in 3 Simple Steps</h2><p>From sign-up to your first invoice in a few minutes.</p></div><div className="g3"><div className="cd st h"><div className="mc"><b>Log in with your mobile</b><div className="row" style={{"border":"1px solid #e6e6ec","borderRadius":"10px","padding":"9px 12px","margin":"10px 0"}}><span>+91 98765 43210</span><span className="chip">Send OTP</span></div><div className="otpm"><i>4</i><i>8</i><i>2</i><i>1</i><i>9</i><i>7</i></div></div><span className="pill"><i></i>Step 1</span><h3>Sign up with your mobile</h3><p>Enter your number and a one-time code. No password needed.</p></div><div className="cd st h"><div className="mc"><b>Set up your business</b><div className="row"><span>Business name</span><b>Sharma Traders</b></div><div className="row"><span>GSTIN</span><b>27ABCDE1234F1Z5</b></div><div className="row"><span>Products added</span><b>24</b></div><span className="chip" style={{"marginTop":"8px","display":"inline-block"}}>Ready</span></div><span className="pill"><i></i>Step 2</span><h3>Add your business</h3><p>Enter your business and GST details, then add your products or import them.</p></div><div className="cd st h"><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div><span className="pill"><i></i>Step 3</span><h3>Create your first invoice</h3><p>Pick a customer, add items and share the invoice by WhatsApp or email.</p></div></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="/register">Get Started Free</a><a className="btn lt" href="#/BookDemo">Book a Demo</a></div></section>
+      </section>
+      <section className="sec w" id="how">
+        <div className="ch">
+          <span className="pill"><i></i>How It Works</span>
+          <h2>Get Started in 3 Simple Steps</h2>
+          <p>From sign-up to your first invoice in a few minutes.</p>
+        </div>
+        <FeaturesSteps />
+      </section>
 
       <section className="sec w">
         <div className="gs">
-          <div className="gc">
-            <span className="pill"><i></i>Get Started</span>
-            <h2>Start billing in under a minute</h2>
-            <p>No password to remember. Enter your mobile number, verify with a one-time code and you are in.</p>
-            <form className="pf" noValidate onSubmit={handlePhoneSubmit}>
-              <input
-                id="mobile-signup-input"
-                type="tel"
-                inputMode="numeric"
-                placeholder="Enter your mobile number"
-                aria-label="Mobile number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-              <button className="btn dk" type="submit">Get Started</button>
+          <div className="gc" style={{ alignItems: "flex-start", textAlign: "left" }}>
+            <h2
+              className="lg:whitespace-nowrap"
+              style={{ fontSize: "clamp(24px, 2.3vw, 32px)", margin: "0 0 10px 0" }}
+            >
+              Start billing in under a minute
+            </h2>
+            <p style={{ margin: 0, maxWidth: "420px" }}>
+              No password to remember. Enter your mobile number, verify with a one-time code and you are in.
+            </p>
+            <form
+              className="pf"
+              noValidate
+              onSubmit={handlePhoneSubmit}
+              style={{ position: "relative", width: "100%", maxWidth: "430px" }}
+            >
+              <div style={{ position: "relative", flex: 1, minWidth: 0, display: "flex", alignItems: "center" }}>
+                <input
+                  id="mobile-signup-input"
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder={showDemoOverlay ? "" : "Enter your mobile number"}
+                  aria-label="Mobile number"
+                  value={phone}
+                  onFocus={() => setPhoneFocused(true)}
+                  onBlur={() => setPhoneFocused(false)}
+                  onChange={(e) => setPhone(e.target.value)}
+                  style={{ width: "100%" }}
+                />
+                {showDemoOverlay && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      right: 0,
+                      pointerEvents: "none",
+                      fontSize: "14px",
+                      color: demoTyped ? "#101114" : "#8a8d95",
+                      fontWeight: demoTyped ? 500 : 400,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                    }}
+                  >
+                    {demoTyped || "Enter your mobile number"}
+                    {demoCharCount > 0 && demoCharCount < demoPhoneFull.length && (
+                      <span
+                        style={{
+                          display: "inline-block",
+                          width: "1.5px",
+                          height: "15px",
+                          background: "#3b6cf6",
+                          marginLeft: "2px",
+                          verticalAlign: "middle",
+                        }}
+                      />
+                    )}
+                  </span>
+                )}
+              </div>
+
+              <button
+                className="btn dk"
+                type="submit"
+                style={{
+                  transform: arrowClicking ? "scale(0.94)" : "scale(1)",
+                  transition: "transform 0.15s ease, background 0.2s ease",
+                }}
+              >
+                Get Started
+              </button>
+
+              {/* Animated cursor arrow that glides to Get Started and clicks */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  right: showArrow ? "34px" : "96px",
+                  bottom: showArrow ? "-8px" : "-22px",
+                  opacity: showArrow ? 1 : 0,
+                  transform: arrowClicking ? "scale(0.85)" : "scale(1)",
+                  transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                  pointerEvents: "none",
+                  zIndex: 20,
+                  filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.18))",
+                }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 3L19 10.5L12.5 12.8L9.8 19.5L5 3Z"
+                    fill="#101114"
+                    stroke="#ffffff"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
             </form>
             <small>Free for 14 days. No credit card needed.</small>
           </div>
           <div className="ph c">
-            <img src="/images/people/mobile-signup.jpg" alt="Start billing with mobile signup" />
+            <img src="/images/people/mobile-billing-card-v2.jpg" alt="Mobile billing and GST invoicing on Zobay Ledgers" />
             <div className="img-overlay" />
-            <div className="mc ov">
-              <div className="row" style={{ border: "0", padding: "0 0 6px" }}>
-                <b>Verify your mobile</b>
-                <span className="chip">OTP sent</span>
-              </div>
-              <div className="otpm">
-                <i>4</i><i>8</i><i>2</i><i>1</i><i>9</i><i>7</i>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -742,7 +959,12 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             ))}
           </div>
         </div>
-      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>News &amp; Blogs</span><h2>Insights to Help You Run a Smarter Business</h2><p>Guides on GST, accounting and growing your business.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST Invoicing Basics Every Shop Owner Should Know</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 Simple Ways to Take Control of Your Cash Flow</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>How to Stop Running Out of Your Best-Selling Items</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See All Blogs</a></div></section><section className="sec w"><div className="cb"><h2>Ready to bill smarter?</h2><p>Join thousands of businesses on Zobay Ledgers. Free for 14 days, no card needed.</p><div className="cta"><a className="btn dk" href="/register">Get Started Free</a><a className="btn wh" href="#/BookDemo">Book a Demo</a></div></div></section>
+      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>News &amp; Blogs</span><h2>Insights to Help You Run a Smarter Business</h2><p>Guides on GST, accounting and growing your business.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST Invoicing Basics Every Shop Owner Should Know</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 Simple Ways to Take Control of Your Cash Flow</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>How to Stop Running Out of Your Best-Selling Items</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See All Blogs</a></div></section><TerracottaCtaBanner
+  heading="Ready to bill smarter?"
+  subHeading="Start in under a minute."
+  description="Join thousands of businesses on Zobay Ledgers. Free for 14 days, no card needed."
+  onNavigate={onNavigate}
+/>
     </div>
   );
 }
