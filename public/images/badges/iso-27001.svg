@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="isoBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="isoShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="isoAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="isoGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <!-- Circular paths for text -->
+    <path id="isoTopArc" d="M 24,80 A 56,56 0 0,1 136,80" />
+    <path id="isoBottomArc" d="M 136,80 A 56,56 0 0,1 24,80" />
+    
+    <filter id="isoDropShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- Outer Shadow & Base Circle -->
+  <circle cx="80" cy="80" r="76" fill="#FFFFFF" filter="url(#isoDropShadow)" />
+  <circle cx="80" cy="80" r="74" fill="url(#isoBgGrad)" />
+
+  <!-- Outer Precision Cog / Star Border Rings -->
+  <circle cx="80" cy="80" r="71" stroke="#334155" stroke-width="1.5" stroke-dasharray="3, 3" />
+  <circle cx="80" cy="80" r="66" stroke="#94A3B8" stroke-width="1" />
+  <circle cx="80" cy="80" r="46" stroke="#334155" stroke-width="1" />
+
+  <!-- Arched Top Text: ISO / IEC 27001 -->
+  <text fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" letter-spacing="2.8">
+    <textPath href="#isoTopArc" startOffset="50%" text-anchor="middle">
+      ISO / IEC 27001
+    </textPath>
+  </text>
+
+  <!-- Arched Bottom Text: INFORMATION SECURITY -->
+  <text fill="#94A3B8" font-size="7.5" font-weight="700" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" letter-spacing="1.8">
+    <textPath href="#isoBottomArc" startOffset="50%" text-anchor="middle">
+      INFORMATION SECURITY
+    </textPath>
+  </text>
+
+  <!-- Left & Right Security Stars -->
+  <polygon points="21,80 23,82 25,80 23,78" fill="url(#isoGoldGrad)" />
+  <polygon points="139,80 141,82 143,80 141,78" fill="url(#isoGoldGrad)" />
+
+  <!-- Center Shield Emblem Base -->
+  <path d="M 80,48 L 102,57 C 102,74 93,89 80,95 C 67,89 58,74 58,57 Z" fill="url(#isoShieldGrad)" stroke="#60A5FA" stroke-width="1.5" />
+  
+  <!-- Inner Shield Highlight -->
+  <path d="M 80,51 L 99,59 C 99,73 91,86 80,92 C 69,86 61,73 61,59 Z" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+
+  <!-- Official ISO Box inside Shield -->
+  <rect x="66" y="60" width="28" height="13" rx="2.5" fill="#FFFFFF" />
+  <text x="80" y="70" text-anchor="middle" fill="#0F172A" font-size="8.5" font-weight="900" font-family="'Inter', Arial, sans-serif" letter-spacing="1">
+    ISO
+  </text>
+
+  <!-- Verified Security Checkmark -->
+  <path d="M 72 79 L 77.5 84.5 L 88.5 74" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- "CERTIFIED" Golden Ribbon Across Center Bottom -->
+  <g transform="translate(0, 8)">
+    <rect x="42" y="93" width="76" height="15" rx="3.5" fill="url(#isoGoldGrad)" stroke="#D97706" stroke-width="0.8" filter="url(#isoDropShadow)" />
+    <!-- Ribbon ends / stitching -->
+    <line x1="45" y1="95" x2="45" y2="106" stroke="#B45309" stroke-width="0.8" stroke-dasharray="1.5,1.5" />
+    <line x1="115" y1="95" x2="115" y2="106" stroke="#B45309" stroke-width="0.8" stroke-dasharray="1.5,1.5" />
+    <text x="80" y="104" text-anchor="middle" fill="#78350F" font-size="8" font-weight="900" font-family="'Inter', -apple-system, sans-serif" letter-spacing="2">
+      CERTIFIED
+    </text>
+  </g>
+</svg>
