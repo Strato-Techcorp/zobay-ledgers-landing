@@ -11,9 +11,9 @@ interface TerracottaCtaBannerProps {
 }
 
 export default function TerracottaCtaBanner({
-  heading = "Ready to simplify your billing?",
-  subHeading = "Start in under a minute.",
-  description = "Start your free 14-day trial. No credit card required.",
+  heading = "Ready to bill smarter?",
+  subHeading = "Start in 60 seconds.",
+  description = "Free for 14 days. No card.",
   onNavigate,
 }: TerracottaCtaBannerProps) {
   return (
@@ -74,7 +74,7 @@ export default function TerracottaCtaBanner({
             </div>
 
             <p className="mt-3 text-[12.5px] text-white/75">
-              Free for 14 days. No credit card needed.
+              Free for 14 days. No card.
             </p>
 
             <div className="mt-5 pt-5 border-t border-white/20 flex items-center gap-3">

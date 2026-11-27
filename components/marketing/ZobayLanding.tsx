@@ -3,8 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "@/app/landing.css";
@@ -66,68 +64,20 @@ export default function ZobayLanding() {
   const [modalData, setModalData] = useState<{ tag?: string; title: string; content: React.ReactNode } | null>(null);
   const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
   const triggerElementRef = useRef<HTMLElement | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
-
-  // Initialize Lenis smooth momentum scrolling
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof ResizeObserver === "undefined") return;
-
-    // Respect user's motion preferences
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.25,
-      infinite: false,
-    });
-
-    lenisRef.current = lenis;
-    (window as any).__lenis = lenis;
-
-    // Sync Lenis scroll events with GSAP ScrollTrigger
-    lenis.on("scroll", () => {
-      try {
-        ScrollTrigger.update();
-      } catch (_) {}
-    });
-
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-      if ((window as any).__lenis === lenis) {
-        delete (window as any).__lenis;
-      }
-    };
-  }, []);
 
   const scrollToPosition = (target: number | HTMLElement | string, offset = 0) => {
     if (typeof window === "undefined") return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset, duration: 1.15 });
-    } else {
-      if (typeof target === "number") {
-        window.scrollTo({ top: target, behavior: "smooth" });
-      } else if (typeof target === "string") {
-        const el = document.getElementById(target.replace(/^#/, ""));
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (target instanceof HTMLElement) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+    if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+      return;
     }
+    const el =
+      typeof target === "string"
+        ? document.getElementById(target.replace(/^#/, ""))
+        : target;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
   const showToast = (msg: string) => {
@@ -168,7 +118,7 @@ export default function ZobayLanding() {
         setTimeout(() => {
           const target = document.getElementById("s-" + sec) || document.getElementById(sec);
           if (target) {
-            scrollToPosition(target, -90);
+            scrollToPosition(target, -116);
           }
         }, 100);
       } else {
@@ -212,7 +162,7 @@ export default function ZobayLanding() {
         setTimeout(() => {
           const target = document.getElementById("s-" + sec) || document.getElementById(sec);
           if (target) {
-            scrollToPosition(target, -90);
+            scrollToPosition(target, -116);
           }
         }, 120);
       } else {
@@ -412,7 +362,7 @@ export default function ZobayLanding() {
         if (sId) {
           const section = document.getElementById("s-" + sId);
           if (section) {
-            scrollToPosition(section, -96);
+            scrollToPosition(section, -116);
             history.replaceState(null, "", sdLink.getAttribute("href") || "");
           }
         }
@@ -612,6 +562,11 @@ export default function ZobayLanding() {
                   Company
                 </a>
               </div>
+              <div className="ni mobile-only-login">
+                <a href={appRoute("/login")}>
+                  Log in
+                </a>
+              </div>
             </nav>
 
             <div className="nr">
@@ -622,7 +577,7 @@ export default function ZobayLanding() {
               <button
                 type="button"
                 data-testid="mobile-toggle"
-                className="hb"
+                className={`hb ${mobileMenuOpen ? "open" : ""}`}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="main-nav"

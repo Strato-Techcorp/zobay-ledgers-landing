@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AnimatedPricingCards from "../AnimatedPricingCards";
+import FeaturesBentoGrid from "../FeaturesBentoGrid";
 import FeaturesSteps from "../FeaturesSteps";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import { CircularTestimonials } from "@/components/ui/circular-testimonials";
@@ -349,7 +350,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
     {
       num: "01",
       title: "Retail",
-      desc: "Fast counter billing, live stock and daily sales.",
+      desc: "Bill at the counter in seconds.",
       href: "#/Solutions/retail",
       sec: "retail",
       c: "a",
@@ -360,7 +361,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
     {
       num: "02",
       title: "Wholesale & Distribution",
-      desc: "Party ledgers, bulk quotations and purchase control.",
+      desc: "Know every party's dues.",
       href: "#/Solutions/wholesale",
       sec: "wholesale",
       c: "b",
@@ -371,7 +372,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
     {
       num: "03",
       title: "Manufacturing",
-      desc: "Raw material, finished stock and supplier orders in sync.",
+      desc: "Track raw material to finished goods.",
       href: "#/Solutions/manufacturing",
       sec: "manufacturing",
       c: "d",
@@ -382,7 +383,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
     {
       num: "04",
       title: "Services & Freelancers",
-      desc: "Professional invoices and clear dues tracking.",
+      desc: "Quote, invoice, get paid.",
       href: "#/Solutions/services",
       sec: "services",
       c: "c",
@@ -393,7 +394,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
     {
       num: "05",
       title: "Business Owners",
-      desc: "One clear view of sales, tax and profit.",
+      desc: "Your whole business on one screen.",
       href: "#/Solutions/businessowners",
       sec: "businessowners",
       c: "e",
@@ -424,84 +425,24 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
   return (
     <div className={`home-view ${heroEntered ? "is-entered" : "is-entering"}`}>
       <style dangerouslySetInnerHTML={{ __html: marqueeKeyframes }} />
-      <div
-        className="relative w-full overflow-hidden"
-        style={{
-          background: "linear-gradient(135deg, #0b1120 0%, #132043 48%, #1e3a8a 100%)",
-          paddingBottom: "56px",
-        }}
-      >
-        {/* Subtle geometric grid & radial glow accents */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage: "radial-gradient(ellipse 75% 70% at 50% 35%, black 35%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 75% 70% at 50% 35%, black 35%, transparent 100%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full opacity-35 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, rgba(59,130,246,0.55) 0%, rgba(99,102,241,0.2) 55%, transparent 75%)",
-          }}
-        />
+      <section className="hero w home-hero">
+        <h1 className="hero-animate-title">
+          Bill. Track. Get paid.
+        </h1>
+        <p className="hero-animate-desc">
+          GST invoices, e-way bills, stock and books in one app. Set up in minutes. No accountant needed.
+        </p>
+        <div className="cta hero-animate-cta">
+          <a className="btn dk" href="/register">
+            Get Started Free
+          </a>
+          <a className="btn lt" href="#how" data-scroll="how">
+            See How It Works
+          </a>
+        </div>
+      </section>
 
-        <section className="hero w home-hero relative z-10" style={{ background: "transparent", paddingBottom: "40px" }}>
-          <span
-            className="pill hero-animate-badge"
-            onClick={replayHeroAnimation}
-            style={{
-              cursor: "pointer",
-              background: "rgba(255,255,255,0.1)",
-              borderColor: "rgba(255,255,255,0.22)",
-              color: "#ffffff",
-            }}
-            title="Click to replay entrance animation"
-          >
-            <i style={{ background: "#34d399" }}></i>Secure · Fast · No Hidden Fees
-          </span>
-          <h1 className="hero-animate-title" style={{ color: "#ffffff" }}>
-            The Modern Way to Bill, Track &amp; Grow Your Business.
-          </h1>
-          <p className="hero-animate-desc" style={{ color: "rgba(255, 255, 255, 0.8)" }}>
-            Take control of your sales, purchases, stock and accounts with one simple, GST-ready platform made for Indian businesses.
-          </p>
-          <div className="cta hero-animate-cta">
-            <a
-              className="btn"
-              href="/register"
-              style={{
-                background: "#ffffff",
-                color: "#0f172a",
-                borderColor: "#ffffff",
-                boxShadow: "0 10px 28px rgba(0, 0, 0, 0.22)",
-              }}
-            >
-              Get Started Free
-            </a>
-            <a
-              className="btn"
-              href="#how"
-              data-scroll="how"
-              style={{
-                background: "rgba(255, 255, 255, 0.1)",
-                color: "#ffffff",
-                border: "1px solid rgba(255, 255, 255, 0.26)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              See How It Works
-            </a>
-          </div>
-        </section>
-      </div>
-
-      <div className="w relative z-10" style={{ marginTop: "36px" }}>
+      <div className="w">
         <div className="hv hero-animate-cards">
           <div
             className="ph a group transition-all duration-300 hover:-translate-y-1"
@@ -510,7 +451,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
             }}
           >
-            <img src="/images/hero/indian-man-holding-phone.png" alt="Zobay Ledgers Business Owner" />
+            <img src="/images/hero/business-owner-realistic.jpg" alt="Zobay Ledgers Business Owner" />
             <div className="img-overlay" />
             <div
               className="mc ov"
@@ -571,7 +512,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               }}
             >
               <div className="row" style={{ border: 0, padding: 0 }}>
-                <b style={{ fontSize: "12px" }}>Zobay Ledger</b>
+                <b style={{ fontSize: "12px" }}>Today&apos;s sales</b>
                 <span className="chip">+18.4%</span>
               </div>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "6px 0 12px" }}>
@@ -593,7 +534,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
           </div>
         </div>
 
-        <div className="trust">Trusted by <b>fast growing businesses</b> across India</div>
+        <div className="trust">Run by <b>owners across India</b></div>
         <div className="logos-marquee-wrapper" aria-label="Trusted company logos">
           <div className="logos-marquee-track">
             {/* Set 1 */}
@@ -611,11 +552,20 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             <span className="logos-marquee-item">Singh Agro</span>
           </div>
         </div>
-      </div><section className="sec w" id="features"><div className="ch"><span className="pill"><i></i>Product Features</span><h2>Everything You Need to Run Your Business</h2><p>Bill, buy, track stock and understand your numbers, all in one place.</p></div><div className="g3"><div className="cd" style={{"padding":"22px 22px 26px"}}><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>GST Invoicing</h3><p>Create tax-ready invoices with the right GST on every item.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><div className="ph b"><img src="/images/people/stat-business.jpg" alt="50K+ Businesses" /><div className="img-overlay" /><div className="stat">50K+<small>Businesses billing every day</small></div></div><div className="cd"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Instant Receipts</h3><p>Record payments and share receipts in a few taps.</p><div className="mc" style={{"textAlign":"center"}}><span className="chip">Payment recorded</span><span className="big">₹24,500</span><a className="btn dk sm" href="#/Product/invoicing">Download receipt</a></div></div></div><div style={{"height":"14px"}}></div><div className="g2"><div className="cd"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Smart Inventory</h3><p>Track stock as you sell and buy, with low-stock alerts.</p><div className="mc"><b>Stock levels</b><div className="row"><span>Cotton shirts</span><b>148</b></div><div className="row"><span>Denim jeans</span><b>62</b></div><div className="row"><span>Canvas shoes</span><span className="chip r">Low · 12</span></div></div></div><div className="cd"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><h3>Purchases &amp; Bills</h3><p>RFQs, purchase orders and vendor bills in one flow.</p><div className="mc"><b>Purchase orders</b><div className="row"><span>PO-218 · Patel Hardware</span><span className="chip b">Sent</span></div><div className="row"><span>PO-219 · Iyer Textiles</span><span className="chip">Received</span></div><div className="row"><span>PO-220 · Singh Agro</span><span className="chip r">Overdue</span></div></div></div></div><div className="g2" style={{"margin":"14px 0"}}><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>E-way Bills</h3><p>Prepare transport documents straight from the invoice.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>E-way bill</b><span className="chip">Generated</span></div><div className="row"><span>Consignment value</span><b>₹84,500</b></div><div className="row"><span>Vehicle</span><b>MH 12 AB 1234</b></div><div className="row"><span>Valid till</span><b>25 Nov</b></div></div></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>E-Invoice</h3><p>Generate the IRN and QR code and keep them with each invoice.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>E-invoice INV-1042</b><span className="chip">IRN generated</span></div><div style={{"display":"flex","gap":"12px","alignItems":"center","marginTop":"8px"}}><svg viewBox="0 0 21 21" width="64" height="64" style={{"flex":"none","background":"#fff","border":"1px solid #e6e6ec","borderRadius":"8px","padding":"5px"}}><g fill="#101114"><rect x="0" y="7" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fillRule="evenodd"/></g></svg><div style={{"minWidth":"0"}}><span>IRN</span><br /><b style={{"fontSize":"10px","wordBreak":"break-all"}}>9f3a6c1e…b7d204c1</b><br /><span>Ack no. 112410087431</span></div></div></div></div></div><div className="cd wide"><div><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg></span><h3>Real-Time Business Reports</h3><p>Understand profit, tax and balances without being an accountant.</p><ul style={{"margin":"14px 0 18px"}}><li>Profit &amp; Loss and Balance Sheet</li><li>GST payable and input credit</li><li>Party balances and stock value</li></ul><a className="btn dk" href="#/Product">See all features</a></div><div className="mc">Profit this month<span className="big">₹1,82,400</span><div className="bars"><i style={{"height":"35%"}}></i><i style={{"height":"50%"}}></i><i style={{"height":"42%"}}></i><i className="on" style={{"height":"80%"}}></i><i style={{"height":"58%"}}></i><i style={{"height":"70%"}}></i></div></div></div></section><section className="sec w">
+      </div>
+      <section className="sec w" id="features">
         <div className="ch">
-          <span className="pill"><i></i>Our Solutions</span>
-          <h2>Business Solutions for Every Need</h2>
-          <p>Whether you run a shop, a factory or a practice, Zobay Ledgers adapts to how you work.</p>
+          <span className="pill"><i></i>Product</span>
+          <h2>Everything your business needs. Nothing it doesn&apos;t.</h2>
+          <p>Sell, buy, ship and report from one screen.</p>
+        </div>
+        <FeaturesBentoGrid onNavigate={onNavigate} />
+      </section>
+      <section className="sec w">
+        <div className="ch">
+          <span className="pill"><i></i>Solutions</span>
+          <h2>Built for how you sell.</h2>
+          <p>Shop, factory, firm or freelance. Pick yours.</p>
         </div>
         <div className="ls" id="sol">
           <div>
@@ -682,9 +632,9 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
 
       <section className="sec w">
         <div className="ch">
-          <span className="pill"><i></i>Built on Trust</span>
-          <h2>Your Business Data Deserves Careful Handling</h2>
-          <p>Security, backups and access control are part of every plan.</p>
+          <span className="pill"><i></i>Security</span>
+          <h2>Your data stays yours.</h2>
+          <p>Encrypted. Backed up daily. Visible only to people you invite.</p>
         </div>
         <div className="g4">
           <div className="cd h">
@@ -722,7 +672,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             <div className="security-card-text">
               <h3>ISO 27001</h3>
               <p>
-                ISO 27001 certified information security management. Your contracts and matter data stay confidential and intact.
+                Security audit in progress. Built to keep your business and ledger data confidential and intact.
               </p>
             </div>
           </div>
@@ -733,16 +683,16 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/badges/soc2-aicpa.jpg"
-                alt="AICPA SOC 2 Type II Compliant"
+                alt="SOC 2 Type II Security Controls"
                 width={72}
                 height={72}
                 className="w-[72px] h-[72px] rounded-full object-cover select-none pointer-events-none drop-shadow-sm"
               />
             </div>
             <div className="security-card-text">
-              <h3>SOC 2 Type 2 compliant.</h3>
+              <h3>SOC 2 Type 2</h3>
               <p>
-                Internal controls and data security practices audited against the highest industry standards.
+                Security audit in progress. Internal controls and data protection practices under formal review.
               </p>
             </div>
           </div>
@@ -756,13 +706,13 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               </p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
                 <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#3b82f6", fontWeight: "bold" }}>✓</span> Role-based access for staff and your CA
+                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Role-based access for staff and your CA
                 </li>
                 <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#3b82f6", fontWeight: "bold" }}>✓</span> Activity trail of who did what, and when
+                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Activity trail of who did what, and when
                 </li>
                 <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#3b82f6", fontWeight: "bold" }}>✓</span> Export your data any time
+                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Export your data any time
                 </li>
               </ul>
             </div>
@@ -787,8 +737,8 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
       </section><section className="sec w">
         <div className="ch">
           <span className="pill"><i></i>Pricing</span>
-          <h2>Simple Pricing for Every Business</h2>
-          <p>Choose a plan that fits. Upgrade anytime as you grow.</p>
+          <h2>Pay for what you use. Start free.</h2>
+          <p>14-day trial on paid plans. No card. Cancel anytime.</p>
         </div>
         <AnimatedPricingCards onRegisterClick={() => { window.location.href = appRoute("/register"); }} />
         <div className="cta" style={{"marginTop":"26px"}}>
@@ -799,9 +749,9 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
       </section>
       <section className="sec w" id="how">
         <div className="ch">
-          <span className="pill"><i></i>How It Works</span>
-          <h2>Get Started in 3 Simple Steps</h2>
-          <p>From sign-up to your first invoice in a few minutes.</p>
+          <span className="pill"><i></i>How it works</span>
+          <h2>Live in 3 steps.</h2>
+          <p>Sign-up to first invoice in minutes.</p>
         </div>
         <FeaturesSteps />
       </section>
@@ -813,10 +763,10 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
               className="lg:whitespace-nowrap"
               style={{ fontSize: "clamp(24px, 2.3vw, 32px)", margin: "0 0 10px 0" }}
             >
-              Start billing in under a minute
+              Start billing in 60 seconds.
             </h2>
             <p style={{ margin: 0, maxWidth: "420px" }}>
-              No password to remember. Enter your mobile number, verify with a one-time code and you are in.
+              Mobile number. OTP. You&apos;re in.
             </p>
             <form
               className="pf"
@@ -906,7 +856,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
                 </svg>
               </div>
             </form>
-            <small>Free for 14 days. No credit card needed.</small>
+            <small>Free for 14 days. No card.</small>
           </div>
           <div className="ph c">
             <img src="/images/people/mobile-billing-card-v2.jpg" alt="Mobile billing and GST invoicing on Zobay Ledgers" />
@@ -917,12 +867,12 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
 
       <section className="sec w">
         <div className="ch" style={{ textAlign: "center", marginBottom: "32px" }}>
-          <span className="pill"><i></i>Customer Reviews</span>
+          <span className="pill"><i></i>Reviews</span>
           <h2 style={{ fontSize: "36px", fontWeight: "700", letterSpacing: "-0.03em", color: "#101114" }}>
-            Trusted by Business Owners Across India
+            Owners say it better.
           </h2>
           <p style={{ color: "#6b6f76", fontSize: "16px", maxWidth: "620px", margin: "10px auto 0" }}>
-            Discover why thousands of growing businesses and accountants choose Zobay Ledgers for everyday billing and books.
+            Real words from people who bill with Zobay Ledger.
           </p>
         </div>
 
@@ -959,10 +909,10 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             ))}
           </div>
         </div>
-      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>News &amp; Blogs</span><h2>Insights to Help You Run a Smarter Business</h2><p>Guides on GST, accounting and growing your business.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST Invoicing Basics Every Shop Owner Should Know</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 Simple Ways to Take Control of Your Cash Flow</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>How to Stop Running Out of Your Best-Selling Items</h3><em>Read More →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See All Blogs</a></div></section><TerracottaCtaBanner
+      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner
   heading="Ready to bill smarter?"
-  subHeading="Start in under a minute."
-  description="Join thousands of businesses on Zobay Ledgers. Free for 14 days, no card needed."
+  subHeading="Start in 60 seconds."
+  description="Free for 14 days. No card."
   onNavigate={onNavigate}
 />
     </div>

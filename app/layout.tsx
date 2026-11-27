@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Inter as InterFont } from "next/font/google";
+import { Inter as InterFont, Geist, Outfit, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const instrumentSerifInstrument = Instrument_Serif({subsets:['latin'],weight:['400'],variable:'--font-instrument'});
+
+const outfitOutfit = Outfit({subsets:['latin'],variable:'--font-outfit'});
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const ember = localFont({
   src: [
@@ -40,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${ember.variable} ${emberDisplay.variable} ${inter.variable}`}>
+    <html lang="en" className={cn(ember.variable, emberDisplay.variable, inter.variable, geist.variable, outfitOutfit.variable, instrumentSerifInstrument.variable)}>
       <body>{children}</body>
     </html>
   );

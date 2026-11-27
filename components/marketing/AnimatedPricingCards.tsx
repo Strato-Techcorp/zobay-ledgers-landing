@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import NumberFlow from "@number-flow/react";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 interface AnimatedPricingCardsProps {
   onRegisterClick?: () => void;
@@ -97,7 +97,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               Starter
             </h3>
             <p className="mt-1.5 text-[13px] leading-[1.5] text-[#6b7280]">
-              For solo owners getting started
+              For solo owners.
             </p>
 
             <div className="mt-5 flex items-baseline gap-1.5">
@@ -124,23 +124,23 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
-                <span>Up to 50 invoices a month</span>
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>50 invoices a month</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
-                <span>Quotations and credit notes</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>1 user</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Basic reports</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Quotations and credit notes</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Email support</span>
               </li>
             </ul>
@@ -174,14 +174,13 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
                 <h3 className="text-[20px] font-semibold text-[#101114] tracking-[-0.02em]">
                   Business
                 </h3>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#d1d5db] bg-[#f3f4f6] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-[#101114]">
-                  <Sparkles className="w-3 h-3" />
-                  Recommended
+                <span className="inline-flex items-center rounded-full bg-[#0B7A3E] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-white">
+                  Most popular
                 </span>
               </div>
 
               <p className="mt-1.5 text-[13px] leading-[1.5] text-[#6b7280]">
-                For growing teams that bill daily
+                For teams that bill daily.
               </p>
 
               <div className="mt-5 flex items-baseline gap-1">
@@ -219,28 +218,28 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               </div>
               <ul className="space-y-2.5 text-[13px] text-[#374151]">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                   <span>Unlimited invoices</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                   <span>GST and e-way bills</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                  <span>E-invoice</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                   <span>Inventory and purchases</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
-                  <span>Up to 5 staff users</span>
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                  <span>5 staff users</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                   <span>Full accounting reports</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
-                  <span>Priority support</span>
                 </li>
               </ul>
             </div>
@@ -261,7 +260,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               Enterprise
             </h3>
             <p className="mt-1.5 text-[13px] leading-[1.5] text-[#6b7280]">
-              For multi-branch operations
+              For many businesses.
             </p>
 
             <div className="mt-5 flex items-baseline gap-1">
@@ -295,27 +294,27 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Everything in Business</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
-                <span>Unlimited staff users</span>
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Unlimited users</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Multiple businesses</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Online store</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Custom roles and access</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#101114] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Dedicated manager</span>
               </li>
             </ul>

@@ -20,7 +20,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
           {/* Left Column: Heading, Newsletter Form & Consent */}
           <div className="lg:col-span-6 flex flex-col justify-start">
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15] mb-6 sm:mb-8">
-              Start Billing Smarter<br />Today.
+              Start billing smarter today.
             </h2>
 
             {/* Newsletter Container */}
