@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import PageInteractiveHero from "../PageInteractiveHero";
 
 const DEMO_STEPS = [
   { num: "01", title: "Tell us how you bill.", desc: "Share how your team invoices today." },
@@ -19,15 +20,14 @@ export default function BookDemoHubView({ showToast }: { showToast: (m: string) 
 
   return (
     <div className="bookdemo-hub-view">
-      <section className="hero hero-wide" style={{ backgroundImage: 'url("/images/hero/hero-product.jpg")' }}>
-        <span className="pill"><i></i>Book a demo</span>
-        <h1>See it work on your business.</h1>
-        <p>20 minutes. Live. No slides.</p>
-        <div className="cta">
-          <a className="btn dk" href="/register">Get Started Free</a>
-          <a className="btn lt" href="#/Pricing">Pricing</a>
-        </div>
-      </section>
+      <PageInteractiveHero
+        pill="Book a demo"
+        title="See it work on your business."
+        description="20 minutes. Live. No slides."
+        primaryBtnText="Get Started Free"
+        secondaryBtnText="Pricing"
+        secondaryBtnHref="#/Pricing"
+      />
       <section className="sec w">
         <div className="g2">
           <div>

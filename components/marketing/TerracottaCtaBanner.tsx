@@ -11,102 +11,197 @@ interface TerracottaCtaBannerProps {
 }
 
 export default function TerracottaCtaBanner({
-  heading = "Ready to bill smarter?",
-  subHeading = "Start in 60 seconds.",
-  description = "Free for 14 days. No card.",
+  heading = "Start billing smarter today.",
+  description = "Create GST invoices, e-way bills and e-invoices, track stock and see your profit. One app, built for Indian businesses.",
   onNavigate,
 }: TerracottaCtaBannerProps) {
   return (
-    <section className="sec w">
-      <div
-        className="relative overflow-hidden rounded-[24px] px-7 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16 text-white shadow-[0_20px_50px_rgba(159,62,36,0.22)]"
-        style={{
-          background: "linear-gradient(135deg, #c95b3c 0%, #b5472a 48%, #96371e 100%)",
-        }}
-      >
-        {/* Subtle warm highlight */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, rgba(255,215,190,0.45), transparent 55%)",
-          }}
-        />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Heading & Copy */}
-          <div className="lg:col-span-6">
-            <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
-              {heading}
-              {subHeading && (
-                <span className="block text-white/70 font-semibold mt-1">
-                  {subHeading}
-                </span>
-              )}
-            </h2>
-            <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-white/85 max-w-[460px]">
-              {description}
-            </p>
+    <section className="sec w cta-wall-section" aria-label="Get started with Zobay Ledger">
+      <div className="cta-wall-banner">
+        <div className="cta">
+          <div className="copy">
+            <h1>{heading}</h1>
+            <p>{description}</p>
+            <a className="go" href={appRoute("/register")}>
+              Get Started <i>→</i>
+            </a>
           </div>
 
-          {/* Right: Action Card + Social Proof */}
-          <div className="lg:col-span-6 lg:pl-6">
-            <div className="rounded-[14px] border border-white/25 bg-white/12 backdrop-blur-sm p-1.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <a
-                href={appRoute("/register")}
-                style={{ color: "#101114" }}
-                className="flex-1 rounded-[10px] bg-white hover:bg-neutral-100 font-semibold text-[14px] px-5 py-3 text-center transition-all shadow-sm"
-              >
-                Get Started Free →
-              </a>
-              <a
-                href="#/BookDemo"
-                onClick={(e) => {
-                  if (onNavigate) {
-                    e.preventDefault();
-                    onNavigate("BookDemo");
-                  }
-                }}
-                className="rounded-[10px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-semibold text-[14px] px-5 py-3 text-center transition-all"
-              >
-                Book a Demo
-              </a>
+          <div className="wall" aria-hidden="true">
+            {/* column 1 (moves up) */}
+            <div className="col">
+              <Col1Cards />
+              <Col1Cards />
             </div>
 
-            <p className="mt-3 text-[12.5px] text-white/75">
-              Free for 14 days. No card.
-            </p>
+            {/* column 2 (moves down) */}
+            <div className="col dn">
+              <Col2Cards />
+              <Col2Cards />
+            </div>
 
-            <div className="mt-5 pt-5 border-t border-white/20 flex items-center gap-3">
-              <div className="flex -space-x-2">
-                <img
-                  src="/images/people/team-1.jpg"
-                  alt="Zobay user"
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#b5472a]"
-                />
-                <img
-                  src="/images/people/team-2.jpg"
-                  alt="Zobay user"
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#b5472a]"
-                />
-                <img
-                  src="/images/people/team-3.jpg"
-                  alt="Zobay user"
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#b5472a]"
-                />
-                <img
-                  src="/images/people/team-4.jpg"
-                  alt="Zobay user"
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#b5472a]"
-                />
-              </div>
-              <span className="text-[13px] font-medium text-white/90">
-                <strong className="font-semibold text-white">10,000+</strong> businesses trust Zobay Ledgers
-              </span>
+            {/* column 3 (moves up) */}
+            <div className="col">
+              <Col3Cards />
+              <Col3Cards />
             </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Col1Cards() {
+  return (
+    <>
+      <div className="card">
+        <h4>Choose your plan</h4>
+        <div className="plans">
+          <div>
+            <b>₹0</b>Starter
+          </div>
+          <div className="on">
+            <b>₹499</b>Business
+          </div>
+          <div>
+            <b>₹1,499</b>Enterprise
+          </div>
+        </div>
+        <div className="row" style={{ marginTop: "8px" }}>
+          <span>GST invoices</span>
+          <span className="chip">Included</span>
+        </div>
+        <div className="row">
+          <span>E-way bills</span>
+          <span className="chip">Included</span>
+        </div>
+        <div className="row">
+          <span>E-invoice</span>
+          <span className="chip">Included</span>
+        </div>
+      </div>
+
+      <div className="card login">
+        <div className="g">No password. Just OTP.</div>
+        <div className="f">
+          <h4>Log in</h4>
+          Mobile number
+          <div className="in">+91 98765 43210</div>
+          <div className="bt">Send OTP</div>
+        </div>
+      </div>
+
+      <div className="card">
+        <h4>Stock levels</h4>
+        <div className="row">
+          <span>Cotton shirts</span>
+          <b>148</b>
+        </div>
+        <div className="row">
+          <span>Denim jeans</span>
+          <b>62</b>
+        </div>
+        <div className="row">
+          <span>Canvas shoes</span>
+          <span className="chip r">Low · 12</span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Col2Cards() {
+  return (
+    <>
+      <div className="card chat">
+        <p className="am">Hi Sharma Traders, invoice INV-1042 for ₹24,080 is ready.</p>
+        <p className="me">Got it, paying now 👍</p>
+        <p className="me">Done ✓ Receipt please</p>
+      </div>
+
+      <div className="card">
+        <div className="row" style={{ paddingTop: 0 }}>
+          <b>Invoice #INV-1042</b>
+          <span className="chip">Paid</span>
+        </div>
+        <div className="row">
+          <span>Cotton shirts × 20</span>
+          <b>₹12,000</b>
+        </div>
+        <div className="row">
+          <span>Denim × 10</span>
+          <b>₹9,500</b>
+        </div>
+        <div className="row">
+          <span>GST 12%</span>
+          <b>₹2,580</b>
+        </div>
+        <div className="row">
+          <b>Total</b>
+          <b>₹24,080</b>
+        </div>
+      </div>
+
+      <div className="card">
+        <h4>GST summary</h4>
+        <span className="big">₹16,800</span>
+        <div className="prog">
+          <i />
+        </div>
+        <div className="row" style={{ marginTop: "8px" }}>
+          <span>Output tax</span>
+          <b>₹48,200</b>
+        </div>
+        <div className="row">
+          <span>Input credit</span>
+          <b>₹31,400</b>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Col3Cards() {
+  return (
+    <>
+      <div className="card globe">
+        <h4>All across India</h4>
+        Bill customers in every state, with the right GST each time.
+        <div className="s" />
+      </div>
+
+      <div className="card">
+        <div className="row" style={{ paddingTop: 0 }}>
+          <b>E-way bill</b>
+          <span className="chip b">Generated</span>
+        </div>
+        <div className="row">
+          <span>Consignment value</span>
+          <b>₹84,500</b>
+        </div>
+        <div className="row">
+          <span>Vehicle</span>
+          <b>MH 12 AB 1234</b>
+        </div>
+        <div className="row">
+          <span>Valid till</span>
+          <b>25 Nov</b>
+        </div>
+      </div>
+
+      <div className="card">
+        <h4>Profit this month</h4>
+        <span className="big">₹1,82,400</span>
+        <div className="bars">
+          <i style={{ height: "35%" }} />
+          <i style={{ height: "50%" }} />
+          <i style={{ height: "42%" }} />
+          <i className="on" style={{ height: "90%" }} />
+          <i style={{ height: "58%" }} />
+          <i style={{ height: "70%" }} />
+        </div>
+      </div>
+    </>
   );
 }

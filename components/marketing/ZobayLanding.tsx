@@ -242,7 +242,7 @@ export default function ZobayLanding() {
 
     const ctx = gsap.context(() => {
       // 1. Hero scroll-driven parallax & subtle fade (explicit fromTo guarantees opacity: 1 at scroll 0)
-      const hero = document.querySelector("main .hero");
+      const hero = document.querySelector("main .hero, main .interactive-dark-hero, main .interactive-light-hero");
       if (hero) {
         gsap.fromTo(
           hero,

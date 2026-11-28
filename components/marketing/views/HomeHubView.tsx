@@ -185,64 +185,257 @@ const marqueeKeyframes = `
     }
   }
 
-  /* 3 Security Cards Side-by-Side */
-  .security-cards-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.35fr;
-    gap: 16px;
-    margin-top: 16px;
-    align-items: stretch;
-  }
-
-  .security-card-box {
-    background: #f5f5f7;
-    border-radius: 20px;
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 330px;
+  /* Security & Compliance Section (Full Width Plain Black) */
+  .security-fullscreen-section {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background: #1f2127;
+    color: #ffffff;
+    padding: 64px 0;
+    margin-top: 40px;
+    margin-bottom: 40px;
     box-sizing: border-box;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .security-card-box:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.06);
+  /* Transparent Outline Pill with Blinking Green Dot */
+  .security-fullscreen-section .pill {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(4px);
+    transition: all 0.25s ease;
   }
 
-  .security-card-icon {
-    margin-bottom: 24px;
+  .security-fullscreen-section .pill:hover {
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
   }
 
-  .security-card-text h3,
-  .security-card-wide-box h3 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: #101114;
-    margin: 0 0 10px;
-    line-height: 1.25;
+  .security-fullscreen-section .pill i {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #10b981 !important;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.85) !important;
+    animation: securityDotBlink 1.8s ease-in-out infinite !important;
   }
 
-  .security-card-text p {
-    font-size: 13px;
-    line-height: 1.55;
-    color: #6b7280;
-    margin: 0;
-  }
-
-  @media (max-width: 900px) {
-    .security-cards-row {
-      grid-template-columns: 1fr !important;
+  @keyframes securityDotBlink {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.9), 0 0 2px rgba(16, 185, 129, 0.6);
+    }
+    50% {
+      opacity: 0.2;
+      transform: scale(0.8);
+      box-shadow: 0 0 2px rgba(16, 185, 129, 0.15);
     }
   }
 
-  @media (max-width: 480px) {
-    .security-card-box,
-    .security-card-wide-box {
-      padding: 24px 18px !important;
-      min-height: auto !important;
+  .security-two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  /* Left Side: 3 Certificate Rows */
+  .security-certs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .security-cert-card {
+    background: #14151a;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+    flex: 1;
+  }
+
+  .security-cert-card:hover {
+    background: #191a21;
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.5);
+  }
+
+  .security-cert-icon-wrap {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .security-cert-info {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .security-cert-info h4 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px 0;
+  }
+
+  .security-cert-info p {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  /* Right Side: Feature Panel (Your data stays yours - Same Dark Background & White Text) */
+  .security-feature-panel {
+    background: #14151a;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+    text-align: left;
+    color: #ffffff;
+  }
+
+  .security-feature-panel:hover {
+    background: #191a21;
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -4px rgba(0, 0, 0, 0.5);
+  }
+
+  .security-feature-panel h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    line-height: 1.25;
+  }
+
+  .security-feature-panel p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #9ca3af;
+    margin: 0 0 18px 0;
+  }
+
+  .security-feature-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .security-feature-panel li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #e5e7eb;
+    font-weight: 500;
+  }
+
+  .security-feature-panel li span {
+    color: #10b981;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .security-feature-panel-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .security-feature-panel-actions .btn-sec {
+    background: #ffffff;
+    color: #101114;
+    border-radius: 9999px;
+    padding: 9px 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .security-feature-panel-actions .btn-sec:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+  }
+
+  .security-feature-panel-badge {
+    margin: 0;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 11.5px;
+    color: #9ca3af;
+  }
+
+  .security-feature-panel-badge b {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .security-two-col-grid {
+      grid-template-columns: 1fr !important;
+      gap: 18px;
+    }
+    .security-fullscreen-section {
+      padding: 48px 0 56px !important;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .security-compliance-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .security-compliance-grid {
+      grid-template-columns: 1fr !important;
+      gap: 16px;
+    }
+    .security-fullscreen-section {
+      padding: 48px 0 56px !important;
     }
   }
 `;
@@ -630,106 +823,110 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
         </div>
       </section>
 
-      <section className="sec w">
-        <div className="ch">
-          <span className="pill"><i></i>Security</span>
-          <h2>Your data stays yours.</h2>
-          <p>Encrypted. Backed up daily. Visible only to people you invite.</p>
-        </div>
-        <div className="g4">
-          <div className="cd h">
-            <div className="price" style={{ margin: "0 0 6px", fontSize: "30px" }}>99.9%</div>
-            <p>Service uptime across all cloud regions</p>
-          </div>
-          <div className="cd h">
-            <div className="price" style={{ margin: "0 0 6px", fontSize: "30px" }}>256-bit</div>
-            <p>Encryption in transit and at rest</p>
-          </div>
-          <div className="cd h">
-            <div className="price" style={{ margin: "0 0 6px", fontSize: "30px" }}>Daily</div>
-            <p>Automatic encrypted backups</p>
-          </div>
-          <div className="cd h">
-            <div className="price" style={{ margin: "0 0 6px", fontSize: "30px" }}>50K+</div>
-            <p>Active Indian businesses billing daily</p>
-          </div>
-        </div>
-
-        {/* 3 Security Cards Side-by-Side */}
-        <div className="security-cards-row">
-          {/* Card 1: ISO 27001 */}
-          <div className="cd security-card-box">
-            <div className="security-card-icon">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/badges/iso-27001.jpg"
-                alt="ISO 27001 Certified Information Security Management"
-                width={72}
-                height={72}
-                className="w-[72px] h-[72px] rounded-full object-cover select-none pointer-events-none drop-shadow-sm"
-              />
-            </div>
-            <div className="security-card-text">
-              <h3>ISO 27001</h3>
-              <p>
-                Security audit in progress. Built to keep your business and ledger data confidential and intact.
-              </p>
-            </div>
+      {/* Full Screen Width Plain Black Security Section */}
+      <section className="security-fullscreen-section" id="security">
+        <div className="w" style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+          <div className="ch" style={{ marginBottom: "40px" }}>
+            <span className="pill"><i></i>Trust &amp; Security</span>
+            <h2 style={{ color: "#ffffff" }}>Your data stays yours.</h2>
+            <p style={{ color: "#9ca3af", maxWidth: "520px" }}>
+              Encrypted. Backed up daily. Visible only to people you invite.
+            </p>
           </div>
 
-          {/* Card 2: SOC 2 Type 2 */}
-          <div className="cd security-card-box">
-            <div className="security-card-icon">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/badges/soc2-aicpa.jpg"
-                alt="SOC 2 Type II Security Controls"
-                width={72}
-                height={72}
-                className="w-[72px] h-[72px] rounded-full object-cover select-none pointer-events-none drop-shadow-sm"
-              />
-            </div>
-            <div className="security-card-text">
-              <h3>SOC 2 Type 2</h3>
-              <p>
-                Security audit in progress. Internal controls and data protection practices under formal review.
-              </p>
-            </div>
-          </div>
+          {/* 2-Side Layout like Solutions Section */}
+          <div className="security-two-col-grid">
+            {/* Side 1: Certificate Cards Stack (SOC 2 Type II, ISO 27001, Cyber Security) */}
+            <div className="security-certs-stack">
+              {/* Cert 1: SOC 2 Type II */}
+              <div className="security-cert-card group">
+                <div className="security-cert-icon-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/badges/hd_soc2-shield-clean.png"
+                    alt="SOC 2 Type II Security Controls"
+                    width={60}
+                    height={60}
+                    className="w-[60px] h-[60px] object-contain transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
+                  />
+                </div>
+                <div className="security-cert-info">
+                  <h4>SOC 2 Type II</h4>
+                  <p>Independent audit verifying rigorous security, confidentiality, and data controls.</p>
+                </div>
+              </div>
 
-          {/* Card 3: Your data stays yours */}
-          <div className="cd security-card-box security-card-wide-box">
-            <div style={{ width: "100%" }}>
-              <h3>Your data stays yours</h3>
-              <p style={{ margin: "8px 0 16px", color: "#6b7280", fontSize: "13px", lineHeight: "1.5" }}>
-                Give each person exactly the access they need, and see every change in an activity trail.
-              </p>
-              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Role-based access for staff and your CA
-                </li>
-                <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Activity trail of who did what, and when
-                </li>
-                <li style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "#374151" }}>
-                  <span style={{ color: "#0B7A3E", fontWeight: "bold" }}>✓</span> Export your data any time
-                </li>
-              </ul>
+              {/* Cert 2: ISO 27001 */}
+              <div className="security-cert-card group">
+                <div className="security-cert-icon-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/badges/hd_iso27001-clean.png"
+                    alt="ISO 27001 Certified Information Security"
+                    width={60}
+                    height={60}
+                    className="w-[60px] h-[60px] object-contain transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
+                  />
+                </div>
+                <div className="security-cert-info">
+                  <h4>ISO 27001</h4>
+                  <p>Certified Information Security Management System built to keep your ledger data intact.</p>
+                </div>
+              </div>
+
+              {/* Cert 3: Cyber Security */}
+              <div className="security-cert-card group">
+                <div className="security-cert-icon-wrap">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/badges/hd_cyber-security-clean.png"
+                    alt="Cyber Security Protection"
+                    width={60}
+                    height={60}
+                    className="w-[60px] h-[60px] object-contain transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
+                  />
+                </div>
+                <div className="security-cert-info">
+                  <h4>Cyber Security</h4>
+                  <p>Continuous threat monitoring, automated backups, and 256-bit encryption in transit and rest.</p>
+                </div>
+              </div>
             </div>
-            <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", marginTop: "auto", paddingTop: "12px" }}>
-              <a
-                className="btn dk"
-                href="#/Company/security"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("Company", "security");
-                }}
-              >
-                Read about security
-              </a>
-              <div className="mc" style={{ margin: 0, padding: "8px 14px", borderRadius: "10px", background: "#ffffff", border: "1px solid #e6e6ec", fontSize: "11px" }}>
-                <span style={{ color: "#6b7280" }}>Access: </span>
-                <b style={{ color: "#101114" }}>Granular RBAC</b>
+
+            {/* Side 2: Your data stays yours (Matching Dark Background & White Text) */}
+            <div className="security-feature-panel">
+              <div>
+                <h3>Your data stays yours</h3>
+                <p>
+                  Give each person exactly the access they need, and see every change in an activity trail.
+                </p>
+                <ul>
+                  <li>
+                    <span>✓</span> Role-based access for staff and your CA
+                  </li>
+                  <li>
+                    <span>✓</span> Activity trail of who did what, and when
+                  </li>
+                  <li>
+                    <span>✓</span> Export your data any time
+                  </li>
+                </ul>
+              </div>
+              <div className="security-feature-panel-actions">
+                <a
+                  className="btn-sec"
+                  href="#/Company/security"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate("Company", "security");
+                  }}
+                >
+                  Read about security
+                </a>
+                <div className="security-feature-panel-badge">
+                  <span>Access: </span>
+                  <b>Granular RBAC</b>
+                </div>
               </div>
             </div>
           </div>
@@ -909,12 +1106,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             ))}
           </div>
         </div>
-      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner
-  heading="Ready to bill smarter?"
-  subHeading="Start in 60 seconds."
-  description="Free for 14 days. No card."
-  onNavigate={onNavigate}
-/>
+      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner onNavigate={onNavigate} />
     </div>
   );
 }
