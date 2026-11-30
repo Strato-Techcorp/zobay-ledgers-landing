@@ -7,36 +7,37 @@ import { appRoute } from "@/lib/appUrl";
 export function ProductInteractiveHero() {
   return (
     <PressureGrid
-      className="flex min-h-[540px] md:min-h-[620px] items-center justify-center bg-white cursor-crosshair select-none"
+      className="flex min-h-[320px] md:min-h-[380px] items-center justify-center bg-white cursor-crosshair select-none"
       cellSize={24} // exact 24px cell size
       accent="Cobalt" // Cobalt accent (#2563eb)
       depth={1.0} // 1.0x depth
       interactive={true} // on
       ripples={true} // on
       idle={true} // on
+      fadeEdges="bottom"
       strokeColor="rgba(0, 0, 0, 0.06)" // light subtle grid lines
     >
-      <div className="max-w-4xl px-6 py-20 text-center mx-auto flex flex-col items-center">
+      <div className="max-w-4xl px-6 py-8 md:py-10 text-center mx-auto flex flex-col items-center">
         {/* Exact original Product Pill */}
-        <span className="pill light-pill mb-3">
+        <span className="pill light-pill mb-2.5">
           <i></i>Product
         </span>
 
         {/* Exact original Heading in One Line, No Shadow */}
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-neutral-900 leading-[1.14] whitespace-nowrap select-none"
+          className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] whitespace-nowrap select-none"
           style={{ letterSpacing: "-0.035em", textShadow: "none" }}
         >
           One app. Your whole business.
         </h1>
 
         {/* Exact original Description */}
-        <p className="mt-4 text-sm sm:text-base text-neutral-500 max-w-xl mx-auto leading-relaxed select-none">
+        <p className="mt-3 text-sm sm:text-base text-neutral-500 max-w-xl mx-auto leading-relaxed select-none">
           Sales, purchases, e-way bills, e-invoices, stock and books. All connected.
         </p>
 
         {/* Action Buttons: 1st solid black with 100% visible white text, 2nd light outline with dark text */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
           <a
             href={appRoute("/register")}
             className="pressure-hero-btn-primary"

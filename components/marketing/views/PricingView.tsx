@@ -13,8 +13,8 @@ export default function PricingView({ onNavigate }: ViewProps) {
     <>
       <section className="hero hero-wide" style={{ backgroundImage: 'url("/images/hero/hero-banner.jpg")' }}>
         <span className="pill"><i></i>Pricing</span>
-        <h1>Simple Pricing for Every Business.</h1>
-        <p>Start free. Upgrade when you are ready. Transparent pricing with no hidden charges.</p>
+        <h1>Clear plans. Zero hidden complexity.</h1>
+        <p>Begin free or try Business and Enterprise free for 14 days—no credit card required.</p>
         <div className="cta">
           <Link className="btn dk" href="/register">Get Started Free</Link>
           <button className="btn lt" onClick={() => onNavigate("Contact")}>Talk to Sales</button>

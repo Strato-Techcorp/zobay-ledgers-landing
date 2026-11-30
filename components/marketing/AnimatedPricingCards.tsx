@@ -55,11 +55,10 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             type="button"
             aria-pressed={billingPeriod === "m"}
             onClick={(e) => handlePeriodChange("m", e)}
-            className={`rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${
-              billingPeriod === "m"
+            className={`rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${billingPeriod === "m"
                 ? "bg-[#101114] text-white font-semibold shadow-xs"
                 : "text-[#6b7280] hover:text-[#101114]"
-            }`}
+              }`}
           >
             Monthly
           </button>
@@ -67,11 +66,10 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             type="button"
             aria-pressed={billingPeriod === "y"}
             onClick={(e) => handlePeriodChange("y", e)}
-            className={`inline-flex items-center gap-2 rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${
-              billingPeriod === "y"
+            className={`inline-flex items-center gap-2 rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${billingPeriod === "y"
                 ? "bg-[#101114] text-white font-semibold shadow-xs"
                 : "text-[#6b7280] hover:text-[#101114]"
-            }`}
+              }`}
           >
             <span>Yearly</span>
             <span className="rounded-full bg-[#e6f5ec] px-2 py-0.5 text-[11px] font-semibold text-[#15803d]">
@@ -81,8 +79,8 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
         </div>
       </div>
 
-      {/* Stepped 3-Column Pricing Grid (wider, uniform border radius, bottom-aligned) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-5 lg:items-end max-w-[1220px] mx-auto">
+      {/* Stepped 4-Column Pricing Grid (wider, uniform border radius, bottom-aligned) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-5 lg:items-end max-w-[1340px] mx-auto">
         {/* 1. Starter Card */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -316,6 +314,77 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
                 <span>Dedicated manager</span>
+              </li>
+            </ul>
+          </div>
+        </motion.div>
+
+        {/* 4. Custom Card (Tallest stepped card, uniform radius) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -6 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="relative bg-white border border-[#e6e6ec] hover:border-[#101114]/35 rounded-[18px] p-6 sm:p-8 flex flex-col justify-between lg:min-h-[565px] shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_40px_rgba(16,17,20,0.09)] transition-[border-color,box-shadow] duration-300"
+        >
+          <div>
+            <h3 className="text-[20px] font-semibold text-[#101114] tracking-[-0.02em]">
+              Custom
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-[1.5] text-[#6b7280]">
+              Tailored for large organizations.
+            </p>
+
+            <div className="mt-5 flex items-baseline gap-1.5">
+              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#101114]">
+                Custom
+              </span>
+              <span className="text-[13px] text-[#6b7280]">
+                pricing
+              </span>
+            </div>
+
+            <a
+              href="#/Company/contact"
+              className="pricing-outline-btn mt-5 block w-full rounded-[10px] border border-[#d9dce3] hover:-translate-y-0.5 py-2.5 text-center text-[13.5px] font-semibold transition-all duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+            >
+              Talk to Sales
+            </a>
+
+            <div className="my-6 h-[1px] bg-[#f0f1f5]" />
+
+            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280] mb-3.5">
+              Custom includes
+            </div>
+            <ul className="space-y-2.5 text-[13px] text-[#374151]">
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Everything in Enterprise</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Custom ERP &amp; API integrations</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Dedicated cloud &amp; SLA</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Custom workflows &amp; approvals</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>White-label &amp; custom domain</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>24/7 priority phone support</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#0B7A3E] shrink-0 mt-0.5" />
+                <span>Dedicated onboarding &amp; training</span>
               </li>
             </ul>
           </div>

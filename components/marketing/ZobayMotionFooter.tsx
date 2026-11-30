@@ -13,7 +13,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
   };
 
   return (
-    <footer className="w-full mt-12 sm:mt-16 font-sans bg-[#0d0e12] border-t border-[#1e222a] text-[#9aa0a6]">
+    <footer className="w-full mt-0 font-sans bg-[#0d0e12] border-t border-[#1e222a] text-[#9aa0a6]">
       <div className="max-w-[1320px] mx-auto px-5 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
         {/* ================= TOP SECTION ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start pb-10 sm:pb-16">
