@@ -20,6 +20,8 @@ html.lenis body {
 
 html {
   overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -481,13 +483,19 @@ html {
   /* Hero */
   .hero {
     text-align: center;
-    padding: 56px clamp(20px, 4vw, 48px) 44px;
+    padding: 38px clamp(20px, 4vw, 48px) 28px;
     position: relative;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  /* Home page hero keeps its full original grand height */
+  .home-hero,
+  .hero.home-hero {
+    padding: 56px clamp(20px, 4vw, 48px) 44px;
   }
 
   /* Wide / Full-width hero background across Product, Solutions, Pricing, Resources, Company */
@@ -501,7 +509,7 @@ html {
   .bookdemo-hub-view>.hero {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 68px clamp(20px, 4vw, 48px) 52px;
+    padding: 40px clamp(20px, 4vw, 48px) 30px;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1931,6 +1939,895 @@ html {
     padding-top: clamp(30px, 4vw, 60px);
   }
 
+  /* All Features: Exact Match with Top Navbar Container (1120px) */
+  .features-shell {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    box-sizing: border-box;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  .lay.pl {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    background: #ffffff;
+  }
+
+  /* Left Navigation: Clean Pure White Background with Divider Line */
+  .pl .sd {
+    position: sticky;
+    top: 76px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 44px 0 60px 0;
+    background: #ffffff !important;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-right: 1px solid #e5e7eb;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .pl .sd::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pl .sd b {
+    font-size: 26px;
+    font-weight: 700;
+    color: #101114 !important;
+    letter-spacing: -0.03em;
+    padding: 0 0 24px 16px;
+    border-bottom: none;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .pl .sd a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px 0 0 8px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #4b5563 !important;
+    border: none;
+    background: transparent !important;
+    transition: background 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 0;
+  }
+
+  .pl .sd a .ico {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+
+  .pl .sd a .ico svg {
+    stroke: #6b7280;
+    width: 18px;
+    height: 18px;
+    transition: stroke 0.15s ease;
+  }
+
+  .pl .sd a:hover {
+    background: #eff6ff !important;
+    color: #1E40AF !important;
+  }
+
+  .pl .sd a:hover .ico svg {
+    stroke: #1E40AF;
+  }
+
+  /* Active item on light section */
+  .pl .sd a.on {
+    background: #1E40AF !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  .pl .sd a.on .ico svg {
+    stroke: #ffffff !important;
+  }
+
+  /* When Secondary Color section is in view: Left sidebar STAYS WHITE, active item matches the Royal Navy #1E40AF section */
+  .pl.dk .sd {
+    background: #ffffff !important;
+  }
+
+  .pl.dk .sd b {
+    color: #101114 !important;
+  }
+
+  .pl.dk .sd a {
+    color: #4b5563 !important;
+  }
+
+  .pl.dk .sd a:hover {
+    background: #eff6ff !important;
+    color: #1E40AF !important;
+  }
+
+  .pl.dk .sd a:hover .ico svg {
+    stroke: #1E40AF !important;
+  }
+
+  .pl.dk .sd a.on {
+    background: #1E40AF !important;
+    color: #ffffff !important;
+    border-radius: 8px 0 0 8px !important;
+  }
+
+  .pl.dk .sd a.on:hover {
+    background: #1d4ed8 !important;
+  }
+
+  .pl.dk .sd a.on .ico svg {
+    stroke: #ffffff !important;
+  }
+
+  .pl .mn {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    background: transparent;
+    border-left: 1px solid #e5e7eb;
+    margin-left: -1px;
+  }
+
+  /* Right Canvas: Bleeds seamlessly to the right screen edge covering full width */
+  .fb {
+    width: 100%;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: clamp(48px, 6vh, 80px) 0 clamp(48px, 6vh, 80px) clamp(28px, 3.5vw, 48px);
+    min-height: calc(100vh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--b) !important;
+    color: var(--t) !important;
+    scroll-snap-align: start;
+    scroll-margin-top: 76px;
+    box-sizing: border-box;
+    transition: background 0.3s ease, color 0.3s ease;
+    position: relative;
+  }
+
+  /* Right side full-width extension: ensures background covers 100% of viewport width to the right */
+  .fb::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 1px);
+    width: calc(100vw + 1px);
+    background: var(--b);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .fb > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 01, 03, 05, 07: LIGHT SECTIONS (Zobay Theme) */
+  .fb.lt {
+    --b: #ffffff;
+    --t: #101114;
+    --m: #6b6f76;
+    --cb: #f5f5f7;
+    --cl: #ececf0;
+    background: #ffffff !important;
+    color: #101114 !important;
+  }
+
+  .fb.lt .fhd {
+    border-bottom: 1px solid #eef0f3;
+  }
+
+  .fb.lt .fhd .pill {
+    background: #f1f2f5;
+    border: 1px solid #e2e4e9;
+    color: #101114;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .fb.lt .fhd .pill i {
+    background: #101114;
+  }
+
+  .fb.lt .fhd h2 {
+    color: #101114;
+  }
+
+  .fb.lt .fhd p {
+    color: #6b6f76;
+  }
+
+  .fb.lt .fc {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .fb.lt .fc:hover {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .fb.lt .fc h3 {
+    color: #101114;
+  }
+
+  .fb.lt .fc p {
+    color: #555964;
+  }
+
+  .fb.lt .fc-badges span {
+    background: #f1f2f5;
+    border: 1px solid #e2e4e9;
+    color: #374151;
+  }
+
+  /* 02, 04, 06: SECONDARY BLUE SECTIONS (Royal Navy: #1E40AF) */
+  .fb.dk {
+    --b: #1E40AF;
+    --t: #ffffff;
+    --m: #bfdbfe;
+    --cb: transparent;
+    --cl: transparent;
+    background: #1E40AF !important;
+    color: #ffffff !important;
+  }
+
+  .fb.dk .fhd {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .fb.dk .fhd .pill {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .fb.dk .fhd .pill i {
+    background: #ffffff;
+  }
+
+  .fb.dk .fhd h2 {
+    color: #ffffff;
+  }
+
+  .fb.dk .fhd p {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .fb.dk .fc {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .fb.dk .fc:hover {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .fb.dk .fc h3 {
+    color: #ffffff;
+  }
+
+  .fb.dk .fc p {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .fb.dk .fc-badges span {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  .fin {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* Section Header */
+  .fhd {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: flex-end;
+    margin-bottom: clamp(24px, 3vh, 36px);
+    padding-bottom: clamp(16px, 2vh, 24px);
+  }
+
+  .fhd h2 {
+    font-size: clamp(28px, 2.8vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-top: 10px;
+  }
+
+  .fhd p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-left: auto;
+  }
+
+  /* Grid of Cards */
+  .fgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .fc {
+    border-radius: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .fc:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .fc.c3 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    align-items: center;
+    gap: clamp(24px, 3.5vw, 48px);
+  }
+
+  .fc h3 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .fc p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-top: 6px;
+    max-width: 38em;
+  }
+
+  /* Mockup Canvas on top of card */
+  .fc .sn {
+    width: 100%;
+  }
+
+  /* Accurate realistic UI preview snippets */
+  .ui {
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    padding: 18px 20px;
+    font-size: 11.5px;
+    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .ui:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px -4px rgba(0, 0, 0, 0.24);
+  }
+
+  .uh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    color: #101114;
+    font-size: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 2px;
+  }
+
+  .uh b {
+    font-weight: 600;
+  }
+
+  .ui .r {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .ui .r b {
+    color: #101114;
+    font-weight: 600;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .ui .r span {
+    min-width: 0;
+  }
+
+  .ui .r.t {
+    border-top: 1.5px solid #cbd5e1;
+    margin-top: 3px;
+    padding-top: 7px;
+  }
+
+  .ui .r.t b,
+  .ui .r.t span {
+    color: #101114;
+    font-weight: 700;
+  }
+
+  .ui .r.hi {
+    background: #eff6ff;
+    margin: 0 -8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border-top-color: transparent;
+  }
+
+  .ui .chip {
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .ui .nt {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .ui small {
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .bg {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #101114;
+    margin: 3px 0 6px;
+  }
+
+  .ab {
+    display: inline-flex;
+    margin-top: 10px;
+    background: #1E40AF;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .ab:hover {
+    background: #172554;
+    transform: translateY(-1px);
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .two .side {
+    border-left: 1px solid #f1f5f9;
+    padding-left: 16px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .two>div:not(.side) .r:first-child {
+    border-top: 0;
+  }
+
+  .stt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .stt div {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+
+  .stt small {
+    display: block;
+    font-size: 10px;
+  }
+
+  .stt b {
+    display: block;
+    color: #101114;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .stt .rd {
+    background: #fef2f2;
+  }
+
+  .stt .rd b {
+    color: #dc2626;
+  }
+
+  .stp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .stp span {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    color: #101114;
+    font-weight: 500;
+    background: #ffffff;
+  }
+
+  .stp span.on {
+    background: #101114;
+    color: #ffffff;
+    border-color: #101114;
+  }
+
+  .stp em {
+    font-style: normal;
+    color: #94a3b8;
+  }
+
+  .qrw {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-top: 2px;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Capability badges at bottom of cards like Zoho One */
+  .fc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .fc-badges span {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #a7f3d0;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Solutions benefit callout & footer */
+  .bn {
+    display: inline-flex;
+    gap: 7px;
+    align-items: flex-start;
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #2563eb;
+    line-height: 1.4;
+  }
+
+  .bn::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 5px;
+    margin-top: 5px;
+    border-left: 2px solid #2563eb;
+    border-bottom: 2px solid #2563eb;
+    transform: rotate(-45deg);
+  }
+
+  .fb.dk .bn {
+    color: #93c5fd;
+  }
+
+  .fb.dk .bn::before {
+    border-color: #60a5fa;
+  }
+
+  .spf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 4px 0;
+    font-size: 13px;
+    color: #4b5563;
+    margin-top: 24px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .spf span {
+    font-weight: 500;
+  }
+
+  .fb.dk .spf {
+    color: #94a3b8;
+    border-top-color: #22242a;
+  }
+
+  .spf .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 99px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+  }
+
+  .spf .btn.dk {
+    background: #101114;
+    color: #ffffff;
+  }
+
+  .spf .btn.dk:hover {
+    background: #27272a;
+  }
+
+  .spf .btn.wh {
+    background: #ffffff;
+    color: #101114;
+  }
+
+  .spf .btn.wh:hover {
+    background: #f1f5f9;
+  }
+
+  /* Grid and mini metric elements in UI mockups */
+  .tl {
+    display: grid;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .tl.c2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tl.c3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tl div {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 0;
+  }
+
+  .tl small {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+  }
+
+  .tl b {
+    display: block;
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .bg {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 4px 0 8px;
+  }
+
+  .ab {
+    display: inline-flex;
+    margin-top: 8px;
+    background: #101114;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .features-shell {
+      padding: 0;
+    }
+
+    .lay.pl {
+      display: block;
+      padding: 0;
+    }
+
+    .pl .sd {
+      position: sticky;
+      top: 64px;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      max-height: none;
+      border-radius: 0;
+      margin-bottom: 0;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: none;
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .pl .sd b {
+      display: none;
+    }
+
+    .pl .sd a {
+      white-space: nowrap;
+      padding: 8px 14px;
+      flex: none;
+      border-radius: 99px;
+      margin-right: 0;
+    }
+
+    .pl .sd a.on {
+      border-radius: 99px;
+      background: #1E40AF !important;
+      color: #ffffff !important;
+    }
+
+    .pl .mn {
+      padding-left: 0;
+      border-left: none;
+      margin-left: 0;
+    }
+
+    .fb {
+      padding: 32px 18px;
+      margin-bottom: 0;
+      border-radius: 0;
+      clip-path: none;
+      box-shadow: none;
+    }
+
+    .fb::after {
+      display: none;
+    }
+
+    .fhd {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .fhd p {
+      margin-left: 0;
+    }
+
+    .fgrid {
+      grid-template-columns: 1fr;
+    }
+
+    .fc.c3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fc {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+
+    .two .side {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+  }
+
   .sd {
     position: sticky;
     top: 96px;
@@ -2717,7 +3614,6 @@ html {
   .testimonial-content .arrow-button:active {
     transform: scale(0.96);
   }
-}
 
 /* ==========================================================================
    Zobay CTA Banner Wall (Exact HTML Match)
@@ -3335,10 +4231,16 @@ html {
 
 .light-btn-secondary:hover {
   background: #ffffff !important;
-  border-color: rgba(16, 17, 20, 0.4) !important;
-  color: #101114 !important;
+  border-color: #1E40AF !important;
+  color: #1E40AF !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.12);
+}
+
+.light-btn-secondary:active {
+  background: #eff6ff !important;
+  border-color: #1E40AF !important;
+  color: #1E40AF !important;
 }
 
 @media (max-width: 768px) {
@@ -3416,8 +4318,81 @@ html {
 
 .pressure-hero-btn-secondary:hover {
   background-color: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.3) !important;
-  color: #101114 !important;
+  border-color: #1E40AF !important;
+  color: #1E40AF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.12) !important;
 }
+
+.pressure-hero-btn-secondary:active {
+  background-color: #eff6ff !important;
+  border-color: #1E40AF !important;
+  color: #1E40AF !important;
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* ========================================================
+   Product Bento Grid Luminous Soft-Edge Gradient System
+   Aligned with Zobay palette: #111315, #1D4ED8, #10B981, #FFFFFF
+   ======================================================== */
+
+/* Combo A: Invoices & Payments Cards (“Invoices that get the tax right” & “Record payment in two taps”) */
+.bento-stage-invoices,
+.bento-stage-payments {
+  background: radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.32) 0%, transparent 45%),
+              radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.30) 0%, transparent 48%),
+              radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 75%) !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 8px 24px rgba(16, 17, 20, 0.03);
+}
+
+/* Combo B: Stock Levels & Purchase Orders Cards (“Stock that updates itself” & “Buy with a paper trail”) */
+.bento-stage-stock,
+.bento-stage-purchases {
+  background: radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.20) 0%, transparent 45%),
+              radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.18) 0%, transparent 45%),
+              #FFFFFF !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 8px 24px rgba(16, 17, 20, 0.03);
+}
+
+/* Combo C: E-Way Bills & Profit/GST Summary Cards (“E-way bills & IRN in one click” & “Know your profit today”) */
+.bento-stage-eway,
+.bento-stage-reports {
+  background: radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.24) 0%, transparent 42%),
+              radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.24) 0%, transparent 45%),
+              radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%) !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 8px 24px rgba(16, 17, 20, 0.03);
+}
+
+/* Subtle glow transitions on outer Bento cards */
+.bento-card-glow-a {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.bento-card-glow-a:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(251, 146, 60, 0.3) !important;
+  box-shadow: 0 18px 44px -8px rgba(251, 146, 60, 0.14) !important;
+}
+
+.bento-card-glow-b {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.bento-card-glow-b:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  box-shadow: 0 18px 44px -8px rgba(16, 185, 129, 0.14) !important;
+}
+
+.bento-card-glow-c {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.bento-card-glow-c:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 18px 44px -8px rgba(59, 130, 246, 0.14) !important;
+}
+}
+
+

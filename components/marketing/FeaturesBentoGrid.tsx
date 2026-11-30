@@ -39,7 +39,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="lg:col-span-8 group relative rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+          className="lg:col-span-8 group relative rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-a transition-all duration-300 flex flex-col justify-between"
         >
           <div className="p-6 sm:p-7 flex items-start justify-between gap-4">
             <div>
@@ -60,19 +60,19 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </a>
           </div>
 
-          {/* Blue Gradient Visual Stage */}
+          {/* Luminous Soft-Edge Gradient Visual Stage (Combo A) */}
           <div
-            className="relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 sm:p-6 overflow-hidden min-h-[250px] flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="bento-stage-invoices relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 sm:p-6 overflow-hidden min-h-[250px] flex flex-col sm:flex-row items-center justify-center gap-4"
             style={{
               background:
-                "linear-gradient(135deg, #eff6ff 0%, #bfdbfe 42%, #3b82f6 78%, #1d4ed8 100%)",
+                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.32) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.30) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 75%)",
             }}
           >
             {/* Mobile Invoice Card */}
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full sm:w-[210px] shrink-0 rounded-[16px] border border-white/80 bg-white p-4 shadow-[0_16px_36px_rgba(15,23,42,0.16)]"
+              className="w-full sm:w-[210px] shrink-0 rounded-[16px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-center justify-between mb-2.5">
                 <span className="text-[11px] font-bold text-[#101114]">INV-1042</span>
@@ -104,7 +104,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             <motion.div
               animate={{ y: [0, 4, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-              className="w-full flex-1 rounded-[16px] border border-white/80 bg-white/95 backdrop-blur-sm p-4 shadow-[0_16px_36px_rgba(15,23,42,0.14)]"
+              className="w-full flex-1 rounded-[16px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-center justify-between pb-2.5 border-b border-[#f0f1f5]">
                 <span className="text-[12px] font-semibold text-[#101114]">Tax Invoice Breakdown</span>
@@ -143,7 +143,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.08 }}
-          className="lg:col-span-4 group relative rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+          className="lg:col-span-4 group relative rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-a transition-all duration-300 flex flex-col justify-between"
         >
           <div className="p-6 sm:p-7 flex items-start justify-between gap-4">
             <div>
@@ -164,18 +164,18 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </a>
           </div>
 
-          {/* Blue Gradient Visual Stage */}
+          {/* Luminous Soft-Edge Gradient Visual Stage (Combo A) */}
           <div
-            className="relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 overflow-hidden min-h-[250px] flex flex-col justify-center gap-3"
+            className="bento-stage-payments relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 overflow-hidden min-h-[250px] flex flex-col justify-center gap-3"
             style={{
               background:
-                "linear-gradient(155deg, #dbeafe 0%, #60a5fa 55%, #2563eb 100%)",
+                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.32) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.30) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 75%)",
             }}
           >
             <motion.div
               animate={{ y: [0, -3, 0] }}
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded-[14px] border border-white/80 bg-white p-4 shadow-[0_14px_30px_rgba(15,23,42,0.14)] text-center"
+              className="rounded-[14px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_14px_30px_rgba(15,23,42,0.08)] text-center"
             >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f5ec] px-2.5 py-0.5 text-[10px] font-semibold text-[#15803d]">
                 <Check className="w-3 h-3" />
@@ -193,7 +193,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
               </div>
             </motion.div>
 
-            <div className="rounded-[12px] border border-white/70 bg-white/95 p-3 shadow-[0_10px_24px_rgba(15,23,42,0.1)] flex items-center justify-between">
+            <div className="rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3 shadow-[0_10px_24px_rgba(15,23,42,0.06)] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#2563eb] animate-ping" />
                 <span className="text-[11px] font-semibold text-[#101114]">50K+ Businesses</span>
@@ -212,7 +212,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.04 }}
-          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-b transition-all duration-300 flex flex-col justify-between"
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
@@ -233,13 +233,15 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </a>
           </div>
 
+          {/* Luminous Soft-Edge Gradient Visual Stage (Combo B) */}
           <div
-            className="mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
+            className="bento-stage-stock mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
-              background: "linear-gradient(145deg, #eff6ff 0%, #93c5fd 60%, #2563eb 100%)",
+              background:
+                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.20) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.18) 0%, transparent 45%), #FFFFFF",
             }}
           >
-            <div className="w-full rounded-[12px] border border-white/80 bg-white p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.12)]">
+            <div className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
               <div className="text-[11px] font-semibold text-[#101114] mb-2">Stock levels</div>
               <div className="divide-y divide-[#f3f4f6] text-[11.5px]">
                 <div className="flex justify-between py-1.5">
@@ -271,7 +273,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.1 }}
-          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-b transition-all duration-300 flex flex-col justify-between"
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
@@ -292,13 +294,15 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </a>
           </div>
 
+          {/* Luminous Soft-Edge Gradient Visual Stage (Combo B) */}
           <div
-            className="mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
+            className="bento-stage-purchases mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
-              background: "linear-gradient(145deg, #e0f2fe 0%, #7dd3fc 55%, #2563eb 100%)",
+              background:
+                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.20) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.18) 0%, transparent 45%), #FFFFFF",
             }}
           >
-            <div className="w-full rounded-[12px] border border-white/80 bg-white p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.12)]">
+            <div className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
               <div className="text-[11px] font-semibold text-[#101114] mb-2">Purchase orders</div>
               <div className="divide-y divide-[#f3f4f6] text-[11px]">
                 {[
@@ -329,7 +333,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.16 }}
-          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300 flex flex-col justify-between"
+          className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-c transition-all duration-300 flex flex-col justify-between"
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
@@ -350,10 +354,12 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </a>
           </div>
 
+          {/* Luminous Soft-Edge Gradient Visual Stage (Combo C) */}
           <div
-            className="mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
+            className="bento-stage-eway mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
-              background: "linear-gradient(145deg, #eff6ff 0%, #a5b4fc 52%, #1d4ed8 100%)",
+              background:
+                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.24) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.24) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
             }}
           >
             <AnimatePresence mode="wait">
@@ -364,7 +370,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full rounded-[12px] border border-white/80 bg-white p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
+                  className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[11px] font-semibold text-[#101114]">E-way bill</span>
@@ -394,7 +400,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full rounded-[12px] border border-white/80 bg-white p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.12)]"
+                  className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
                 >
                   <div className="flex items-center justify-between mb-2.5">
                     <span className="text-[11px] font-semibold text-[#101114]">E-invoice INV-1042</span>
@@ -449,7 +455,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.45, delay: 0.08 }}
-        className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] hover:shadow-[0_18px_42px_rgba(37,99,235,0.12)] transition-shadow duration-300"
+        className="group rounded-[20px] border border-[#e6e6ec] bg-white overflow-hidden shadow-[0_6px_24px_rgba(16,17,20,0.03)] bento-card-glow-c transition-all duration-300"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Copy & Checklist */}
@@ -489,19 +495,19 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </div>
           </div>
 
-          {/* Right Blue Gradient Stage */}
+          {/* Right Luminous Soft-Edge Gradient Stage (Combo C) */}
           <div
-            className="lg:col-span-7 m-4 sm:m-5 lg:ml-0 rounded-[16px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden"
+            className="bento-stage-reports lg:col-span-7 m-4 sm:m-5 lg:ml-0 rounded-[16px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden"
             style={{
               background:
-                "linear-gradient(135deg, #eff6ff 0%, #bfdbfe 40%, #3b82f6 80%, #1d4ed8 100%)",
+                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.24) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.24) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
             }}
           >
             {/* Floating Profit Card with Animated Bars */}
             <motion.div
               animate={{ y: [0, -3, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="w-full sm:w-[260px] rounded-[14px] border border-white/80 bg-white p-4 shadow-[0_16px_36px_rgba(15,23,42,0.14)]"
+              className="w-full sm:w-[260px] rounded-[14px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-center justify-between text-[11px] text-[#6b7280]">
                 <span>Profit this month</span>
@@ -533,7 +539,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             </motion.div>
 
             {/* Summary Breakdown Card */}
-            <div className="w-full flex-1 rounded-[14px] border border-white/80 bg-white/95 p-4 shadow-[0_14px_30px_rgba(15,23,42,0.12)]">
+            <div className="w-full flex-1 rounded-[14px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_14px_30px_rgba(15,23,42,0.08)]">
               <div className="text-[11.5px] font-semibold text-[#101114] pb-2 border-b border-[#f0f1f5]">
                 GST &amp; Cash Summary
               </div>

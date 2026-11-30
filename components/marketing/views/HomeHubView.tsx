@@ -3,11 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import AnimatedPricingCards from "../AnimatedPricingCards";
 import FeaturesBentoGrid from "../FeaturesBentoGrid";
 import FeaturesSteps from "../FeaturesSteps";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import { CircularTestimonials } from "@/components/ui/circular-testimonials";
+import { PressureGrid } from "@/components/prestigeui/background-grid";
 import { appRoute } from "@/lib/appUrl";
 
 // Marquee keyframes for company logos
@@ -309,10 +311,10 @@ const marqueeKeyframes = `
     background: #14151a;
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 16px;
-    padding: 32px 30px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     height: 100%;
     box-sizing: border-box;
     transition: all 0.25s ease;
@@ -328,43 +330,56 @@ const marqueeKeyframes = `
   }
 
   .security-feature-panel h3 {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: #ffffff;
-    margin: 0 0 8px 0;
+    margin: 0 0 10px 0;
     line-height: 1.25;
   }
 
   .security-feature-panel p {
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.6;
     color: #9ca3af;
-    margin: 0 0 18px 0;
+    margin: 0 0 24px 0;
   }
 
   .security-feature-panel ul {
     list-style: none;
     padding: 0;
-    margin: 0 0 22px 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .security-feature-panel li {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 13px;
+    gap: 12px;
+    font-size: 14px;
     color: #e5e7eb;
     font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
-  .security-feature-panel li span {
+  .security-feature-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
     color: #10b981;
-    font-weight: bold;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
   }
 
   .security-feature-panel-actions {
@@ -618,115 +633,129 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
   return (
     <div className={`home-view ${heroEntered ? "is-entered" : "is-entering"}`}>
       <style dangerouslySetInnerHTML={{ __html: marqueeKeyframes }} />
-      <section className="hero w home-hero">
-        <h1 className="hero-animate-title">
-          Bill. Track. Get paid.
-        </h1>
-        <p className="hero-animate-desc">
-          GST invoices, e-way bills, stock and books in one app. Set up in minutes. No accountant needed.
-        </p>
-        <div className="cta hero-animate-cta">
-          <a className="btn dk" href="/register">
-            Get Started Free
-          </a>
-          <a className="btn lt" href="#how" data-scroll="how">
-            See How It Works
-          </a>
+      <PressureGrid
+        className="bg-white cursor-crosshair select-none touch-pan-y"
+        cellSize={24}
+        accent="Cobalt"
+        depth={1.0}
+        interactive={true}
+        ripples={true}
+        idle={true}
+        fadeEdges="bottom"
+        strokeColor="rgba(0, 0, 0, 0.06)"
+      >
+        <section className="hero w home-hero">
+          <h1 className="hero-animate-title" style={{ maxWidth: "860px" }}>
+            Every invoice, tax split, and rupee—accounted for.
+          </h1>
+          <p className="hero-animate-desc" style={{ maxWidth: "680px" }}>
+            One workspace for GST invoicing, e-way bills, inventory, and party ledgers—engineered so your team can bill in seconds and stay audit-ready every day.
+          </p>
+          <div className="cta hero-animate-cta pointer-events-auto">
+            <a className="btn dk" href="/register">
+              Get Started
+            </a>
+            <a className="btn lt" href="#how" data-scroll="how">
+              See the Features
+            </a>
+          </div>
+        </section>
+
+        <div className="w">
+          <div className="hv hero-animate-cards pointer-events-auto">
+            <div
+              className="ph a group transition-all duration-300 hover:-translate-y-1"
+              style={{
+                border: "1px solid #e6e6ec",
+                boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
+              }}
+            >
+              <img src="/images/hero/business-owner-realistic.jpg" alt="Zobay Ledgers Business Owner" />
+              <div className="img-overlay" />
+              <div
+                className="mc ov"
+                style={{
+                  border: "1px solid rgba(255,255,255,0.85)",
+                  boxShadow: "0 16px 36px rgba(16, 17, 20, 0.14)",
+                  backdropFilter: "blur(10px)",
+                }}
+              >
+                <div className="row" style={{ border: 0, padding: "0 0 8px" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 600, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                    <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10b981", display: "inline-block" }} />
+                    Live Collections
+                  </span>
+                  <span style={{ fontSize: "10px", fontWeight: 600, color: "#15803d" }}>Today</span>
+                </div>
+                <div className="row" style={{ paddingTop: "8px" }}>
+                  <b>Sharma Traders</b>
+                  <span className="chip">+₹24,500</span>
+                </div>
+                <div className="row">
+                  <span>Kapoor &amp; Sons</span>
+                  <span className="chip">+₹8,250</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="sky transition-all duration-300 hover:-translate-y-1"
+              style={{
+                backgroundImage: 'url("/images/hero/hero-ledger-bg.jpg")',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                border: "1px solid #e6e6ec",
+                boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: "linear-gradient(145deg, rgba(244, 240, 234, 0.28) 0%, rgba(218, 226, 216, 0.32) 100%)",
+                  pointerEvents: "none",
+                }}
+              />
+              <div
+                className="mc"
+                style={{
+                  position: "relative",
+                  zIndex: 1,
+                  border: "1px solid #e6e6ec",
+                  boxShadow: "0 20px 46px rgba(0, 0, 0, 0.25)",
+                  maxWidth: "340px",
+                  padding: "18px",
+                }}
+              >
+                <div className="row" style={{ border: 0, padding: 0 }}>
+                  <b style={{ fontSize: "12px" }}>Today&apos;s sales</b>
+                  <span className="chip">+18.4%</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "6px 0 12px" }}>
+                  <span className="big" style={{ margin: 0 }}>₹2,48,500</span>
+                  <span style={{ fontSize: "10px", color: "#6b7280" }}>This month</span>
+                </div>
+                <div className="tiles" style={{ marginBottom: "12px" }}>
+                  <span>Invoice</span>
+                  <span>Quote</span>
+                  <span>Purchase</span>
+                  <span>Reports</span>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "#6b7280", marginBottom: "5px" }}>
+                  <span>Monthly target</span>
+                  <b style={{ color: "#101114" }}>78%</b>
+                </div>
+                <div className="prog"><i style={{ width: "78%" }}></i></div>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      </PressureGrid>
 
       <div className="w">
-        <div className="hv hero-animate-cards">
-          <div
-            className="ph a group transition-all duration-300 hover:-translate-y-1"
-            style={{
-              border: "1px solid #e6e6ec",
-              boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
-            }}
-          >
-            <img src="/images/hero/business-owner-realistic.jpg" alt="Zobay Ledgers Business Owner" />
-            <div className="img-overlay" />
-            <div
-              className="mc ov"
-              style={{
-                border: "1px solid rgba(255,255,255,0.85)",
-                boxShadow: "0 16px 36px rgba(16, 17, 20, 0.14)",
-                backdropFilter: "blur(10px)",
-              }}
-            >
-              <div className="row" style={{ border: 0, padding: "0 0 8px" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 600, color: "#6b7280", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10b981", display: "inline-block" }} />
-                  Live Collections
-                </span>
-                <span style={{ fontSize: "10px", fontWeight: 600, color: "#15803d" }}>Today</span>
-              </div>
-              <div className="row" style={{ paddingTop: "8px" }}>
-                <b>Sharma Traders</b>
-                <span className="chip">+₹24,500</span>
-              </div>
-              <div className="row">
-                <span>Kapoor &amp; Sons</span>
-                <span className="chip">+₹8,250</span>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="sky transition-all duration-300 hover:-translate-y-1"
-            style={{
-              backgroundImage: 'url("/images/hero/hero-ledger-bg.jpg")',
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              border: "1px solid #e6e6ec",
-              boxShadow: "0 18px 44px rgba(16, 17, 20, 0.08)",
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                background: "linear-gradient(145deg, rgba(244, 240, 234, 0.28) 0%, rgba(218, 226, 216, 0.32) 100%)",
-                pointerEvents: "none",
-              }}
-            />
-            <div
-              className="mc"
-              style={{
-                position: "relative",
-                zIndex: 1,
-                border: "1px solid #e6e6ec",
-                boxShadow: "0 20px 46px rgba(0, 0, 0, 0.25)",
-                maxWidth: "340px",
-                padding: "18px",
-              }}
-            >
-              <div className="row" style={{ border: 0, padding: 0 }}>
-                <b style={{ fontSize: "12px" }}>Today&apos;s sales</b>
-                <span className="chip">+18.4%</span>
-              </div>
-              <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "6px 0 12px" }}>
-                <span className="big" style={{ margin: 0 }}>₹2,48,500</span>
-                <span style={{ fontSize: "10px", color: "#6b7280" }}>This month</span>
-              </div>
-              <div className="tiles" style={{ marginBottom: "12px" }}>
-                <span>Invoice</span>
-                <span>Quote</span>
-                <span>Purchase</span>
-                <span>Reports</span>
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "#6b7280", marginBottom: "5px" }}>
-                <span>Monthly target</span>
-                <b style={{ color: "#101114" }}>78%</b>
-              </div>
-              <div className="prog"><i style={{ width: "78%" }}></i></div>
-            </div>
-          </div>
-        </div>
-
         <div className="trust">Run by <b>owners across India</b></div>
         <div className="logos-marquee-wrapper" aria-label="Trusted company logos">
           <div className="logos-marquee-track">
@@ -895,39 +924,24 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
 
             {/* Side 2: Your data stays yours (Matching Dark Background & White Text) */}
             <div className="security-feature-panel">
-              <div>
-                <h3>Your data stays yours</h3>
-                <p>
-                  Give each person exactly the access they need, and see every change in an activity trail.
-                </p>
-                <ul>
-                  <li>
-                    <span>✓</span> Role-based access for staff and your CA
-                  </li>
-                  <li>
-                    <span>✓</span> Activity trail of who did what, and when
-                  </li>
-                  <li>
-                    <span>✓</span> Export your data any time
-                  </li>
-                </ul>
-              </div>
-              <div className="security-feature-panel-actions">
-                <a
-                  className="btn-sec"
-                  href="#/Company/security"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate("Company", "security");
-                  }}
-                >
-                  Read about security
-                </a>
-                <div className="security-feature-panel-badge">
-                  <span>Access: </span>
-                  <b>Granular RBAC</b>
-                </div>
-              </div>
+              <h3>Your data stays yours</h3>
+              <p>
+                Give each person exactly the access they need, and see every change in an activity trail.
+              </p>
+              <ul>
+                <li>
+                  <span className="security-feature-check" aria-hidden="true">✓</span>
+                  Role-based access for staff and your CA
+                </li>
+                <li>
+                  <span className="security-feature-check" aria-hidden="true">✓</span>
+                  Activity trail of who did what, and when
+                </li>
+                <li>
+                  <span className="security-feature-check" aria-hidden="true">✓</span>
+                  Export your data any time
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -938,7 +952,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
           <p>14-day trial on paid plans. No card. Cancel anytime.</p>
         </div>
         <AnimatedPricingCards onRegisterClick={() => { window.location.href = appRoute("/register"); }} />
-        <div className="cta" style={{"marginTop":"26px"}}>
+        <div className="cta" style={{ "marginTop": "26px" }}>
           <a className="btn lt" href="#/Pricing" onClick={(e) => { e.preventDefault(); onNavigate("Pricing"); }}>
             Compare all plans
           </a>
@@ -1106,7 +1120,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             ))}
           </div>
         </div>
-      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more →</em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{"marginTop":"30px"}}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner onNavigate={onNavigate} />
+      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{ "marginTop": "30px" }}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner onNavigate={onNavigate} />
     </div>
   );
 }

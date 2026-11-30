@@ -2,6 +2,7 @@
 
 import React from "react";
 import { appRoute } from "@/lib/appUrl";
+import { PressureGrid } from "@/components/prestigeui/background-grid";
 
 interface TerracottaCtaBannerProps {
   heading?: string;
@@ -16,39 +17,51 @@ export default function TerracottaCtaBanner({
   onNavigate,
 }: TerracottaCtaBannerProps) {
   return (
-    <section className="sec w cta-wall-section" aria-label="Get started with Zobay Ledger">
-      <div className="cta-wall-banner">
-        <div className="cta">
-          <div className="copy">
-            <h1>{heading}</h1>
-            <p>{description}</p>
-            <a className="go" href={appRoute("/register")}>
-              Get Started <i>→</i>
-            </a>
-          </div>
-
-          <div className="wall" aria-hidden="true">
-            {/* column 1 (moves up) */}
-            <div className="col">
-              <Col1Cards />
-              <Col1Cards />
+    <PressureGrid
+      className="bg-white cursor-crosshair select-none touch-pan-y pb-12 sm:pb-16"
+      cellSize={24}
+      accent="Cobalt"
+      depth={1.0}
+      interactive={true}
+      ripples={true}
+      idle={true}
+      fadeEdges="both"
+      strokeColor="rgba(0, 0, 0, 0.06)"
+    >
+      <section className="sec w cta-wall-section" aria-label="Get started with Zobay Ledger">
+        <div className="cta-wall-banner">
+          <div className="cta">
+            <div className="copy">
+              <h1>{heading}</h1>
+              <p>{description}</p>
+              <a className="go pointer-events-auto" href={appRoute("/register")}>
+                Get Started <i>→</i>
+              </a>
             </div>
 
-            {/* column 2 (moves down) */}
-            <div className="col dn">
-              <Col2Cards />
-              <Col2Cards />
-            </div>
+            <div className="wall pointer-events-auto" aria-hidden="true">
+              {/* column 1 (moves up) */}
+              <div className="col">
+                <Col1Cards />
+                <Col1Cards />
+              </div>
 
-            {/* column 3 (moves up) */}
-            <div className="col">
-              <Col3Cards />
-              <Col3Cards />
+              {/* column 2 (moves down) */}
+              <div className="col dn">
+                <Col2Cards />
+                <Col2Cards />
+              </div>
+
+              {/* column 3 (moves up) */}
+              <div className="col">
+                <Col3Cards />
+                <Col3Cards />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </PressureGrid>
   );
 }
 

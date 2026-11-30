@@ -40,6 +40,7 @@ export interface PressureGridProps extends React.HTMLAttributes<HTMLDivElement> 
   ripples?: boolean;
   idle?: boolean;
   strokeColor?: string;
+  fadeEdges?: boolean | "both" | "top" | "bottom";
   className?: string;
 }
 
@@ -60,6 +61,7 @@ export function PressureGrid({
   ripples = true,
   idle = true,
   strokeColor = "rgba(0, 0, 0, 0.065)", // Clean subtle grid lines
+  fadeEdges = false,
   className = "",
   ...props
 }: PressureGridProps) {
@@ -451,6 +453,20 @@ export function PressureGrid({
         ref={canvasRef}
         className="pointer-events-none absolute inset-0 block h-full w-full"
       />
+      {fadeEdges && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              fadeEdges === "top"
+                ? "linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 24%)"
+                : fadeEdges === "bottom"
+                  ? "linear-gradient(to bottom, rgba(255, 255, 255, 0) 76%, #ffffff 100%)"
+                  : "linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 78%, #ffffff 100%)",
+          }}
+        />
+      )}
       {/* Foreground Content */}
       <div className="relative z-10 w-full pointer-events-none">{children}</div>
     </div>
