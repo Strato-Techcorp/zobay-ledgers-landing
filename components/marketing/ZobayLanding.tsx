@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
@@ -65,6 +65,11 @@ export default function ZobayLanding() {
   const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
   const triggerElementRef = useRef<HTMLElement | null>(null);
 
+  const scrollToTopInstant = () => {
+    if (typeof window === "undefined") return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+
   const scrollToPosition = (target: number | HTMLElement | string, offset = 0) => {
     if (typeof window === "undefined") return;
     if (typeof target === "number") {
@@ -122,10 +127,16 @@ export default function ZobayLanding() {
           }
         }, 100);
       } else {
-        scrollToPosition(0);
+        scrollToTopInstant();
       }
     }
   };
+
+  useLayoutEffect(() => {
+    if (!currentSec) {
+      scrollToTopInstant();
+    }
+  }, [currentPage, currentSec]);
 
   // Parse URL hash on mount and hashchange
   useEffect(() => {
@@ -166,7 +177,7 @@ export default function ZobayLanding() {
           }
         }, 120);
       } else {
-        scrollToPosition(0);
+        scrollToTopInstant();
       }
     };
 
@@ -526,7 +537,7 @@ export default function ZobayLanding() {
         {/* ===================== NAVBAR (Fixed Header) ===================== */}
         <div className="navbar-holder">
           <div className="navbar">
-            <header className="nav">
+            <header className="nav container-x">
             <a className="logo cursor-pointer" href="#/Home" onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
               <span className="mk">Z</span>Zobay Ledgers
             </a>

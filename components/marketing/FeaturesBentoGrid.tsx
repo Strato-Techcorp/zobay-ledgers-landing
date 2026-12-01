@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 interface FeaturesBentoGridProps {
   onNavigate?: (page: string, sec?: string) => void;
@@ -50,14 +50,6 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                 CGST, SGST and IGST on every item, automatically.
               </p>
             </div>
-            <a
-              href="#/Product/invoicing"
-              onClick={goProduct("invoicing")}
-              aria-label="Explore GST Invoicing"
-              className="h-8 w-8 shrink-0 rounded-[8px] border border-[#e6e6ec] bg-[#fafbfc] flex items-center justify-center text-[#4b5563] group-hover:bg-[#2563eb] group-hover:border-[#2563eb] group-hover:text-white transition-colors"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
 
           {/* Luminous Soft-Edge Gradient Visual Stage (Combo A) */}
@@ -154,14 +146,6 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                 Share the receipt on WhatsApp before the customer leaves.
               </p>
             </div>
-            <a
-              href="#/Product/invoicing"
-              onClick={goProduct("invoicing")}
-              aria-label="Explore Instant Receipts"
-              className="h-8 w-8 shrink-0 rounded-[8px] border border-[#e6e6ec] bg-[#fafbfc] flex items-center justify-center text-[#4b5563] group-hover:bg-[#2563eb] group-hover:border-[#2563eb] group-hover:text-white transition-colors"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
 
           {/* Luminous Soft-Edge Gradient Visual Stage (Combo A) */}
@@ -223,14 +207,6 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                 Sell an item, the count drops. Low stock, flagged.
               </p>
             </div>
-            <a
-              href="#/Product/inventory"
-              onClick={goProduct("inventory")}
-              aria-label="Explore Smart Inventory"
-              className="h-8 w-8 shrink-0 rounded-[8px] border border-[#e6e6ec] bg-[#fafbfc] flex items-center justify-center text-[#4b5563] group-hover:bg-[#2563eb] group-hover:border-[#2563eb] group-hover:text-white transition-colors"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
 
           {/* Luminous Soft-Edge Gradient Visual Stage (Combo B) */}
@@ -284,14 +260,6 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                 RFQ to purchase order to bill, all linked.
               </p>
             </div>
-            <a
-              href="#/Product/purchases"
-              onClick={goProduct("purchases")}
-              aria-label="Explore Purchases & Bills"
-              className="h-8 w-8 shrink-0 rounded-[8px] border border-[#e6e6ec] bg-[#fafbfc] flex items-center justify-center text-[#4b5563] group-hover:bg-[#2563eb] group-hover:border-[#2563eb] group-hover:text-white transition-colors"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
 
           {/* Luminous Soft-Edge Gradient Visual Stage (Combo B) */}
@@ -344,14 +312,6 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                 Generate e-way bills and e-invoices from the invoice. Checked before they go.
               </p>
             </div>
-            <a
-              href="#/Product/einvoice"
-              onClick={goProduct("einvoice")}
-              aria-label="Explore E-way Bills and E-Invoice"
-              className="h-8 w-8 shrink-0 rounded-[8px] border border-[#e6e6ec] bg-[#fafbfc] flex items-center justify-center text-[#4b5563] group-hover:bg-[#2563eb] group-hover:border-[#2563eb] group-hover:text-white transition-colors"
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
 
           {/* Luminous Soft-Edge Gradient Visual Stage (Combo C) */}

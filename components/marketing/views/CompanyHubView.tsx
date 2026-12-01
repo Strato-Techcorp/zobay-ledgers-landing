@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import { Mail, Phone, MapPin, Clock, ArrowUpRight, CheckCircle2, Eye, Target, Users } from "lucide-react";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import PageInteractiveHero from "../PageInteractiveHero";
 
@@ -11,18 +11,393 @@ interface CompanyHubViewProps {
   activeSec: string;
 }
 
-export default function CompanyHubView({ onNavigate, showToast, activeSec }: CompanyHubViewProps) {
+const COMPANY_TABS = [
+  { id: "about", label: "About Zobay" },
+  { id: "vision", label: "Vision" },
+  { id: "mission", label: "Mission" },
+  { id: "contact", label: "Contact" },
+  { id: "partners", label: "Partner Program" },
+] as const;
+
+type CompanyTabId = (typeof COMPANY_TABS)[number]["id"];
+
+function resolveTab(sec: string): CompanyTabId {
+  return COMPANY_TABS.some((t) => t.id === sec) ? (sec as CompanyTabId) : "about";
+}
+
+export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubViewProps) {
+  const [activeTab, setActiveTab] = useState<CompanyTabId>(() => resolveTab(activeSec));
+  const isManualScrollingRef = React.useRef(false);
+
+  useEffect(() => {
+    const resolved = resolveTab(activeSec);
+    setActiveTab(resolved);
+    if (activeSec && typeof window !== "undefined") {
+      const target = document.getElementById(`s-${resolved}`);
+      if (target) {
+        isManualScrollingRef.current = true;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => {
+          isManualScrollingRef.current = false;
+        }, 700);
+      }
+    }
+  }, [activeSec]);
+
+  useEffect(() => {
+    const updateActiveOnScroll = () => {
+      if (isManualScrollingRef.current) return;
+      const offset = 190;
+      let current: CompanyTabId = "about";
+      for (const tab of COMPANY_TABS) {
+        const el = document.getElementById(`s-${tab.id}`);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          current = tab.id;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        current = "partners";
+      }
+      setActiveTab(current);
+    };
+
+    window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveOnScroll);
+  }, []);
+
+  const handleTabClick = (id: CompanyTabId) => () => {
+    setActiveTab(id);
+    isManualScrollingRef.current = true;
+    const target = document.getElementById(`s-${id}`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `#/Company/${id}`);
+    }
+    window.setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 700);
+  };
+
   return (
-    <div className="company-hub-view">
+    <div className="company-hub-view bg-white text-[#101114]">
       <PageInteractiveHero
         pill="Company"
-        title="The team behind Zobay Ledger."
-        description="Who we are. Join us. Talk to us. Partner with us."
+        title="Building practical business software for India."
+        description="Zobay is part of Fortune Techcorp — focused on clarity, reliability, and everyday speed."
         primaryBtnText="Get Started Free"
         secondaryBtnText="Contact Us"
         secondaryBtnHref="#/Company/contact"
       />
-      <div className="w"><div className="lay"><aside className="sd"><b>Company</b><a href="#/Company/about" data-s="about"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><span>About Zobay</span></a><a href="#/Company/careers" data-s="careers"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><span>Careers</span></a><a href="#/Company/contact" data-s="contact"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Contact</span></a><a href="#/Company/partners" data-s="partners"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg></span><span>Partner Program</span></a><a href="#/Company/security" data-s="security"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Security</span></a></aside><div className="mn"><section className="fs" id="s-about"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h2>We make business finance simple.</h2><p>Zobay builds Zobay Ledger, billing and accounting for small and mid-size Indian businesses.</p></div><div className="hv" style={{"gridTemplateColumns":"1fr 1fr 1fr","marginTop":"0"}}><div className="ph a"><img src="/images/people/hero-owner.jpg" alt="Zobay Founder" /><div className="img-overlay" /><div className="mc ov"><div className="row" style={{"border":"0","padding":"0"}}><b>Zobay Ledgers</b><span className="chip">Live</span></div></div></div><div className="ph e"><img src="/images/people/stat-business.jpg" alt="Zobay Ledgers" /><div className="img-overlay" /><div className="mc ov"><div className="row" style={{"border":"0","padding":"0"}}><b>GST Ready</b><span className="chip">100%</span></div></div></div><div className="ph b"><img src="/images/people/business-growth.jpg" alt="Customers" /><div className="img-overlay" /><div className="mc ov"><div className="row" style={{"border":"0","padding":"0"}}><b>Customers</b><span className="chip">+12%</span></div></div></div></div><div className="st4"><div className="cd"><span className="big" data-count="50" data-suf="K+">50K+</span><p>businesses billing daily</p></div><div className="cd"><span className="big" data-count="1" data-suf="M+">1M+</span><p>invoices every month</p></div><div className="cd"><span className="big" data-count="99" data-suf=".9%">99.9%</span><p>uptime, last 12 months</p></div><div className="cd"><span className="big" data-count="4" data-suf=".8/5">4.8/5</span><p>average customer rating</p></div></div><div className="g3"><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Simplicity</h3><p>If it feels hard, we keep refining it.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Trust</h3><p>Your data and numbers are handled with care.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg></span><h3>Made for India</h3><p>GST-first, rupee-first, built for local needs.</p></div></div><div className="tlv"><div><span>2021</span><h4>The idea</h4><p>Placeholder: Zobay starts with a simple question, why is business finance still so hard?</p></div><div><span>2023</span><h4>First release</h4><p>Placeholder: the first version of Zobay Ledgers reaches its first customers.</p></div><div><span>2025</span><h4>Growing fast</h4><p>Placeholder: thousands of businesses bill with Zobay Ledgers every day.</p></div><div><span>2026</span><h4>E-way bills and e-invoice</h4><p>Placeholder: compliance features arrive for growing businesses.</p></div></div><div className="g2"><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Zobay Ledgers</h3><p>Billing and accounting for small and mid-size businesses.</p><div style={{"marginTop":"14px"}}><a className="btn lt" href="#/Product">Explore</a></div></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h3>More from Zobay</h3><p>Additional Zobay products will be listed here.</p></div></div></section><section className="fs" id="s-careers"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h2>Help us make business simpler</h2><p>Join the team building Zobay Ledgers. Roles below are placeholders.</p></div><div className="g3"><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Meaningful work</h3><p>Your work helps thousands of businesses.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg></span><h3>Learn and grow</h3><p>Learning budget and mentoring.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h3>Flexible</h3><p>Remote-friendly with flexible hours.</p></div></div><div className="ls"><div><a className="jb" href="#/Company/contact"><div><b>Product Designer</b><p>Design · Remote / India</p></div><span className="btn wh sm">Apply</span></a><a className="jb" href="#/Company/contact"><div><b>Frontend Engineer</b><p>Engineering · India</p></div><span className="btn wh sm">Apply</span></a><a className="jb" href="#/Company/contact"><div><b>Customer Success Executive</b><p>Support · India</p></div><span className="btn wh sm">Apply</span></a><a className="jb" href="#/Company/contact"><div><b>Content Writer (GST & Finance)</b><p>Marketing · Remote</p></div><span className="btn wh sm">Apply</span></a></div><div style={{"minHeight":"300px"}} className="ph d"><img src="/images/people/business-growth.jpg" alt="Company" /><div className="img-overlay" /><div className="stat">4<small>open roles</small></div></div></div></section><section className="fs" id="s-contact"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h2>We would love to hear from you</h2><p>Questions, feedback or support, our team replies quickly.</p></div><div className="g2"><div className="g2" style={{"alignContent":"start"}}><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Email</h3><p>hello@zobayledger.com</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><h3>Phone</h3><p>+91 00000 00000</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M10 20v-6h4v6"/></svg></span><h3>Office</h3><p>Zobay HQ, India</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg></span><h3>Hours</h3><p>Mon – Sat, 9 AM – 6 PM IST</p></div></div><form className="form" data-k="contact" noValidate><label>Full name</label><input required type="text" placeholder="Your name" /><label>Email</label><input required type="email" placeholder="you@company.com" /><label>Message</label><textarea required placeholder="How can we help?"></textarea><button className="btn dk" type="submit">Send Message</button></form></div></section><section className="fs" id="s-partners"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg></span><h2>Grow with Zobay Ledgers</h2><p>For CAs, consultants and resellers who help businesses get organised.</p></div><div className="g3"><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg></span><h3>Earn recurring revenue</h3><p>Receive commission for every client you bring.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h3>Partner dashboard</h3><p>Manage clients from one place.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Training and support</h3><p>Priority help and learning resources.</p></div></div><div className="g2"><div className="cd"><span className="pill"><i></i>Apply</span><h3 style={{"fontSize":"22px","margin":"12px 0 8px"}}>Become a Partner</h3><p>Tell us about your practice and we will get back within two business days.</p><div className="sky" style={{"marginTop":"18px","minHeight":"220px"}}><div className="mc">Partner earnings<span className="big">₹48,200</span><div className="row"><span>Active clients</span><b>12</b></div><div className="row"><span>Commission</span><b>20%</b></div></div></div></div><form className="form" data-k="partner" noValidate><label>Full name</label><input required type="text" placeholder="Your name" /><label>Email</label><input required type="email" placeholder="you@firm.com" /><label>Firm or company</label><input required type="text" placeholder="Your firm name" /><button className="btn dk" type="submit">Apply Now</button></form></div></section><section className="fs" id="s-security"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>Your business data, protected</h2><p>Security is built into every part of Zobay Ledgers.</p></div><div className="sky vis" style={{ backgroundImage: 'linear-gradient(135deg, rgba(16, 24, 48, 0.55), rgba(59, 108, 246, 0.35)), url("/images/hero/hero-company.jpg")', backgroundSize: "cover", backgroundPosition: "center" }}><div className="mc"><b>Security checks</b><div className="row"><span>Encryption</span><b>On</b></div><div className="row"><span>Daily backup</span><b>Done · 02:00</b></div><div className="row"><span>Role review</span><b>3 roles OK</b></div></div></div><div className="g3"><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Encryption</h3><p>Data is encrypted in transit and at rest.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Daily backups</h3><p>Automatic backups protect against loss.</p></div><div className="cd h"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h3>Access control</h3><p>Role-based permissions for every user.</p></div></div><div className="cd wide rev"><div><h3 style={{"fontSize":"20px","letterSpacing":"-.025em"}}>Practices you can rely on</h3><p style={{"margin":"8px 0 14px"}}>We implement rigorous encryption standards, multi-tenant isolation, role-based access control, and 24/7 infrastructure observability.</p><ul><li>Activity trail of important changes</li><li>Access removed instantly when staff leave</li><li>Regular reviews of infrastructure and access</li></ul></div><div><div className="mc"><b>Activity trail</b><div className="row"><span>Anita edited INV-1038</span><span>10:42</span></div><div className="row"><span>Ravi created QT-219</span><span>10:15</span></div><div className="row"><span>Meena adjusted stock</span><span>09:50</span></div></div></div></div><div className="acc"><details open><summary><span>01</span>Where is my data stored?</summary><p>All customer data is stored in ISO 27001-certified AWS and GCP data centers located in India (Mumbai), complying with all data sovereignty standards.</p></details><details><summary><span>02</span>Who can see my data?</summary><p>Only the people you invite, with the role you choose.</p></details></div></section></div></div></div><TerracottaCtaBanner onNavigate={onNavigate} />
+
+      {/* Sticky Scroll-Synced Company Tabs */}
+      <div className="sticky top-[64px] z-30 border-b border-[#eceef4] bg-white/95 backdrop-blur-md">
+        <div
+          role="tablist"
+          aria-label="Company sections"
+          className="mx-auto max-w-6xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center gap-2"
+        >
+          {COMPANY_TABS.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={handleTabClick(item.id)}
+                style={{
+                  backgroundColor: isActive ? "#101114" : "#f8f9fc",
+                  color: isActive ? "#ffffff" : "#4b5160",
+                  borderColor: isActive ? "#101114" : "#e4e7f0",
+                }}
+                className="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors hover:border-[#3b6cf6]/40"
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* ================= ABOUT ZOBAY ================= */}
+        <section id="s-about" className="scroll-mt-36 py-16 sm:py-20 border-b border-[#eceef4]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3b6cf6]">
+                <Users className="size-3.5" />
+                About Zobay
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#101114]">
+                Software built around how Indian businesses actually work.
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.65] text-[#5c6270]">
+                Zobay, part of Fortune Techcorp, builds dependable operational and financial tools for small and mid-size businesses across India.
+              </p>
+              <p className="mt-3 text-[14px] leading-[1.65] text-[#6b7280]">
+                Sample: We focus on removing everyday friction—clear screens, predictable workflows, and responsive local support so owners can focus on their customers.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 divide-y divide-[#eceef4] border-t border-b border-[#eceef4]">
+              <div className="py-6 flex gap-5 items-start">
+                <span className="text-xs font-semibold tabular-nums text-[#3b6cf6] pt-1">01</span>
+                <div>
+                  <h3 className="text-base font-semibold text-[#101114]">Focused Engineering</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5c6270]">
+                    Sample: Fast, reliable tools engineered to run smoothly on any desk, laptop, or busy shop counter.
+                  </p>
+                </div>
+              </div>
+              <div className="py-6 flex gap-5 items-start">
+                <span className="text-xs font-semibold tabular-nums text-[#3b6cf6] pt-1">02</span>
+                <div>
+                  <h3 className="text-base font-semibold text-[#101114]">Backed by Fortune Techcorp</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5c6270]">
+                    Sample: Operating as part of Fortune Techcorp gives growing businesses long-term stability, continuous updates, and dedicated support.
+                  </p>
+                </div>
+              </div>
+              <div className="py-6 flex gap-5 items-start">
+                <span className="text-xs font-semibold tabular-nums text-[#3b6cf6] pt-1">03</span>
+                <div>
+                  <h3 className="text-base font-semibold text-[#101114]">Customer-Led Roadmap</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5c6270]">
+                    Sample: Every release is shaped by direct feedback from business owners, staff, and accounting partners.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= VISION (SEPARATE SECTION) ================= */}
+        <section id="s-vision" className="scroll-mt-36 py-14 sm:py-16">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#0d0e12] text-white border border-[#1e222a] p-8 sm:p-12 lg:p-14">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#3b6cf6]/20 blur-3xl"
+            />
+            <div className="relative max-w-3xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9ec0ff]">
+                <Eye className="size-3.5" />
+                Our Vision
+              </div>
+              <h2 className="mt-6 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.2] text-white">
+                &ldquo;A country where every business, from the corner shop to the large factory, runs on clear numbers and has the confidence to grow.&rdquo;
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.65] text-[#a7adb8]">
+                Sample: When owners can see cash flow, receivables, and compliance obligations in one place without guesswork, every business can plan ahead and scale sustainably.
+              </p>
+            </div>
+
+            <div className="relative mt-10 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div>
+                <div className="text-sm font-semibold text-white">Built for every scale</div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8a909d]">
+                  Sample: Designed equally for single-counter shops and multi-branch teams.
+                </p>
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-white">Confidence to grow</div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8a909d]">
+                  Sample: Decisions backed by accurate, real-time financial clarity.
+                </p>
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-white">Accessible everywhere</div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#8a909d]">
+                  Sample: Simple enough for any team member to learn in minutes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= MISSION (SEPARATE SECTION) ================= */}
+        <section id="s-mission" className="scroll-mt-36 py-14 sm:py-16 border-b border-[#eceef4]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#dce1ef] bg-[#f7f8fc] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3b6cf6]">
+                <Target className="size-3.5" />
+                Our Mission
+              </div>
+              <h2 className="mt-5 text-2xl sm:text-[34px] font-semibold tracking-[-0.03em] leading-[1.2] text-[#101114]">
+                To give business owners practical software that saves their time, keeps them compliant and shows them where they stand today.
+              </h2>
+              <p className="mt-4 text-[14px] leading-[1.65] text-[#5c6270]">
+                Sample: Every feature is focused on cutting manual paperwork—turning complex daily operations into simple, repeatable habits.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-6">
+                <CheckCircle2 className="size-5 text-[#3b6cf6]" />
+                <h3 className="mt-4 text-sm font-semibold text-[#101114]">Save hours daily</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5c6270]">
+                  Sample: Fast billing, automated payment reminders, and clean ledgers.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-6">
+                <CheckCircle2 className="size-5 text-[#3b6cf6]" />
+                <h3 className="mt-4 text-sm font-semibold text-[#101114]">Stay compliant</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5c6270]">
+                  Sample: GST returns, e-way bills, and e-invoicing handled cleanly.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-6">
+                <CheckCircle2 className="size-5 text-[#3b6cf6]" />
+                <h3 className="mt-4 text-sm font-semibold text-[#101114]">Know where you stand</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5c6270]">
+                  Sample: Clear daily summaries of sales, receivables, and stock.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= CONTACT ================= */}
+        <section id="s-contact" className="scroll-mt-36 py-16 sm:py-20 border-b border-[#eceef4]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3b6cf6]">Contact</span>
+              <h2 className="mt-3 text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#101114]">
+                We would love to hear from you.
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#5c6270]">
+                Questions, feedback, or support—our team replies quickly.
+              </p>
+
+              <div className="mt-8 space-y-5">
+                <div className="flex items-start gap-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                    <Mail className="size-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-semibold text-[#101114]">Email</div>
+                    <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#101114]">
+                      support.ledgers@zobay.in
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                    <Phone className="size-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-semibold text-[#101114]">Phone</div>
+                    <p className="text-sm text-[#5c6270]">+919845066216</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                    <MapPin className="size-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-semibold text-[#101114]">Office</div>
+                    <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                    <Clock className="size-4" />
+                  </span>
+                  <div>
+                    <div className="text-xs font-semibold text-[#101114]">Working hours</div>
+                    <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <form
+                className="form rounded-[24px] border border-[#e6e8f0] bg-[#f8f9fc] p-6 sm:p-8"
+                data-k="contact"
+                noValidate
+              >
+                <label>Full name</label>
+                <input required type="text" placeholder="Your name" />
+                <label>Email</label>
+                <input required type="email" placeholder="you@company.com" />
+                <label>Message</label>
+                <textarea required placeholder="How can we help?"></textarea>
+                <button className="btn dk" type="submit">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PARTNER PROGRAM ================= */}
+        <section id="s-partners" className="scroll-mt-36 py-16 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-6">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#3b6cf6]">
+                Partner Program
+              </span>
+              <h2 className="mt-3 text-3xl sm:text-[36px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#101114]">
+                Grow with us as a certified partner.
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#5c6270]">
+                For CAs, consultants, and resellers who help Indian businesses get organised.
+              </p>
+
+              <div className="mt-8 space-y-4">
+                <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-5">
+                  <div className="text-sm font-semibold text-[#101114]">Earn recurring revenue</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5c6270]">
+                    Receive commission for every client you bring onto the platform.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-5">
+                  <div className="text-sm font-semibold text-[#101114]">Unified partner dashboard</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5c6270]">
+                    Manage client onboarding, renewals, and billing from one place.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-[#e6e8f0] bg-[#f8f9fc] p-5">
+                  <div className="text-sm font-semibold text-[#101114]">Training &amp; priority support</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5c6270]">
+                    Direct access to our onboarding specialists and learning resources.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <form
+                className="form rounded-[24px] border border-[#e6e8f0] bg-[#f8f9fc] p-6 sm:p-8"
+                data-k="partner"
+                noValidate
+              >
+                <div className="mb-5 flex items-center justify-between border-b border-[#e6e8f0] pb-4">
+                  <div>
+                    <h3 className="text-lg font-semibold text-[#101114]">Become a Partner</h3>
+                    <p className="text-xs text-[#5c6270]">We reply within two business days.</p>
+                  </div>
+                  <ArrowUpRight className="size-4 text-[#3b6cf6]" />
+                </div>
+                <label>Full name</label>
+                <input required type="text" placeholder="Your name" />
+                <label>Email</label>
+                <input required type="email" placeholder="you@firm.com" />
+                <label>Firm or company</label>
+                <input required type="text" placeholder="Your firm name" />
+                <button className="btn dk" type="submit">
+                  Apply Now
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <TerracottaCtaBanner onNavigate={onNavigate} />
     </div>
   );
 }

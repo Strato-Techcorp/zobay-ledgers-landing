@@ -1,15 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import AnimatedPricingCards from "../AnimatedPricingCards";
 import FeaturesBentoGrid from "../FeaturesBentoGrid";
 import FeaturesSteps from "../FeaturesSteps";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
-import { CircularTestimonials } from "@/components/ui/circular-testimonials";
-import { PressureGrid } from "@/components/prestigeui/background-grid";
 import { appRoute } from "@/lib/appUrl";
 
 // Marquee keyframes for company logos
@@ -189,19 +186,24 @@ const marqueeKeyframes = `
 
   /* Security & Compliance Section (Full Width Plain Black) */
   .security-fullscreen-section {
-    width: 100vw;
+    width: 100%;
     position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
     background: #1f2127;
     color: #ffffff;
     padding: 64px 0;
-    margin-top: 40px;
-    margin-bottom: 40px;
+    margin-top: 80px;
+    margin-bottom: 0;
     box-sizing: border-box;
   }
+
+  .pricing-fullscreen-section {
+    width: 100%;
+    position: relative;
+    background: linear-gradient(to bottom, #f5f6f8, #f8f9fa, #f1f3f5);
+    padding: 64px 0 56px;
+    box-sizing: border-box;
+  }
+  .pricing-fullscreen-section .ch { margin-bottom: 0; }
 
   /* Transparent Outline Pill with Blinking Green Dot */
   .security-fullscreen-section .pill {
@@ -633,18 +635,8 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
   return (
     <div className={`home-view ${heroEntered ? "is-entered" : "is-entering"}`}>
       <style dangerouslySetInnerHTML={{ __html: marqueeKeyframes }} />
-      <PressureGrid
-        className="bg-white cursor-crosshair select-none touch-pan-y"
-        cellSize={24}
-        accent="Cobalt"
-        depth={1.0}
-        interactive={true}
-        ripples={true}
-        idle={true}
-        fadeEdges="bottom"
-        strokeColor="rgba(0, 0, 0, 0.06)"
-      >
-        <section className="hero w home-hero">
+            <div className="bg-white">
+        <section className="hero container-x home-hero">
           <h1 className="hero-animate-title" style={{ maxWidth: "860px" }}>
             Every invoice, tax split, and rupee—accounted for.
           </h1>
@@ -661,7 +653,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
           </div>
         </section>
 
-        <div className="w">
+        <div className="container-x">
           <div className="hv hero-animate-cards pointer-events-auto">
             <div
               className="ph a group transition-all duration-300 hover:-translate-y-1"
@@ -753,9 +745,9 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             </div>
           </div>
         </div>
-      </PressureGrid>
+      </div>
 
-      <div className="w">
+      <div className="container-x">
         <div className="trust">Run by <b>owners across India</b></div>
         <div className="logos-marquee-wrapper" aria-label="Trusted company logos">
           <div className="logos-marquee-track">
@@ -775,7 +767,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
           </div>
         </div>
       </div>
-      <section className="sec w" id="features">
+      <section className="sec container-x" id="features">
         <div className="ch">
           <span className="pill"><i></i>Product</span>
           <h2>Everything your business needs. Nothing it doesn&apos;t.</h2>
@@ -783,7 +775,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
         </div>
         <FeaturesBentoGrid onNavigate={onNavigate} />
       </section>
-      <section className="sec w">
+      <section className="sec container-x">
         <div className="ch">
           <span className="pill"><i></i>Solutions</span>
           <h2>Built for how you sell.</h2>
@@ -854,7 +846,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
 
       {/* Full Screen Width Plain Black Security Section */}
       <section className="security-fullscreen-section" id="security">
-        <div className="w" style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+        <div className="container-x">
           <div className="ch" style={{ marginBottom: "40px" }}>
             <span className="pill"><i></i>Trust &amp; Security</span>
             <h2 style={{ color: "#ffffff" }}>Your data stays yours.</h2>
@@ -865,7 +857,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
 
           {/* 2-Side Layout like Solutions Section */}
           <div className="security-two-col-grid">
-            {/* Side 1: Certificate Cards Stack (SOC 2 Type II, ISO 27001, Cyber Security) */}
+            {/* Side 1: Certificate Cards Stack (SOC 2 Type II, ISO 27001, Data Protection) */}
             <div className="security-certs-stack">
               {/* Cert 1: SOC 2 Type II */}
               <div className="security-cert-card group">
@@ -903,20 +895,20 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
                 </div>
               </div>
 
-              {/* Cert 3: Cyber Security */}
+              {/* Cert 3: Data Protection */}
               <div className="security-cert-card group">
                 <div className="security-cert-icon-wrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/badges/hd_cyber-security-clean.png"
-                    alt="Cyber Security Protection"
+                    alt="Data Protection Protection"
                     width={60}
                     height={60}
                     className="w-[60px] h-[60px] object-contain transition-transform duration-300 group-hover:scale-105 select-none pointer-events-none"
                   />
                 </div>
                 <div className="security-cert-info">
-                  <h4>Cyber Security</h4>
+                  <h4>Data Protection</h4>
                   <p>Continuous threat monitoring, automated backups, and 256-bit encryption in transit and rest.</p>
                 </div>
               </div>
@@ -945,30 +937,30 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             </div>
           </div>
         </div>
-      </section><section className="sec w">
-        <div className="ch">
-          <span className="pill"><i></i>Pricing</span>
-          <h2>Pay for what you use. Start free.</h2>
-          <p>14-day trial on paid plans. No card. Cancel anytime.</p>
+      </section>
+      <section className="pricing-fullscreen-section" id="pricing">
+        <div className="container-x">
+          <div className="ch">
+            <span className="pill"><i></i>Pricing</span>
+            <h2>Pay for what you use. Start free.</h2>
+            <p>14-day trial on paid plans. No card. Cancel anytime.</p>
+          </div>
         </div>
         <AnimatedPricingCards onRegisterClick={() => { window.location.href = appRoute("/register"); }} />
-        <div className="cta" style={{ "marginTop": "26px" }}>
+        <div className="cta" style={{ marginTop: "8px" }}>
           <a className="btn lt" href="#/Pricing" onClick={(e) => { e.preventDefault(); onNavigate("Pricing"); }}>
             Compare all plans
           </a>
         </div>
       </section>
-      <section className="sec w" id="how">
+      <section className="sec container-x" id="how">
         <div className="ch">
           <span className="pill"><i></i>How it works</span>
           <h2>Live in 3 steps.</h2>
           <p>Sign-up to first invoice in minutes.</p>
         </div>
         <FeaturesSteps />
-      </section>
-
-      <section className="sec w">
-        <div className="gs">
+        <div className="gs" style={{ marginTop: "24px" }}>
           <div className="gc" style={{ alignItems: "flex-start", textAlign: "left" }}>
             <h2
               className="lg:whitespace-nowrap"
@@ -1076,7 +1068,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
         </div>
       </section>
 
-      <section className="sec w">
+      <section className="sec container-x">
         <div className="ch" style={{ textAlign: "center", marginBottom: "32px" }}>
           <span className="pill"><i></i>Reviews</span>
           <h2 style={{ fontSize: "36px", fontWeight: "700", letterSpacing: "-0.03em", color: "#101114" }}>
@@ -1120,7 +1112,7 @@ export default function HomeView({ onNavigate, onOpenModal, showToast }: HomeVie
             ))}
           </div>
         </div>
-      </section><section className="sec w"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{ "marginTop": "30px" }}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner onNavigate={onNavigate} />
+      </section><section className="sec container-x"><div className="ch"><span className="pill"><i></i>Learn</span><h2>Guides for sharper business.</h2><p>GST, cash flow and stock, in plain words.</p></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST Invoicing Basics" /></div><small>GST · 5 min read</small><h3>GST invoicing basics for shop owners</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Cash Flow Control" /></div><small>Accounting · 4 min read</small><h3>7 ways to control your cash flow</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory Best Practices" /></div><small>Inventory · 6 min read</small><h3>Stop running out of best sellers</h3><em>Read more <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div><div className="cta" style={{ "marginTop": "30px" }}><a className="btn dk" href="#/Resources/blog">See all blogs</a></div></section><TerracottaCtaBanner onNavigate={onNavigate} />
     </div>
   );
 }

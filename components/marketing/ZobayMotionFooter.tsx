@@ -1,26 +1,41 @@
 "use client";
 
 import React from "react";
+import { ArrowUp } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Wordmark, useClock } from "@/components/prestigeui/footer-wordmark";
+import { accentVars, preventPlaceholder, ring, scrollToTop } from "@/components/prestigeui/footer-ui";
 
 interface ZobayMotionFooterProps {
   onNavigate: (page: string, sec?: string) => void;
 }
 
 export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps) {
-  const nav = (page: string, sec?: string) => (e: React.MouseEvent) => {
+  const footerRef = React.useRef<HTMLElement>(null);
+  const time = useClock("Asia/Kolkata");
+
+  const nav = (page: string, sec?: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     onNavigate(page, sec);
   };
 
   return (
-    <footer className="w-full mt-0 font-sans bg-[#0d0e12] border-t border-[#1e222a] text-[#9aa0a6]">
-      <div className="max-w-[1320px] mx-auto px-5 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+    <footer
+      ref={footerRef}
+      className={cn(
+        "dark w-full mt-0 overflow-hidden font-sans bg-[#0d0e12] border-t border-[#1e222a] text-[#9aa0a6] [--background:#0d0e12] [--foreground:#f4f5f7] [--border:#1e222a]",
+        accentVars,
+      )}
+    >
+      <div className="container-x py-10 sm:py-14 lg:py-16">
         {/* ================= TOP SECTION ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start pb-10 sm:pb-16">
           {/* Left Column: Heading, Newsletter Form & Consent */}
           <div className="lg:col-span-6 flex flex-col justify-start">
             <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15] mb-6 sm:mb-8">
-              Start billing smarter today.
+              Start billing smarter
+              <br />
+              today.
             </h2>
 
             {/* Newsletter Container */}
@@ -77,18 +92,19 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Location</h4>
                 <p className="text-xs text-[#9aa0a6] leading-relaxed">
-                  Zobay HQ, 123 Business Park<br />
-                  India (placeholder address)
+                  67, Queens Rd, Tasker Town, Shivaji Nagar,
+                  <br />
+                  Bengaluru, Karnataka 560051
                 </p>
               </div>
 
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Email</h4>
                 <a
-                  href="mailto:hello@zobayledger.com"
+                  href="mailto:support.ledgers@zobay.in"
                   className="text-xs text-[#9aa0a6] hover:text-white transition-colors"
                 >
-                  hello@zobayledger.com
+                  support.ledgers@zobay.in
                 </a>
               </div>
             </div>
@@ -97,16 +113,12 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <div className="space-y-5 sm:space-y-6">
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Call us</h4>
-                <p className="text-xs text-[#9aa0a6]">
-                  +91 00000 00000
-                </p>
+                <p className="text-xs text-[#9aa0a6]">+919845066216</p>
               </div>
 
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Working hours</h4>
-                <p className="text-xs text-[#9aa0a6] leading-relaxed">
-                  Mon – Sat, 9:00 AM – 6:00 PM IST
-                </p>
+                <p className="text-xs text-[#9aa0a6] leading-relaxed">Mon – Sat, 9:00 AM – 6:00 PM IST</p>
               </div>
             </div>
           </div>
@@ -124,7 +136,11 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
                 </a>
               </li>
               <li>
-                <a href="#/Product/invoicing" onClick={nav("Product", "invoicing")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Product/invoicing"
+                  onClick={nav("Product", "invoicing")}
+                  className="hover:text-white transition-colors block"
+                >
                   Invoicing &amp; Quotations
                 </a>
               </li>
@@ -134,17 +150,29 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
                 </a>
               </li>
               <li>
-                <a href="#/Product/purchases" onClick={nav("Product", "purchases")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Product/purchases"
+                  onClick={nav("Product", "purchases")}
+                  className="hover:text-white transition-colors block"
+                >
                   Purchases &amp; Payments
                 </a>
               </li>
               <li>
-                <a href="#/Product/inventory" onClick={nav("Product", "inventory")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Product/inventory"
+                  onClick={nav("Product", "inventory")}
+                  className="hover:text-white transition-colors block"
+                >
                   Inventory
                 </a>
               </li>
               <li>
-                <a href="#/Product/features" onClick={nav("Product", "features")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Product/features"
+                  onClick={nav("Product", "features")}
+                  className="hover:text-white transition-colors block"
+                >
                   See all features
                 </a>
               </li>
@@ -156,27 +184,47 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Solutions</h4>
             <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
               <li>
-                <a href="#/Solutions/retail" onClick={nav("Solutions", "retail")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Solutions/retail"
+                  onClick={nav("Solutions", "retail")}
+                  className="hover:text-white transition-colors block"
+                >
                   Retail
                 </a>
               </li>
               <li>
-                <a href="#/Solutions/wholesale" onClick={nav("Solutions", "wholesale")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Solutions/wholesale"
+                  onClick={nav("Solutions", "wholesale")}
+                  className="hover:text-white transition-colors block"
+                >
                   Wholesale &amp; Distribution
                 </a>
               </li>
               <li>
-                <a href="#/Solutions/manufacturing" onClick={nav("Solutions", "manufacturing")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Solutions/manufacturing"
+                  onClick={nav("Solutions", "manufacturing")}
+                  className="hover:text-white transition-colors block"
+                >
                   Manufacturing
                 </a>
               </li>
               <li>
-                <a href="#/Solutions/services" onClick={nav("Solutions", "services")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Solutions/services"
+                  onClick={nav("Solutions", "services")}
+                  className="hover:text-white transition-colors block"
+                >
                   Services &amp; Freelancers
                 </a>
               </li>
               <li>
-                <a href="#/Solutions/businessowners" onClick={nav("Solutions", "businessowners")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Solutions/businessowners"
+                  onClick={nav("Solutions", "businessowners")}
+                  className="hover:text-white transition-colors block"
+                >
                   Business Owners
                 </a>
               </li>
@@ -188,27 +236,47 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Resources</h4>
             <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
               <li>
-                <a href="#/Resources/blog" onClick={nav("Resources", "blog")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Resources/blog"
+                  onClick={nav("Resources", "blog")}
+                  className="hover:text-white transition-colors block"
+                >
                   Blog
                 </a>
               </li>
               <li>
-                <a href="#/Resources/templates" onClick={nav("Resources", "templates")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Resources/templates"
+                  onClick={nav("Resources", "templates")}
+                  className="hover:text-white transition-colors block"
+                >
                   Invoice Templates
                 </a>
               </li>
               <li>
-                <a href="#/Resources/gstguide" onClick={nav("Resources", "gstguide")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Resources/gstguide"
+                  onClick={nav("Resources", "gstguide")}
+                  className="hover:text-white transition-colors block"
+                >
                   GST Guide
                 </a>
               </li>
               <li>
-                <a href="#/Resources/help" onClick={nav("Resources", "help")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Resources/help"
+                  onClick={nav("Resources", "help")}
+                  className="hover:text-white transition-colors block"
+                >
                   Help Centre
                 </a>
               </li>
               <li>
-                <a href="#/Resources/stories" onClick={nav("Resources", "stories")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Resources/stories"
+                  onClick={nav("Resources", "stories")}
+                  className="hover:text-white transition-colors block"
+                >
                   Customer Stories
                 </a>
               </li>
@@ -220,28 +288,48 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Company</h4>
             <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
               <li>
-                <a href="#/Company/about" onClick={nav("Company", "about")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Company/about"
+                  onClick={nav("Company", "about")}
+                  className="hover:text-white transition-colors block"
+                >
                   About Zobay
                 </a>
               </li>
               <li>
-                <a href="#/Company/careers" onClick={nav("Company", "careers")} className="hover:text-white transition-colors block">
-                  Careers
+                <a
+                  href="#/Company/vision"
+                  onClick={nav("Company", "vision")}
+                  className="hover:text-white transition-colors block"
+                >
+                  Vision
                 </a>
               </li>
               <li>
-                <a href="#/Company/contact" onClick={nav("Company", "contact")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Company/mission"
+                  onClick={nav("Company", "mission")}
+                  className="hover:text-white transition-colors block"
+                >
+                  Mission
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#/Company/contact"
+                  onClick={nav("Company", "contact")}
+                  className="hover:text-white transition-colors block"
+                >
                   Contact
                 </a>
               </li>
               <li>
-                <a href="#/Company/partners" onClick={nav("Company", "partners")} className="hover:text-white transition-colors block">
+                <a
+                  href="#/Company/partners"
+                  onClick={nav("Company", "partners")}
+                  className="hover:text-white transition-colors block"
+                >
                   Partner Program
-                </a>
-              </li>
-              <li>
-                <a href="#/Company/security" onClick={nav("Company", "security")} className="hover:text-white transition-colors block">
-                  Security
                 </a>
               </li>
             </ul>
@@ -250,41 +338,49 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
 
         {/* ================= BOTTOM BAR ================= */}
         <div className="pt-8 border-t border-[#1e222a] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e7481] text-center sm:text-left">
-          <div>
-            © 2026 Zobay. Zobay Ledger is a product of Zobay.
-          </div>
+          <div>© 2026 Zobay, a Fortune Techcorp company.</div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5 sm:gap-8">
-            <a
-              href="#/Terms"
-              onClick={nav("Terms")}
-              className="text-[#6e7481] hover:text-white transition-colors"
-            >
+            <a href="#/Terms" onClick={nav("Terms")} className="text-[#6e7481] hover:text-white transition-colors">
               Terms of Service
             </a>
-            <a
-              href="#/Privacy"
-              onClick={nav("Privacy")}
-              className="text-[#6e7481] hover:text-white transition-colors"
-            >
+            <a href="#/Privacy" onClick={nav("Privacy")} className="text-[#6e7481] hover:text-white transition-colors">
               Privacy Policy
             </a>
-            <a
-              href="#/Cookies"
-              onClick={nav("Cookies")}
-              className="text-[#6e7481] hover:text-white transition-colors"
-            >
+            <a href="#/Cookies" onClick={nav("Cookies")} className="text-[#6e7481] hover:text-white transition-colors">
               Cookies
             </a>
-            <a
-              href="#/Refund"
-              onClick={nav("Refund")}
-              className="text-[#6e7481] hover:text-white transition-colors"
-            >
+            <a href="#/Refund" onClick={nav("Refund")} className="text-[#6e7481] hover:text-white transition-colors">
               Refund Policy
             </a>
+            <a
+              href="#"
+              onClick={preventPlaceholder}
+              className={cn("rounded-sm text-[#6e7481] transition-colors hover:text-white", ring)}
+            >
+              Status: <span className="text-[#9aa0a6]">operational</span>
+            </a>
+            <span className="tabular-nums text-[#6e7481]" suppressHydrationWarning>
+              Bengaluru{time ? ` ${time}` : ""}
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollToTop(footerRef.current)}
+              className={cn(
+                "group inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[#9aa0a6] transition-colors hover:text-white",
+                ring,
+              )}
+            >
+              Back to top
+              <ArrowUp className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" strokeWidth={2} />
+            </button>
           </div>
         </div>
+      </div>
+
+      {/* ================= INTERACTIVE WORDMARK ================= */}
+      <div className="px-2 sm:px-4">
+        <Wordmark text="Zobay Ledgers" />
       </div>
     </footer>
   );

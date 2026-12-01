@@ -18,7 +18,7 @@ export default function TerracottaCtaBanner({
 }: TerracottaCtaBannerProps) {
   return (
     <PressureGrid
-      className="bg-white cursor-crosshair select-none touch-pan-y pb-12 sm:pb-16"
+      className="bg-white cursor-crosshair select-none touch-pan-y"
       cellSize={24}
       accent="Cobalt"
       depth={1.0}
@@ -28,7 +28,7 @@ export default function TerracottaCtaBanner({
       fadeEdges="both"
       strokeColor="rgba(0, 0, 0, 0.06)"
     >
-      <section className="sec w cta-wall-section" aria-label="Get started with Zobay Ledger">
+      <section className="sec container-x cta-wall-section" aria-label="Get started with Zobay Ledger">
         <div className="cta-wall-banner">
           <div className="cta">
             <div className="copy">

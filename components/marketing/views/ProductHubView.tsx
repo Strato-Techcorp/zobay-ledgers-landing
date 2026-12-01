@@ -24,24 +24,39 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
 
   useEffect(() => {
     const sectionIds = ["invoicing", "gst", "eway", "einvoice", "purchases", "inventory", "accounting"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id.replace("f-", "");
-            setActiveTab(id);
-          }
+    let ticking = false;
+
+    const updateActiveTab = () => {
+      const triggerY = Math.round(window.innerHeight * 0.42);
+      let nextActive = sectionIds[0];
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(`f-${id}`);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          nextActive = id;
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        nextActive = sectionIds[sectionIds.length - 1];
+      }
+
+      setActiveTab((prev) => (prev === nextActive ? prev : nextActive));
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveTab();
+          ticking = false;
         });
-      },
-      { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 }
-    );
+        ticking = true;
+      }
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(`f-${id}`);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    updateActiveTab();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleTabClick = (id: string, e: React.MouseEvent) => {
@@ -63,7 +78,8 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
       <ProductInteractiveHero />
 
       <div className="features-shell" id="features">
-        <div className={`lay pl ${isDarkActive ? "dk" : ""}`}>
+        <div className="container-x">
+          <div className={`features-layout pl ${isDarkActive ? "dk" : ""}`}>
           {/* Unboxed Clean Sticky Navigation */}
           <aside className="sd">
             <b>All Features</b>
@@ -193,11 +209,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>GST invoices, ready to send</h3>
                       <p>Create polished invoices with automatic tax calculation, saved products and reusable templates.</p>
-                      <div className="fc-badges">
-                        <span>Automatic GST Calculation</span>
-                        <span>Multi-Template PDF</span>
-                        <span>Customer Auto-Fill</span>
-                      </div>
                     </div>
                   </article>
 
@@ -217,11 +228,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Quote to invoice in one click</h3>
                       <p>Convert an accepted quotation into an invoice without retyping customer or item details.</p>
-                      <div className="fc-badges">
-                        <span>1-Click Conversion</span>
-                        <span>Quote Versioning</span>
-                        <span>Discount & Terms</span>
-                      </div>
                     </div>
                   </article>
 
@@ -229,11 +235,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Share, collect and follow up</h3>
                       <p>Send invoices anywhere and track paid, pending, overdue and returned transactions.</p>
-                      <div className="fc-badges">
-                        <span>WhatsApp & Email Sharing</span>
-                        <span>Payment Links</span>
-                        <span>Aging Balance Tracking</span>
-                      </div>
+
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -276,11 +278,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Automatic GST calculation</h3>
                       <p>Apply the right CGST, SGST or IGST using the transaction details.</p>
-                      <div className="fc-badges">
-                        <span>Intra / Inter-State Rules</span>
-                        <span>HSN / SAC Rate Lookup</span>
-                        <span>Reverse Charge Mechanism</span>
-                      </div>
                     </div>
                   </article>
 
@@ -297,11 +294,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Input credit, captured</h3>
                       <p>See claimable GST from purchase bills in one place.</p>
-                      <div className="fc-badges">
-                        <span>GSTR-2B Matching</span>
-                        <span>Eligible vs Ineligible ITC</span>
-                        <span>Reconciliation Reports</span>
-                      </div>
                     </div>
                   </article>
 
@@ -309,11 +301,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>GST summary and readiness</h3>
                       <p>Review output tax, input credit, net payable and return status before filing.</p>
-                      <div className="fc-badges">
-                        <span>GSTR-1 & 3B Ready</span>
-                        <span>JSON / Excel Export</span>
-                        <span>Audit Log Protection</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -359,11 +346,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Create from the invoice</h3>
                       <p>Generate an e-way bill with invoice and consignment details already filled in.</p>
-                      <div className="fc-badges">
-                        <span>Direct Invoice Linking</span>
-                        <span>NIC Portal Sync</span>
-                        <span>Driver WhatsApp Share</span>
-                      </div>
                     </div>
                   </article>
 
@@ -381,11 +363,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Transport details in sync</h3>
                       <p>Manage transporter, vehicle, distance and movement updates in one record.</p>
-                      <div className="fc-badges">
-                        <span>Part-B Vehicle Updates</span>
-                        <span>Distance Auto-Calculation</span>
-                        <span>Transporter ID Linking</span>
-                      </div>
                     </div>
                   </article>
 
@@ -393,11 +370,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Track validity before expiry</h3>
                       <p>See active, extended and expiring consignments before action is needed.</p>
-                      <div className="fc-badges">
-                        <span>Live Expiry Warnings</span>
-                        <span>1-Click Validity Extension</span>
-                        <span>Consignment Archive</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -479,11 +451,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>IRN and QR, together</h3>
                       <p>Generate the IRN and print-ready QR code from the invoice.</p>
-                      <div className="fc-badges">
-                        <span>64-Character IRN</span>
-                        <span>Signed QR Generation</span>
-                        <span>Government IRP Gateway</span>
-                      </div>
                     </div>
                   </article>
 
@@ -500,11 +467,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Validate before you send</h3>
                       <p>Check GSTIN, HSN/SAC, place of supply and tax split before submission.</p>
-                      <div className="fc-badges">
-                        <span>Live GSTIN Verification</span>
-                        <span>Mandatory Field Guard</span>
-                        <span>Error Auto-Highlight</span>
-                      </div>
                     </div>
                   </article>
 
@@ -512,11 +474,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Status and corrections</h3>
                       <p>Track issued, queued and cancelled e-invoices in one list.</p>
-                      <div className="fc-badges">
-                        <span>Batch Generation</span>
-                        <span>Cancellation within 24h</span>
-                        <span>E-way Bill Sync</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -557,11 +514,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Ask, compare and choose</h3>
                       <p>Collect supplier quotes and select the right price before ordering.</p>
-                      <div className="fc-badges">
-                        <span>Multi-Vendor RFQs</span>
-                        <span>Side-by-Side Comparison</span>
-                        <span>1-Click PO Creation</span>
-                      </div>
                     </div>
                   </article>
 
@@ -582,11 +534,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Bills update the business</h3>
                       <p>Connect purchase orders, vendor bills, stock and input credit.</p>
-                      <div className="fc-badges">
-                        <span>3-Way PO Matching</span>
-                        <span>Auto Stock Inward</span>
-                        <span>Direct ITC Capture</span>
-                      </div>
                     </div>
                   </article>
 
@@ -594,11 +541,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Know what you owe</h3>
                       <p>Track supplier balances, due dates and payment priorities.</p>
-                      <div className="fc-badges">
-                        <span>Supplier Aging Schedule</span>
-                        <span>Due Date Reminders</span>
-                        <span>Partial Payment Records</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -644,11 +586,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Add products once. Track every movement.</h3>
                       <p>Stock goes up on purchases and down on sales, with products, units and tax rates stored together.</p>
-                      <div className="fc-badges">
-                        <span>Real-Time Stock Adjustment</span>
-                        <span>Multi-Unit Support</span>
-                        <span>Item Movement History</span>
-                      </div>
                     </div>
                   </article>
 
@@ -665,11 +602,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Handle returns and see stock value</h3>
                       <p>Record sales or purchase returns and understand the value of the stock you hold.</p>
-                      <div className="fc-badges">
-                        <span>Valuation (FIFO / Average)</span>
-                        <span>Debit / Credit Note Sync</span>
-                        <span>Damaged Stock Tracking</span>
-                      </div>
                     </div>
                   </article>
 
@@ -677,11 +609,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Reorder before the shelf is empty</h3>
                       <p>Set low-stock thresholds, receive alerts and raise purchase orders when needed.</p>
-                      <div className="fc-badges">
-                        <span>Low-Stock Thresholds</span>
-                        <span>Automated Reorder Prompts</span>
-                        <span>Fast / Slow Moving Analysis</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -726,11 +653,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Profit and loss, plainly</h3>
                       <p>See sales, purchases, expenses and net profit for any period.</p>
-                      <div className="fc-badges">
-                        <span>Real-Time P&L</span>
-                        <span>Revenue vs Expense Split</span>
-                        <span>Monthly Trends</span>
-                      </div>
                     </div>
                   </article>
 
@@ -747,11 +669,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Cash that stays in step</h3>
                       <p>Follow receipts, payments and running balances day by day.</p>
-                      <div className="fc-badges">
-                        <span>Daily Cash & Bank Book</span>
-                        <span>Bank Reconciliation</span>
-                        <span>Inflow / Outflow Summary</span>
-                      </div>
                     </div>
                   </article>
 
@@ -759,11 +676,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="ft2">
                       <h3>Books your CA can use</h3>
                       <p>Keep balance sheet, ledger history, exports and accountant access organised.</p>
-                      <div className="fc-badges">
-                        <span>Balance Sheet & Trial Balance</span>
-                        <span>Dedicated CA Portal Login</span>
-                        <span>1-Click Excel / Tally Export</span>
-                      </div>
                     </div>
                     <div className="sn">
                       <div className="ui">
@@ -784,6 +696,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </div>
             </section>
           </div>
+        </div>
         </div>
       </div>
 

@@ -37,7 +37,7 @@ export function PageInteractiveHero({
       fadeEdges="bottom"
       strokeColor="rgba(0, 0, 0, 0.06)" // light subtle grid lines
     >
-      <div className="max-w-4xl px-6 py-8 md:py-10 text-center mx-auto flex flex-col items-center">
+      <div className="container-x py-8 md:py-10 text-center flex flex-col items-center">
         {/* Pill */}
         <span className="pill light-pill mb-2.5">
           <i></i>{pill}
