@@ -4,7 +4,7 @@ import React from "react";
 
 export function TermsView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div className="legal-view w" style={{ padding: "48px 24px 80px", maxWidth: 900 }}>
+    <div className="legal-view container-x" style={{ paddingTop: 48, paddingBottom: 80 }}>
       <span className="pill"><i></i>Legal</span>
       <h1 style={{ fontSize: 36, fontWeight: 600, margin: "16px 0 8px", letterSpacing: "-0.03em" }}>Terms of Service</h1>
       <p style={{ color: "#6b6f76", fontSize: 13, marginBottom: 32 }}>Last updated: January 2026</p>
@@ -45,7 +45,7 @@ export function TermsView({ onNavigate }: { onNavigate?: (page: string) => void 
 
 export function PrivacyView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div className="legal-view w" style={{ padding: "48px 24px 80px", maxWidth: 900 }}>
+    <div className="legal-view container-x" style={{ paddingTop: 48, paddingBottom: 80 }}>
       <span className="pill"><i></i>Privacy</span>
       <h1 style={{ fontSize: 36, fontWeight: 600, margin: "16px 0 8px", letterSpacing: "-0.03em" }}>Privacy Policy</h1>
       <p style={{ color: "#6b6f76", fontSize: 13, marginBottom: 32 }}>Last updated: January 2026</p>
@@ -81,7 +81,7 @@ export function PrivacyView({ onNavigate }: { onNavigate?: (page: string) => voi
 
 export function CookiesView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div className="legal-view w" style={{ padding: "48px 24px 80px", maxWidth: 900 }}>
+    <div className="legal-view container-x" style={{ paddingTop: 48, paddingBottom: 80 }}>
       <span className="pill"><i></i>Cookies</span>
       <h1 style={{ fontSize: 36, fontWeight: 600, margin: "16px 0 8px", letterSpacing: "-0.03em" }}>Cookie Policy</h1>
       <p style={{ color: "#6b6f76", fontSize: 13, marginBottom: 32 }}>Last updated: January 2026</p>
@@ -107,7 +107,7 @@ export function CookiesView({ onNavigate }: { onNavigate?: (page: string) => voi
 
 export function RefundView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div className="legal-view w" style={{ padding: "48px 24px 80px", maxWidth: 900 }}>
+    <div className="legal-view container-x" style={{ paddingTop: 48, paddingBottom: 80 }}>
       <span className="pill"><i></i>Refunds</span>
       <h1 style={{ fontSize: 36, fontWeight: 600, margin: "16px 0 8px", letterSpacing: "-0.03em" }}>Cancellation &amp; Refund Policy</h1>
       <p style={{ color: "#6b6f76", fontSize: 13, marginBottom: 32 }}>Last updated: January 2026</p>
@@ -138,7 +138,7 @@ export function RefundView({ onNavigate }: { onNavigate?: (page: string) => void
 
 export function NotFoundHubView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div className="legal-view w" style={{ padding: "80px 24px", textAlign: "center", maxWidth: 640 }}>
+    <div className="legal-view container-x" style={{ paddingTop: 80, paddingBottom: 80, textAlign: "center" }}>
       <span className="pill"><i></i>404</span>
       <h1 style={{ fontSize: 44, fontWeight: 600, margin: "20px 0 12px", letterSpacing: "-0.03em" }}>Page Not Found</h1>
       <p style={{ color: "#6b6f76", fontSize: 15, marginBottom: 32 }}>The requested section or resource could not be found. Please check the link or return to our home page.</p>

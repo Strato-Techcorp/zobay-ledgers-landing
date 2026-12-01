@@ -35,7 +35,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
 
   return (
     <div
-      className="relative left-1/2 -translate-x-1/2 w-screen px-5 py-12 sm:px-10 sm:py-16 lg:px-16 bg-gradient-to-b from-[#f5f6f8] via-[#f8f9fa] to-[#f1f3f5]"
+      className="container-x py-12 sm:py-16"
     >
       <style>{`
         .pricing-outline-btn {
@@ -80,7 +80,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
       </div>
 
       {/* Stepped 4-Column Pricing Grid (wider, uniform border radius, bottom-aligned) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-5 lg:items-end max-w-[1340px] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-5 lg:items-end">
         {/* 1. Starter Card */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

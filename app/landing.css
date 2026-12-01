@@ -21,7 +21,6 @@ html.lenis body {
 html {
   overscroll-behavior-y: none;
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -195,9 +194,11 @@ html {
   }
 
   .w {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 24px;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+    box-sizing: border-box;
   }
 
   .sec {
@@ -243,9 +244,6 @@ html {
   }
 
   .nav {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 24px;
     height: 72px;
     display: flex;
     align-items: center;
@@ -544,9 +542,8 @@ html {
   .home-view>.hero {
     background-image: none !important;
     background: transparent !important;
-    padding: 56px clamp(16px, 3vw, 24px) 24px !important;
-    max-width: 1240px;
-    margin: 0 auto;
+    padding-top: 56px !important;
+    padding-bottom: 24px !important;
   }
 
   .home-hero::before,
@@ -1329,8 +1326,10 @@ html {
   .gs {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
-    background: #f5f5f7;
+    background: #ffffff;
+    border: 1px solid #e6e6ec;
     border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(16, 17, 20, 0.04);
     overflow: hidden;
     align-items: stretch;
   }
@@ -1939,7 +1938,7 @@ html {
     padding-top: clamp(30px, 4vw, 60px);
   }
 
-  /* All Features: Exact Match with Top Navbar Container (1120px) */
+  /* All Features: Shared .container-x + .features-layout */
   .features-shell {
     width: 100%;
     margin: 0;
@@ -1950,14 +1949,14 @@ html {
     position: relative;
   }
 
+  .features-layout,
   .lay.pl {
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
     gap: 0;
     align-items: stretch;
     width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
     min-height: 100vh;
@@ -1968,6 +1967,7 @@ html {
   .pl .sd {
     position: sticky;
     top: 76px;
+    align-self: start;
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -1991,7 +1991,7 @@ html {
     font-weight: 700;
     color: #101114 !important;
     letter-spacing: -0.03em;
-    padding: 0 0 24px 16px;
+    padding: 0 0 24px 0;
     border-bottom: none;
     margin-bottom: 4px;
     display: block;
@@ -2110,7 +2110,6 @@ html {
     justify-content: center;
     background: var(--b) !important;
     color: var(--t) !important;
-    scroll-snap-align: start;
     scroll-margin-top: 76px;
     box-sizing: border-box;
     transition: background 0.3s ease, color 0.3s ease;
@@ -2268,7 +2267,7 @@ html {
   /* Section Header */
   .fhd {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-columns: 1fr 1fr;
     gap: 32px;
     align-items: flex-end;
     margin-bottom: clamp(24px, 3vh, 36px);
@@ -2287,7 +2286,7 @@ html {
     font-size: 14px;
     line-height: 1.6;
     max-width: 480px;
-    margin-left: auto;
+    margin-left: 0;
   }
 
   /* Grid of Cards */
@@ -2295,7 +2294,9 @@ html {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
+    row-gap: 18px;
     width: 100%;
+    align-items: stretch;
   }
 
   .fc {
@@ -2312,6 +2313,31 @@ html {
     box-shadow: none !important;
   }
 
+  .fc:not(.c3) {
+    grid-row: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    gap: 18px;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .fc:not(.c3) .sn {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fc:not(.c3) .ui {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .fc:hover {
     transform: none !important;
     box-shadow: none !important;
@@ -2320,9 +2346,20 @@ html {
   .fc.c3 {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: clamp(24px, 3.5vw, 48px);
+    gap: 32px;
+    margin-top: 10px;
+  }
+
+  .fb.lt .fc.c3 {
+    border-top: 1px solid #e5e7eb !important;
+    padding-top: 28px !important;
+  }
+
+  .fb.dk .fc.c3 {
+    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding-top: 28px !important;
   }
 
   .fc h3 {
@@ -2349,6 +2386,7 @@ html {
 
   /* Accurate realistic UI preview snippets */
   .ui {
+    width: 100%;
     background: #ffffff;
     color: #1f2937;
     border: 1px solid rgba(0, 0, 0, 0.06);
@@ -2725,27 +2763,33 @@ html {
     cursor: pointer;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1023px) {
     .features-shell {
       padding: 0;
     }
 
+    .features-layout,
     .lay.pl {
-      display: block;
+      grid-template-columns: 1fr;
+      gap: 0;
       padding: 0;
+      min-height: auto;
     }
 
     .pl .sd {
       position: sticky;
-      top: 64px;
+      top: 72px;
+      display: flex;
       flex-direction: row;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
+      white-space: nowrap;
+      flex-wrap: nowrap;
       max-height: none;
       border-radius: 0;
       margin-bottom: 0;
-      padding: 10px 16px;
+      padding: 10px 0;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -2766,7 +2810,7 @@ html {
     }
 
     .pl .sd a.on {
-      border-radius: 99px;
+      border-radius: 99px !important;
       background: #1E40AF !important;
       color: #ffffff !important;
     }
@@ -2778,7 +2822,8 @@ html {
     }
 
     .fb {
-      padding: 32px 18px;
+      padding: 32px 0;
+      min-height: auto;
       margin-bottom: 0;
       border-radius: 0;
       clip-path: none;
@@ -2798,19 +2843,55 @@ html {
       margin-left: 0;
     }
 
+    .fc.c3 {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 639px) {
     .fgrid {
       grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .fc {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .fc:not(.c3) {
+      grid-row: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fc:not(.c3) .sn,
+    .fc:not(.c3) .ui {
+      height: auto;
+      flex: none;
     }
 
     .fc.c3 {
       grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 4px;
+      padding-top: 22px !important;
     }
-  }
 
-  @media (max-width: 640px) {
-    .fc {
+    .stt {
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 16px;
+    }
+
+    .tl.c2,
+    .tl.c3 {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .two {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -2929,6 +3010,14 @@ html {
     scroll-margin-top: 116px;
     padding-top: 16px;
     padding-bottom: clamp(64px, 7vw, 112px);
+  }
+
+  .mn > .fs:last-child {
+    padding-bottom: 0;
+  }
+
+  .mn > .fb.lt:last-child {
+    padding-bottom: 0;
   }
 
   .fh {
@@ -3227,7 +3316,7 @@ html {
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1023px) {
     .lay {
       grid-template-columns: 1fr;
       gap: 0;
@@ -3236,20 +3325,23 @@ html {
 
     .sd {
       top: 72px;
+      display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
+      white-space: nowrap;
+      flex-wrap: nowrap;
       max-height: none;
       border-radius: 0;
-      margin: 0 calc(-1 * clamp(20px, 5vw, 96px));
-      padding: 10px clamp(20px, 5vw, 96px);
+      border-right: none;
+      margin: 0 0 24px 0;
+      padding: 10px 0;
       background: rgba(255, 255, 255, 0.92);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid #eeeef2;
       z-index: 6;
-      margin-bottom: 24px;
     }
 
     .sd b,
@@ -3407,12 +3499,7 @@ html {
   }
 
   @media (max-width: 480px) {
-    .w {
-      padding: 0 14px;
-    }
-
     .nav {
-      padding: 0 14px;
       gap: 8px;
     }
 
@@ -3620,7 +3707,7 @@ html {
    ========================================================================== */
 .cta-wall-section {
   padding-top: 80px;
-  padding-bottom: 48px;
+  padding-bottom: 80px;
 }
 
 .cta-wall-banner {

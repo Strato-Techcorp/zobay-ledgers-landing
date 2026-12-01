@@ -22,7 +22,9 @@ export default function PricingView({ onNavigate }: ViewProps) {
       </section>
 
       <section className="sec w" style={{ paddingTop: 30 }}>
-        <AnimatedPricingCards />
+        <div className="bg-gradient-to-b from-[#f5f6f8] via-[#f8f9fa] to-[#f1f3f5]">
+          <AnimatedPricingCards />
+        </div>
       </section>
 
       <section className="sec w">

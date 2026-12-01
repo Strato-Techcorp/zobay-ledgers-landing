@@ -17,7 +17,7 @@ export function ProductInteractiveHero() {
       fadeEdges="bottom"
       strokeColor="rgba(0, 0, 0, 0.06)" // light subtle grid lines
     >
-      <div className="max-w-4xl px-6 py-8 md:py-10 text-center mx-auto flex flex-col items-center">
+      <div className="container-x py-8 md:py-10 text-center flex flex-col items-center">
         {/* Exact original Product Pill */}
         <span className="pill light-pill mb-2.5">
           <i></i>Product
@@ -25,7 +25,7 @@ export function ProductInteractiveHero() {
 
         {/* Exact original Heading in One Line, No Shadow */}
         <h1
-          className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] whitespace-nowrap select-none"
+          className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] sm:whitespace-nowrap select-none"
           style={{ letterSpacing: "-0.035em", textShadow: "none" }}
         >
           One app. Your whole business.

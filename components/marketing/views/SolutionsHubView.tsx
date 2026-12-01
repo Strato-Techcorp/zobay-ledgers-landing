@@ -24,24 +24,39 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
 
   useEffect(() => {
     const sectionIds = ["retail", "wholesale", "manufacturing", "services", "businessowners"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id.replace("s-", "");
-            setActiveTab(id);
-          }
+    let ticking = false;
+
+    const updateActiveTab = () => {
+      const triggerY = Math.round(window.innerHeight * 0.42);
+      let nextActive = sectionIds[0];
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(`s-${id}`);
+        if (el && el.getBoundingClientRect().top <= triggerY) {
+          nextActive = id;
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        nextActive = sectionIds[sectionIds.length - 1];
+      }
+
+      setActiveTab((prev) => (prev === nextActive ? prev : nextActive));
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveTab();
+          ticking = false;
         });
-      },
-      { rootMargin: "-25% 0px -50% 0px", threshold: 0.1 }
-    );
+        ticking = true;
+      }
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(`s-${id}`);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    updateActiveTab();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleTabClick = (id: string, e: React.MouseEvent) => {
@@ -70,7 +85,8 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
       />
 
       <div className="features-shell" id="solutions">
-        <div className={`lay pl ${isDarkActive ? "dk" : ""}`}>
+        <div className="container-x">
+          <div className={`features-layout pl ${isDarkActive ? "dk" : ""}`}>
           {/* Left Navigation Sidebar: Pure White, Matching Top Navbar */}
           <aside className="sd">
             <b>Solutions</b>
@@ -170,11 +186,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Bill customers in seconds</h3>
                       <p>Find saved products, apply prices and discounts, record payment and share a receipt without slowing down the counter.</p>
-                      <div className="fc-badges">
-                        <span>Fast Barcode & Search</span>
-                        <span>UPI / Cash / Card</span>
-                        <span>Instant WhatsApp Receipt</span>
-                      </div>
                       <span className="bn">Shorter queues and faster customer service.</span>
                     </div>
                   </article>
@@ -193,11 +204,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Know what is available</h3>
                       <p>Stock reduces after every sale and increases when purchases are received, so you can sell with confidence.</p>
-                      <div className="fc-badges">
-                        <span>Automatic Deduction</span>
-                        <span>Low-Stock Alerts</span>
-                        <span>Reorder Thresholds</span>
-                      </div>
                       <span className="bn">Fewer stock surprises and fewer promises you cannot fulfil.</span>
                     </div>
                   </article>
@@ -206,11 +212,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Close the day with clarity</h3>
                       <p>Review daily sales, cash, digital payments, GST and low-stock items from one simple view.</p>
-                      <div className="fc-badges">
-                        <span>Day-End Summary</span>
-                        <span>Cash Drawer Balancing</span>
-                        <span>Daily GST Register</span>
-                      </div>
                       <span className="bn">Know how the day performed without checking multiple registers.</span>
                     </div>
                     <div className="sn">
@@ -264,11 +265,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Respond to orders quickly</h3>
                       <p>Create quotations with multiple products, send them to customers and convert accepted quotes into invoices without retyping.</p>
-                      <div className="fc-badges">
-                        <span>Multi-Item Quotations</span>
-                        <span>1-Click Conversion</span>
-                        <span>Price Tier Rules</span>
-                      </div>
                       <span className="bn">Respond faster and reduce order-entry work.</span>
                     </div>
                   </article>
@@ -287,11 +283,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Know who owes you</h3>
                       <p>See customer balances, overdue amounts, payment history and statements by party and by age.</p>
-                      <div className="fc-badges">
-                        <span>Party Ledgers</span>
-                        <span>Aging Analysis</span>
-                        <span>Statement Sharing</span>
-                      </div>
                       <span className="bn">Follow up with customers using facts instead of guesswork.</span>
                     </div>
                   </article>
@@ -300,11 +291,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Keep suppliers and stock aligned</h3>
                       <p>Connect supplier quotations, purchase orders, vendor bills and received stock in one traceable flow.</p>
-                      <div className="fc-badges">
-                        <span>Purchase Orders</span>
-                        <span>Vendor Bills</span>
-                        <span>Stock Receipt Sync</span>
-                      </div>
                       <span className="bn">Avoid missing stock, duplicate ordering and unclear supplier dues.</span>
                     </div>
                     <div className="sn">
@@ -360,11 +346,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Know what is available for production</h3>
                       <p>Track raw materials, packaging items and finished goods separately so your team knows what can be used, sold or reordered.</p>
-                      <div className="fc-badges">
-                        <span>Raw Material Tracking</span>
-                        <span>Finished Goods Batches</span>
-                        <span>Packaging Inventory</span>
-                      </div>
                       <span className="bn">Reduce stoppages caused by missing materials.</span>
                     </div>
                   </article>
@@ -383,11 +364,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Keep supplier buying organised</h3>
                       <p>Request supplier quotes, raise purchase orders, record bills and update stock when materials are received.</p>
-                      <div className="fc-badges">
-                        <span>Vendor Quotations</span>
-                        <span>Material Inward Receipt</span>
-                        <span>Input Tax Reconciliation</span>
-                      </div>
                       <span className="bn">Create a clearer trail from supplier request to material receipt.</span>
                     </div>
                   </article>
@@ -396,11 +372,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>See the numbers behind every sale</h3>
                       <p>Review purchase costs, margins, input credit, GST and e-way bill information before goods move out.</p>
-                      <div className="fc-badges">
-                        <span>Unit Cost Margins</span>
-                        <span>Input Tax Credit</span>
-                        <span>Outward E-way Bill</span>
-                      </div>
                       <span className="bn">Make margin and dispatch decisions with more confidence.</span>
                     </div>
                     <div className="sn">
@@ -452,11 +423,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Send a clear quote quickly</h3>
                       <p>Create polished quotations with services, quantities, fees, taxes, timelines and payment terms.</p>
-                      <div className="fc-badges">
-                        <span>Service Line Items</span>
-                        <span>Payment Milestones</span>
-                        <span>Custom Scope & Terms</span>
-                      </div>
                       <span className="bn">Make a professional first impression and reduce back-and-forth.</span>
                     </div>
                   </article>
@@ -478,11 +444,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Turn approved work into an invoice</h3>
                       <p>Convert the accepted quote into an invoice while keeping the client, work details and agreed amount connected.</p>
-                      <div className="fc-badges">
-                        <span>1-Click Conversion</span>
-                        <span>Automatic GST Rules</span>
-                        <span>Branded PDF Invoices</span>
-                      </div>
                       <span className="bn">Bill sooner without rebuilding the document from scratch.</span>
                     </div>
                   </article>
@@ -491,11 +452,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>See what is still due</h3>
                       <p>Track sent, paid, partially paid and overdue invoices, then share statements when a client needs a reminder.</p>
-                      <div className="fc-badges">
-                        <span>Part-Payment Tracking</span>
-                        <span>Instant WhatsApp Link</span>
-                        <span>Client Statement PDF</span>
-                      </div>
                       <span className="bn">Improve cash flow without awkward manual tracking.</span>
                     </div>
                     <div className="sn">
@@ -548,11 +504,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>See the numbers that matter</h3>
                       <p>Review sales, purchases, profit, GST, customer dues and stock value from one owner-friendly dashboard.</p>
-                      <div className="fc-badges">
-                        <span>Live Owner Dashboard</span>
-                        <span>Cash Flow Summary</span>
-                        <span>Stock Asset Valuation</span>
-                      </div>
                       <span className="bn">Spend less time collecting updates from different people.</span>
                     </div>
                   </article>
@@ -572,11 +523,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Give your team the right access</h3>
                       <p>Let staff handle daily billing and purchases while you retain visibility over sensitive reports and business numbers.</p>
-                      <div className="fc-badges">
-                        <span>Role-Based Permissions</span>
-                        <span>Hidden P&L Access</span>
-                        <span>Audit Action Log</span>
-                      </div>
                       <span className="bn">Delegate work without losing control.</span>
                     </div>
                   </article>
@@ -585,11 +531,6 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                     <div className="ft2">
                       <h3>Plan with real numbers</h3>
                       <p>Use current cash, profit, stock and dues information to decide what to reorder, collect, spend or improve next.</p>
-                      <div className="fc-badges">
-                        <span>Daily Decisions</span>
-                        <span>Month-End Projections</span>
-                        <span>Tax Balance Alerts</span>
-                      </div>
                       <span className="bn">Replace delayed updates with practical daily decisions.</span>
                     </div>
                     <div className="sn">
@@ -620,6 +561,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
               </div>
             </section>
           </div>
+        </div>
         </div>
       </div>
 

@@ -115,7 +115,7 @@ export default function FeaturesSteps() {
                     <div className="flex items-center justify-between rounded-[10px] border border-[#e6e6ec] bg-[#fafbfc] px-3 py-2 mb-3.5 h-[36px]">
                       <span className="text-[12px] font-medium text-[#101114] tabular-nums">
                         {typedPhone || (
-                          <span className="text-[#9ca3af]">+91 00000 00000</span>
+                          <span className="text-[#9ca3af]">+919845066216</span>
                         )}
                         {!step1Done && phoneChars < FULL_PHONE.length && (
                           <span className="inline-block w-[1.5px] h-3.5 bg-[#3b6cf6] ml-0.5 align-middle animate-pulse" />

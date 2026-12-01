@@ -28,7 +28,7 @@ export default function BookDemoHubView({ showToast }: { showToast: (m: string) 
         secondaryBtnText="Pricing"
         secondaryBtnHref="#/Pricing"
       />
-      <section className="sec w">
+      <section className="sec container-x">
         <div className="g2">
           <div>
             <div className="ls" style={{ gridTemplateColumns: "1fr" }}>
