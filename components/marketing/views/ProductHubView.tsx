@@ -10,14 +10,20 @@ interface ProductHubViewProps {
 }
 
 export default function ProductHubView({ onNavigate, activeSec }: ProductHubViewProps) {
-  const [activeTab, setActiveTab] = useState<string>("invoicing");
+  const [activeTab, setActiveTab] = useState<string>(() => activeSec || "invoicing");
+  const isManualScrollingRef = React.useRef<boolean>(Boolean(activeSec));
 
   useEffect(() => {
     if (activeSec) {
       setActiveTab(activeSec);
       const el = document.getElementById(`f-${activeSec}`);
       if (el) {
+        isManualScrollingRef.current = true;
         el.scrollIntoView({ behavior: "smooth", block: "start" });
+        const timer = window.setTimeout(() => {
+          isManualScrollingRef.current = false;
+        }, 750);
+        return () => window.clearTimeout(timer);
       }
     }
   }, [activeSec]);
@@ -27,6 +33,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
     let ticking = false;
 
     const updateActiveTab = () => {
+      if (isManualScrollingRef.current) return;
       const triggerY = Math.round(window.innerHeight * 0.42);
       let nextActive = sectionIds[0];
 
@@ -64,9 +71,13 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
     setActiveTab(id);
     const target = document.getElementById(`f-${id}`);
     if (target) {
+      isManualScrollingRef.current = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => {
+        isManualScrollingRef.current = false;
+      }, 750);
       if (window.history.replaceState) {
-        window.history.replaceState(null, "", `#/Product#f-${id}`);
+        window.history.replaceState(null, "", `/Product/${id}`);
       }
     }
   };

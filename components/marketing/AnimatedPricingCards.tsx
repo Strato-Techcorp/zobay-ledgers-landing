@@ -346,7 +346,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
 
             <a
-              href="#/Company/contact"
+              href="/About/contact"
               className="pricing-outline-btn mt-5 block w-full rounded-[10px] border border-[#d9dce3] hover:-translate-y-0.5 py-2.5 text-center text-[13.5px] font-semibold transition-all duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               Talk to Sales

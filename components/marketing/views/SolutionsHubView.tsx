@@ -10,14 +10,20 @@ interface SolutionsHubViewProps {
 }
 
 export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHubViewProps) {
-  const [activeTab, setActiveTab] = useState<string>("retail");
+  const [activeTab, setActiveTab] = useState<string>(() => activeSec || "retail");
+  const isManualScrollingRef = React.useRef<boolean>(Boolean(activeSec));
 
   useEffect(() => {
     if (activeSec) {
       setActiveTab(activeSec);
       const el = document.getElementById(`s-${activeSec}`);
       if (el) {
+        isManualScrollingRef.current = true;
         el.scrollIntoView({ behavior: "smooth", block: "start" });
+        const timer = window.setTimeout(() => {
+          isManualScrollingRef.current = false;
+        }, 750);
+        return () => window.clearTimeout(timer);
       }
     }
   }, [activeSec]);
@@ -27,6 +33,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
     let ticking = false;
 
     const updateActiveTab = () => {
+      if (isManualScrollingRef.current) return;
       const triggerY = Math.round(window.innerHeight * 0.42);
       let nextActive = sectionIds[0];
 
@@ -64,9 +71,13 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
     setActiveTab(id);
     const target = document.getElementById(`s-${id}`);
     if (target) {
+      isManualScrollingRef.current = true;
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => {
+        isManualScrollingRef.current = false;
+      }, 750);
       if (window.history.replaceState) {
-        window.history.replaceState(null, "", `#/Solutions#s-${id}`);
+        window.history.replaceState(null, "", `/Solutions/${id}`);
       }
     }
   };
@@ -81,7 +92,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
         description="Pick your industry or role on the left and see how Zobay Ledgers fits. Everything is on this page."
         primaryBtnText="Get Started Free"
         secondaryBtnText="Talk to Sales"
-        secondaryBtnHref="#/Company/contact"
+        secondaryBtnHref="/About/contact"
       />
 
       <div className="features-shell" id="solutions">

@@ -1,8 +1,17 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Clock,
+  FileText,
+  Files,
+  LifeBuoy,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import PageInteractiveHero from "../PageInteractiveHero";
 
@@ -12,9 +21,242 @@ interface ResourcesHubViewProps {
   activeSec: string;
 }
 
-export default function ResourcesHubView({ onNavigate, onOpenModal, activeSec }: ResourcesHubViewProps) {
+const RESOURCES_TABS = [
+  { id: "blog", label: "Blog", icon: FileText },
+  { id: "templates", label: "Invoice Templates", icon: Files },
+  { id: "gstguide", label: "GST Guide", icon: ShieldCheck },
+  { id: "help", label: "Help Centre", icon: LifeBuoy },
+] as const;
+
+type ResourcesTabId = (typeof RESOURCES_TABS)[number]["id"];
+
+function resolveTab(sec: string): ResourcesTabId {
+  return RESOURCES_TABS.some((t) => t.id === sec) ? (sec as ResourcesTabId) : "blog";
+}
+
+const BLOG_CATEGORIES = ["All", "GST", "Accounting", "Inventory", "Productivity"] as const;
+
+const BLOG_POSTS = [
+  {
+    cat: "GST",
+    meta: "GST · 5 min read",
+    title: "GST Invoicing Basics Every Shop Owner Should Know",
+    img: "/images/people/blog-gst.jpg",
+    alt: "GST",
+    ph: "a",
+  },
+  {
+    cat: "Accounting",
+    meta: "Accounting · 4 min read",
+    title: "7 Simple Ways to Take Control of Your Cash Flow",
+    img: "/images/people/blog-cashflow.jpg",
+    alt: "Accounting",
+    ph: "b",
+  },
+  {
+    cat: "Inventory",
+    meta: "Inventory · 6 min read",
+    title: "How to Stop Running Out of Your Best-Selling Items",
+    img: "/images/people/blog-inventory.jpg",
+    alt: "Inventory",
+    ph: "c",
+  },
+  {
+    cat: "Productivity",
+    meta: "Productivity · 3 min read",
+    title: "Create a Professional Invoice in Under a Minute",
+    img: "/images/people/manufacturing-head.jpg",
+    alt: "Customer Story",
+    ph: "d",
+  },
+  {
+    cat: "GST",
+    meta: "GST · 5 min read",
+    title: "E-way Bills Explained in Plain Language",
+    img: "/images/people/business-growth.jpg",
+    alt: "Customer Story",
+    ph: "e",
+  },
+  {
+    cat: "Accounting",
+    meta: "Accounting · 4 min read",
+    title: "Moving from Paper Registers to Digital Books",
+    img: "/images/people/retail-owner.jpg",
+    alt: "Customer Story",
+    ph: "a",
+  },
+  {
+    cat: "Productivity",
+    meta: "Productivity · 4 min read",
+    title: "Quotation to Invoice: A Faster Way to Close Sales",
+    img: "/images/people/wholesale-trader.jpg",
+    alt: "Customer Story",
+    ph: "b",
+  },
+  {
+    cat: "Inventory",
+    meta: "Inventory · 5 min read",
+    title: "Reading Your Stock Report Without Being an Accountant",
+    img: "/images/people/blog-inventory.jpg",
+    alt: "Inventory",
+    ph: "c",
+  },
+  {
+    cat: "GST",
+    meta: "GST · 6 min read",
+    title: "Input Tax Credit: Common Mistakes and How to Avoid Them",
+    img: "/images/people/manufacturing-head.jpg",
+    alt: "Customer Story",
+    ph: "d",
+  },
+];
+
+const INVOICE_TEMPLATES = [
+  { title: "Classic Tax Invoice", desc: "A clean, traditional layout." },
+  { title: "Modern Tax Invoice", desc: "Bold headings and generous spacing." },
+  { title: "Proforma Invoice", desc: "For advance billing and approvals." },
+  { title: "Quotation", desc: "Send estimates with validity dates." },
+  { title: "Credit Note", desc: "For returns and corrections." },
+  { title: "Non-GST Bill", desc: "A simple bill without tax." },
+];
+
+const GST_GUIDES = [
+  {
+    chip: "Guide 01",
+    title: "What is GST and who needs it?",
+    summary: "GST is an indirect tax charged on the supply of goods and services in India. It replaced many earlier taxes in 2017.",
+    body: [
+      "GST is an indirect tax charged on the supply of goods and services in India. It replaced many earlier taxes in 2017.",
+      "Businesses generally need to register once their turnover crosses the threshold set by law, which differs by state and business type.",
+      "General information only, not tax advice. Please confirm with your CA.",
+    ],
+  },
+  {
+    chip: "Guide 02",
+    title: "CGST, SGST and IGST explained",
+    summary: "For a sale within one state, GST is split equally into CGST (central) and SGST (state).",
+    body: [
+      "For a sale within one state, GST is split equally into CGST (central) and SGST (state).",
+      "For a sale between states, a single IGST is charged instead.",
+      "Zobay Ledgers picks the right one from the place of supply.",
+    ],
+  },
+  {
+    chip: "Guide 03",
+    title: "How input tax credit works",
+    summary: "Input tax credit lets you reduce the GST you owe by the GST you paid on business purchases.",
+    body: [
+      "Input tax credit lets you reduce the GST you owe by the GST you paid on business purchases.",
+      "It generally needs a valid tax invoice, receipt of goods or services, and the supplier reporting the sale.",
+      "Always check the current rules or ask your CA.",
+    ],
+  },
+  {
+    chip: "Guide 04",
+    title: "Creating a GST-compliant invoice",
+    summary:
+      "A tax invoice typically shows the supplier name, address and GSTIN, an invoice number and date, the buyer details, a description of goods or services with HSN or SAC, quantity, value, tax rate and amount, and the place of supply.",
+    body: [
+      "A tax invoice typically shows the supplier name, address and GSTIN, an invoice number and date, the buyer details, a description of goods or services with HSN or SAC, quantity, value, tax rate and amount, and the place of supply.",
+      "Zobay Ledgers fills these in from your saved details.",
+    ],
+  },
+  {
+    chip: "Guide 05",
+    title: "E-way bills made simple",
+    summary: "An e-way bill is a document for moving goods, generally needed when the consignment value is above the prescribed limit.",
+    body: [
+      "An e-way bill is a document for moving goods, generally needed when the consignment value is above the prescribed limit.",
+      "It carries consignment, vehicle and transporter details.",
+      "Check current limits and exceptions with your CA.",
+    ],
+  },
+  {
+    chip: "Guide 06",
+    title: "Understanding GST returns",
+    summary: "Registered businesses file periodic returns. GSTR-1 reports outward supplies, and GSTR-3B is the summary return used to pay tax.",
+    body: [
+      "Registered businesses file periodic returns. GSTR-1 reports outward supplies, and GSTR-3B is the summary return used to pay tax.",
+      "Filing frequency depends on your turnover and the scheme you choose.",
+      "Zobay Ledgers helps you track what is ready to file.",
+    ],
+  },
+];
+
+export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHubViewProps) {
+  const [activeTab, setActiveTab] = useState<ResourcesTabId>(() => resolveTab(activeSec));
+  const [blogCategory, setBlogCategory] = useState<string>("All");
+  const isManualScrollingRef = useRef<boolean>(Boolean(activeSec));
+
+  useEffect(() => {
+    const resolved = resolveTab(activeSec);
+    setActiveTab(resolved);
+    if (activeSec && typeof window !== "undefined") {
+      const target = document.getElementById(`s-${resolved}`);
+      if (target) {
+        isManualScrollingRef.current = true;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const timer = window.setTimeout(() => {
+          isManualScrollingRef.current = false;
+        }, 750);
+        return () => window.clearTimeout(timer);
+      }
+    }
+  }, [activeSec]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const updateActiveOnScroll = () => {
+      if (isManualScrollingRef.current) return;
+      const triggerY = Math.round(window.innerHeight * 0.42);
+      let current: ResourcesTabId = "blog";
+      for (const tab of RESOURCES_TABS) {
+        const el = document.getElementById(`s-${tab.id}`);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = tab.id;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        current = "help";
+      }
+      setActiveTab((prev) => (prev === current ? prev : current));
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveOnScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleTabClick = (id: ResourcesTabId, e: React.MouseEvent) => {
+    e.preventDefault();
+    setActiveTab(id);
+    isManualScrollingRef.current = true;
+    const target = document.getElementById(`s-${id}`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `/Resources/${id}`);
+    }
+    window.setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 750);
+  };
+
   return (
-    <div className="resources-hub-view">
+    <div className="resources-hub-view bg-white text-[#101114]">
       <PageInteractiveHero
         pill="Resources"
         title="Latest guides, product updates, and billing templates."
@@ -22,21 +264,293 @@ export default function ResourcesHubView({ onNavigate, onOpenModal, activeSec }:
           <>
             Explore recent articles on GST and cash flow, platform release notes, ready-to-use invoice formats, and answers in the{" "}
             <a
-              href="https://zobay-ledgers-landing.vercel.app/#/Resources/help"
+              href="/Resources/help"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate("Resources", "help");
               }}
             >
               Help Centre
-            </a>.
+            </a>
+            .
           </>
         }
         primaryBtnText="Get Started Free"
         secondaryBtnText="Help Centre"
-        secondaryBtnHref="#/Resources/help"
+        secondaryBtnHref="/Resources/help"
       />
-      <div className="container-x"><div className="lay"><aside className="sd"><b>Resources</b><a href="#/Resources/blog" data-s="blog"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Blog</span></a><a href="#/Resources/templates" data-s="templates"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Invoice Templates</span></a><a href="#/Resources/gstguide" data-s="gstguide"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>GST Guide</span></a><a href="#/Resources/help" data-s="help"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><span>Help Centre</span></a><a href="#/Resources/stories" data-s="stories"><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg></span><span>Customer Stories</span></a></aside><div className="mn"><section className="fs" id="s-blog"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h2>Guides for sharper business.</h2><p>GST, accounting and stock in plain words.</p></div><div className="tg" id="blogf"><div><button type="button" className="on" data-f="All">All</button><button type="button" className="" data-f="GST">GST</button><button type="button" className="" data-f="Accounting">Accounting</button><button type="button" className="" data-f="Inventory">Inventory</button><button type="button" className="" data-f="Productivity">Productivity</button></div></div><div className="g3 bl"><a href="#" data-modal data-cat="GST"><div className="ph a"><img src="/images/people/blog-gst.jpg" alt="GST" /></div><small>GST · 5 min read</small><h3>GST Invoicing Basics Every Shop Owner Should Know</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph b"><img src="/images/people/blog-cashflow.jpg" alt="Accounting" /></div><small>Accounting · 4 min read</small><h3>7 Simple Ways to Take Control of Your Cash Flow</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory" /></div><small>Inventory · 6 min read</small><h3>How to Stop Running Out of Your Best-Selling Items</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Productivity"><div className="ph d"><img src="/images/people/manufacturing-head.jpg" alt="Customer Story" /></div><small>Productivity · 3 min read</small><h3>Create a Professional Invoice in Under a Minute</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="GST"><div className="ph e"><img src="/images/people/business-growth.jpg" alt="Customer Story" /></div><small>GST · 5 min read</small><h3>E-way Bills Explained in Plain Language</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Accounting"><div className="ph a"><img src="/images/people/retail-owner.jpg" alt="Customer Story" /></div><small>Accounting · 4 min read</small><h3>Moving from Paper Registers to Digital Books</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Productivity"><div className="ph b"><img src="/images/people/wholesale-trader.jpg" alt="Customer Story" /></div><small>Productivity · 4 min read</small><h3>Quotation to Invoice: A Faster Way to Close Sales</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="Inventory"><div className="ph c"><img src="/images/people/blog-inventory.jpg" alt="Inventory" /></div><small>Inventory · 5 min read</small><h3>Reading Your Stock Report Without Being an Accountant</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a><a href="#" data-modal data-cat="GST"><div className="ph d"><img src="/images/people/manufacturing-head.jpg" alt="Customer Story" /></div><small>GST · 6 min read</small><h3>Input Tax Credit: Common Mistakes and How to Avoid Them</h3><em>Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" /></em><div className="art" hidden><p>Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.</p><p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p></div></a></div></section><section className="fs" id="s-templates"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h2>Invoice Templates</h2><p>Pick a design and start billing. Preview any template before you use it.</p></div><div className="g3"><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Classic Tax Invoice</h3><p>A clean, traditional layout.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Classic Tax Invoice template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Modern Tax Invoice</h3><p>Bold headings and generous spacing.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Modern Tax Invoice template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Proforma Invoice</h3><p>For advance billing and approvals.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Proforma Invoice template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Quotation</h3><p>Send estimates with validity dates.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Quotation template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Credit Note</h3><p>For returns and corrections.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Credit Note template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div><div className="cd h"><div className="sky" style={{"minHeight":"200px","padding":"20px"}}><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div><h3 style={{"marginTop":"14px"}}>Non-GST Bill</h3><p>A simple bill without tax.</p><div style={{"marginTop":"14px","display":"flex","gap":"8px"}}><a className="btn dk sm" href="/register">Use Template</a><a className="btn lt sm" href="#" data-modal>Preview<div className="art" hidden><p>Preview of the Non-GST Bill template. Replace with your final design.</p><div className="mc"><div className="row" style={{"border":"0","paddingTop":"0"}}><b>Invoice #INV-1042</b><span className="chip">Paid</span></div><div className="row"><span>Cotton shirts × 20</span><b>₹12,000</b></div><div className="row"><span>Denim × 10</span><b>₹9,500</b></div><div className="row"><span>GST 12%</span><b>₹2,580</b></div><div className="row"><b>Total</b><b>₹24,080</b></div></div></div></a></div></div></div></section><section className="fs" id="s-gstguide"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>GST Guide</h2><p>Short, clear guides for business owners. General information only, not tax advice.</p></div><div className="g3"><a className="cd h" href="#" data-modal><span className="chip b">Guide 01</span><h3>What is GST and who needs it?</h3><p>GST is an indirect tax charged on the supply of goods and services in India. It replaced many earlier taxes in 2017.</p><div className="art" hidden><p>GST is an indirect tax charged on the supply of goods and services in India. It replaced many earlier taxes in 2017.</p><p>Businesses generally need to register once their turnover crosses the threshold set by law, which differs by state and business type.</p><p>General information only, not tax advice. Please confirm with your CA.</p></div></a><a className="cd h" href="#" data-modal><span className="chip b">Guide 02</span><h3>CGST, SGST and IGST explained</h3><p>For a sale within one state, GST is split equally into CGST (central) and SGST (state).</p><div className="art" hidden><p>For a sale within one state, GST is split equally into CGST (central) and SGST (state).</p><p>For a sale between states, a single IGST is charged instead.</p><p>Zobay Ledgers picks the right one from the place of supply.</p></div></a><a className="cd h" href="#" data-modal><span className="chip b">Guide 03</span><h3>How input tax credit works</h3><p>Input tax credit lets you reduce the GST you owe by the GST you paid on business purchases.</p><div className="art" hidden><p>Input tax credit lets you reduce the GST you owe by the GST you paid on business purchases.</p><p>It generally needs a valid tax invoice, receipt of goods or services, and the supplier reporting the sale.</p><p>Always check the current rules or ask your CA.</p></div></a><a className="cd h" href="#" data-modal><span className="chip b">Guide 04</span><h3>Creating a GST-compliant invoice</h3><p>A tax invoice typically shows the supplier name, address and GSTIN, an invoice number and date, the buyer details, a description of goods or services with HSN or SAC, quantity, value, tax rate and amount, and the place of supply.</p><div className="art" hidden><p>A tax invoice typically shows the supplier name, address and GSTIN, an invoice number and date, the buyer details, a description of goods or services with HSN or SAC, quantity, value, tax rate and amount, and the place of supply.</p><p>Zobay Ledgers fills these in from your saved details.</p></div></a><a className="cd h" href="#" data-modal><span className="chip b">Guide 05</span><h3>E-way bills made simple</h3><p>An e-way bill is a document for moving goods, generally needed when the consignment value is above the prescribed limit.</p><div className="art" hidden><p>An e-way bill is a document for moving goods, generally needed when the consignment value is above the prescribed limit.</p><p>It carries consignment, vehicle and transporter details.</p><p>Check current limits and exceptions with your CA.</p></div></a><a className="cd h" href="#" data-modal><span className="chip b">Guide 06</span><h3>Understanding GST returns</h3><p>Registered businesses file periodic returns. GSTR-1 reports outward supplies, and GSTR-3B is the summary return used to pay tax.</p><div className="art" hidden><p>Registered businesses file periodic returns. GSTR-1 reports outward supplies, and GSTR-3B is the summary return used to pay tax.</p><p>Filing frequency depends on your turnover and the scheme you choose.</p><p>Zobay Ledgers helps you track what is ready to file.</p></div></a></div></section><section className="fs" id="s-help"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h2>Help Centre</h2><p>Search for answers or browse by topic.</p></div><div className="hsw"><input id="hs" placeholder="Search for help articles…" aria-label="Search help" /></div><div className="g3" id="hc"><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Getting started</h3><p>Set up your account and business.</p><div className="art" hidden><p>• Sign up with your mobile number</p><p>• Add your business details</p><p>• Add your first products</p></div></a><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Invoicing</h3><p>Create and share documents.</p><div className="art" hidden><p>• Create a tax invoice</p><p>• Convert a quotation to an invoice</p><p>• Share an invoice on WhatsApp</p></div></a><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>GST</h3><p>Tax settings and returns.</p><div className="art" hidden><p>• Add your GSTIN</p><p>• Understand the GST summary</p><p>• Prepare an e-way bill</p></div></a><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Inventory</h3><p>Products and stock.</p><div className="art" hidden><p>• Add a product</p><p>• Import products from a spreadsheet</p><p>• Set a low-stock level</p></div></a><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg></span><h3>Staff & access</h3><p>Roles and permissions.</p><div className="art" hidden><p>• Add a staff member</p><p>• Choose a role</p><p>• Review activity</p></div></a><a className="cd h" href="#" data-modal><span className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18"/></svg></span><h3>Billing & plans</h3><p>Subscriptions and payments.</p><div className="art" hidden><p>• Change your plan</p><p>• Update billing details</p><p>• Cancel your subscription</p></div></a></div><div id="hf"><div className="acc"><details open><summary><span>01</span>How do I create an account?</summary><p>Sign up with your mobile number and a one-time code. Start your free 14-day trial with no card.</p></details><details><summary><span>02</span>Is my business data secure?</summary><p>Yes. Data is encrypted, backed up daily, and protected by role-based access.</p></details><details><summary><span>03</span>Can I use it for GST billing?</summary><p>Yes. Every invoice supports CGST, SGST and IGST automatically.</p></details><details><summary><span>04</span>Can I add my team?</summary><p>Yes. Add staff and control exactly what each person can see and do.</p></details><details><summary><span>05</span>What support do you offer?</summary><p>Email support on all plans, with priority support on Business and above.</p></details><details><summary><span>06</span>How can I contact support?</summary><p>Use the Contact page or email support.ledgers@zobay.in.</p></details></div></div></section><section className="fs" id="s-stories"><div className="fh"><span className="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg></span><h2>Real results from real businesses.</h2><p>See how owners and accountants simplify billing.</p></div><div className="tm"><div className="ph a"><img src="/images/people/rakesh-sharma.jpg" alt="Rakesh Sharma" /></div><div className="q"><blockquote>“Zobay Ledgers made my GST billing painless. What took hours now takes minutes.”</blockquote><div className="by"><b>Rakesh Sharma</b> · Owner, Sharma Traders</div></div></div><div className="g3"><div className="cd h"><div style={{"minHeight":"150px","borderRadius":"14px","marginBottom":"12px"}} className="ph b"><img src="/images/people/rakesh-sharma.jpg" alt="Customer Story" /><div className="img-overlay" /></div><span className="chip">3× faster billing</span><h3 style={{"fontSize":"15px","marginTop":"8px"}}>Kapoor & Sons</h3><p>Quotations to invoices in one click helped us close orders faster.</p></div><div className="cd h"><div style={{"minHeight":"150px","borderRadius":"14px","marginBottom":"12px"}} className="ph d"><img src="/images/people/meera-iyer.jpg" alt="Customer Story" /><div className="img-overlay" /></div><span className="chip">0 stock-outs</span><h3 style={{"fontSize":"15px","marginTop":"8px"}}>Iyer Textiles</h3><p>We know our stock every morning without counting.</p></div><div className="cd h"><div style={{"minHeight":"150px","borderRadius":"14px","marginBottom":"12px"}} className="ph c"><img src="/images/people/arjun-patel.jpg" alt="Customer Story" /><div className="img-overlay" /></div><span className="chip">10 hrs saved weekly</span><h3 style={{"fontSize":"15px","marginTop":"8px"}}>Arjun Patel, CA</h3><p>Clean books every month for all my clients.</p></div></div><div className="g3"><div className="cd"><div className="price" style={{"margin":"0"}}>10 hrs</div><p>saved every week on billing</p></div><div className="cd"><div className="price" style={{"margin":"0"}}>3×</div><p>faster invoice creation</p></div><div className="cd"><div className="price" style={{"margin":"0"}}>0</div><p>missed GST deadlines</p></div></div></section></div></div></div><TerracottaCtaBanner heading="Still stuck?" subHeading="Our team replies fast." description="Get answers on billing, GST or onboarding." onNavigate={onNavigate} />
+
+      <div className="features-shell" id="resources">
+        <div className="container-x">
+          <div className="features-layout pl">
+            {/* Left Sticky Navigation (Same as ProductHubView / CompanyHubView) */}
+            <aside className="sd">
+              <b>Resources</b>
+              {RESOURCES_TABS.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#s-${item.id}`}
+                    className={isActive ? "on" : ""}
+                    onClick={(e) => handleTabClick(item.id, e)}
+                  >
+                    <span className="ico">
+                      <Icon size={18} strokeWidth={1.8} />
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+            </aside>
+
+            {/* Right Main Content */}
+            <div className="mn">
+              {/* 01 · Blog */}
+              <section className="fb lt" id="s-blog" aria-labelledby="h-blog">
+                <div className="fin">
+                  <header className="fhd">
+                    <div>
+                      <span className="pill"><i></i>01 · BLOG</span>
+                      <h2 id="h-blog">Guides for sharper business.</h2>
+                    </div>
+                    <p>GST, accounting and stock in plain words.</p>
+                  </header>
+
+                  <div className="tg" id="blogf" style={{ justifyContent: "flex-start", marginBottom: "24px" }}>
+                    <div>
+                      {BLOG_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          className={blogCategory === cat ? "on" : ""}
+                          data-f={cat}
+                          onClick={() => setBlogCategory(cat)}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="g3 bl">
+                    {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
+                      <a key={post.title} href="#" data-modal data-cat={post.cat}>
+                        <div className={`ph ${post.ph}`}>
+                          <img src={post.img} alt={post.alt} />
+                        </div>
+                        <small>{post.meta}</small>
+                        <h3>{post.title}</h3>
+                        <em>
+                          Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                        </em>
+                        <div className="art" hidden>
+                          <p>
+                            Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.
+                          </p>
+                          <p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 02 · Invoice Templates */}
+              <section className="fb lt" id="s-templates" aria-labelledby="h-templates">
+                <div className="fin">
+                  <header className="fhd">
+                    <div>
+                      <span className="pill"><i></i>02 · INVOICE TEMPLATES</span>
+                      <h2 id="h-templates">Invoice Templates</h2>
+                    </div>
+                    <p>Pick a design and start billing. Preview any template before you use it.</p>
+                  </header>
+
+                  <div className="g3">
+                    {INVOICE_TEMPLATES.map((tpl) => (
+                      <div key={tpl.title} className="cd h">
+                        <div className="sky" style={{ minHeight: "200px", padding: "20px" }}>
+                          <div className="mc">
+                            <div className="row" style={{ border: 0, paddingTop: 0 }}>
+                              <b>Invoice #INV-1042</b>
+                              <span className="chip">Paid</span>
+                            </div>
+                            <div className="row">
+                              <span>Cotton shirts × 20</span>
+                              <b>₹12,000</b>
+                            </div>
+                            <div className="row">
+                              <span>Denim × 10</span>
+                              <b>₹9,500</b>
+                            </div>
+                            <div className="row">
+                              <span>GST 12%</span>
+                              <b>₹2,580</b>
+                            </div>
+                            <div className="row">
+                              <b>Total</b>
+                              <b>₹24,080</b>
+                            </div>
+                          </div>
+                        </div>
+                        <h3 style={{ marginTop: "14px" }}>{tpl.title}</h3>
+                        <p>{tpl.desc}</p>
+                        <div style={{ marginTop: "14px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                          <a className="btn dk sm" href="/register">
+                            Use Template
+                          </a>
+                          <a className="btn lt sm" href="#" data-modal>
+                            Preview
+                            <div className="art" hidden>
+                              <p>Preview of the {tpl.title} template. Replace with your final design.</p>
+                              <div className="mc">
+                                <div className="row" style={{ border: 0, paddingTop: 0 }}>
+                                  <b>Invoice #INV-1042</b>
+                                  <span className="chip">Paid</span>
+                                </div>
+                                <div className="row">
+                                  <span>Cotton shirts × 20</span>
+                                  <b>₹12,000</b>
+                                </div>
+                                <div className="row">
+                                  <span>Denim × 10</span>
+                                  <b>₹9,500</b>
+                                </div>
+                                <div className="row">
+                                  <span>GST 12%</span>
+                                  <b>₹2,580</b>
+                                </div>
+                                <div className="row">
+                                  <b>Total</b>
+                                  <b>₹24,080</b>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 03 · GST Guide */}
+              <section className="fb lt" id="s-gstguide" aria-labelledby="h-gstguide">
+                <div className="fin">
+                  <header className="fhd">
+                    <div>
+                      <span className="pill"><i></i>03 · GST GUIDE</span>
+                      <h2 id="h-gstguide">GST Guide</h2>
+                    </div>
+                    <p>Short, clear guides for business owners. General information only, not tax advice.</p>
+                  </header>
+
+                  <div className="g3">
+                    {GST_GUIDES.map((guide) => (
+                      <a key={guide.chip} className="cd h" href="#" data-modal>
+                        <span className="chip b">{guide.chip}</span>
+                        <h3>{guide.title}</h3>
+                        <p>{guide.summary}</p>
+                        <div className="art" hidden>
+                          {guide.body.map((para, idx) => (
+                            <p key={idx}>{para}</p>
+                          ))}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 04 · Help Centre (Same layout as Company page Contact section) */}
+              <section className="fb lt" id="s-help" aria-labelledby="h-help">
+                <div className="fin">
+                  <header className="fhd">
+                    <div>
+                      <span className="pill"><i></i>04 · HELP CENTRE</span>
+                      <h2 id="h-help">We would love to hear from you.</h2>
+                    </div>
+                    <p>Questions, feedback, or support—our team replies quickly.</p>
+                  </header>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div className="lg:col-span-5 space-y-4">
+                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                          <Mail className="size-4" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-semibold text-[#101114]">Email</div>
+                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#101114]">
+                            support.ledgers@zobay.in
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                          <Phone className="size-4" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-semibold text-[#101114]">Phone</div>
+                          <p className="text-sm text-[#5c6270]">+919845066216</p>
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                          <MapPin className="size-4" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-semibold text-[#101114]">Office</div>
+                          <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
+                        </div>
+                      </div>
+
+                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                          <Clock className="size-4" />
+                        </span>
+                        <div>
+                          <div className="text-xs font-semibold text-[#101114]">Working hours</div>
+                          <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7">
+                      <form
+                        className="form rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                        data-k="contact"
+                        noValidate
+                      >
+                        <label>Full name</label>
+                        <input required type="text" placeholder="Your name" />
+                        <label>Email</label>
+                        <input required type="email" placeholder="you@company.com" />
+                        <label>Message</label>
+                        <textarea required placeholder="How can we help?"></textarea>
+                        <button className="btn dk" type="submit">
+                          Send Message
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <TerracottaCtaBanner
+        heading="Still stuck?"
+        subHeading="Our team replies fast."
+        description="Get answers on billing, GST or onboarding."
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }

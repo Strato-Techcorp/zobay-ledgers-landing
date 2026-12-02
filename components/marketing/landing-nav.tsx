@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import React from "react";
@@ -6,20 +6,20 @@ import { useState } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
 
 const PRODUCT_MEGA = [
-  { id: "overview", title: "Overview", desc: "One platform for your whole business", href: "#/Product", g: "ov" },
-  { id: "invoicing", title: "Invoicing & Quotations", desc: "Create, send and track sales documents", href: "#/Invoicing", g: "inv" },
-  { id: "gst", title: "GST & Compliance", desc: "Tax-ready invoices, ITC and e-way bills", href: "#/GST", g: "gst" },
-  { id: "purchases", title: "Purchases & Payments", desc: "RFQs, purchase orders and supplier bills", href: "#/Purchases", g: "buy" },
-  { id: "inventory", title: "Inventory", desc: "Live stock, units and low-stock alerts", href: "#/Inventory", g: "stock" },
-  { id: "features", title: "See all features", desc: "Explore every module", href: "#/Features", g: "all" },
+  { id: "overview", title: "Overview", desc: "One platform for your whole business", href: "/Product", g: "ov" },
+  { id: "invoicing", title: "Invoicing & Quotations", desc: "Create, send and track sales documents", href: "/Invoicing", g: "inv" },
+  { id: "gst", title: "GST & Compliance", desc: "Tax-ready invoices, ITC and e-way bills", href: "/GST", g: "gst" },
+  { id: "purchases", title: "Purchases & Payments", desc: "RFQs, purchase orders and supplier bills", href: "/Purchases", g: "buy" },
+  { id: "inventory", title: "Inventory", desc: "Live stock, units and low-stock alerts", href: "/Inventory", g: "stock" },
+  { id: "features", title: "See all features", desc: "Explore every module", href: "/Features", g: "all" },
 ];
 
 const SOLUTIONS_MEGA = [
-  { id: "retail", title: "Retail", desc: "Fast counter billing and live stock", href: "#/Retail" },
-  { id: "wholesale", title: "Wholesale & Distribution", desc: "B2B bulk ordering and delivery", href: "#/Wholesale" },
-  { id: "manufacturing", title: "Manufacturing", desc: "Production planning and BOM", href: "#/Manufacturing" },
-  { id: "services", title: "Services", desc: "Service billing and project tracking", href: "#/Services" },
-  { id: "businessOwners", title: "Business Owners", desc: "GST-ready accounting for SMBs", href: "#/BusinessOwners" },
+  { id: "retail", title: "Retail", desc: "Fast counter billing and live stock", href: "/Retail" },
+  { id: "wholesale", title: "Wholesale & Distribution", desc: "B2B bulk ordering and delivery", href: "/Wholesale" },
+  { id: "manufacturing", title: "Manufacturing", desc: "Production planning and BOM", href: "/Manufacturing" },
+  { id: "services", title: "Services", desc: "Service billing and project tracking", href: "/Services" },
+  { id: "businessOwners", title: "Business Owners", desc: "GST-ready accounting for SMBs", href: "/BusinessOwners" },
 ];
 
 const MEGA_GRAPHICS = {
@@ -91,11 +91,11 @@ export default function LandingNav() {
           </div>
         </Link>
         <nav className="hidden md:flex items-center gap-[30px] h-full">
-          <MegaNavItem label="Product" href="#/Product" items={PRODUCT_MEGA} graphics={MEGA_GRAPHICS} defaultKey="ov" />
-          <MegaNavItem label="Solutions" href="#/Solutions" items={SOLUTIONS_MEGA} graphics={null} defaultKey={null} />
+          <MegaNavItem label="Product" href="/Product" items={PRODUCT_MEGA} graphics={MEGA_GRAPHICS} defaultKey="ov" />
+          <MegaNavItem label="Solutions" href="/Solutions" items={SOLUTIONS_MEGA} graphics={null} defaultKey={null} />
           <Link href="#pricing" className="font-[--font-inter] text-[12.5px] font-normal text-[#101114] hover:text-[#101114] transition-colors relative">Pricing</Link>
           <Link href="#resources" className="font-[--font-inter] text-[12.5px] font-normal text-[#101114] hover:text-[#101114] transition-colors relative">Resources</Link>
-          <Link href="#company" className="font-[--font-inter] text-[12.5px] font-normal text-[#101114] hover:text-[#101114] transition-colors relative">Company</Link>
+          <Link href="/About" className="font-[--font-inter] text-[12.5px] font-normal text-[#101114] hover:text-[#101114] transition-colors relative">About</Link>
         </nav>
         <div className="hidden md:flex items-center gap-[18px] shrink-0">
           <Link href="/login" className="font-[--font-inter] text-[12px] font-medium text-[#101114] hover:text-[#101114] transition-colors">Login</Link>
@@ -112,7 +112,7 @@ export default function LandingNav() {
             <Link href="#solutions" className="text-sm font-medium text-[#101114]" onClick={() => setOpen(false)}>Solutions</Link>
             <Link href="#pricing" className="text-sm font-medium text-[#101114]" onClick={() => setOpen(false)}>Pricing</Link>
             <Link href="#resources" className="text-sm font-medium text-[#101114]" onClick={() => setOpen(false)}>Resources</Link>
-            <Link href="#company" className="text-sm font-medium text-[#101114]" onClick={() => setOpen(false)}>Company</Link>
+            <Link href="/About" className="text-sm font-medium text-[#101114]" onClick={() => setOpen(false)}>About</Link>
             <div className="flex flex-col gap-2.5 border-t border-[#ececf0] pt-4 mt-2">
               <Link href="/login" className="text-center py-2 text-sm font-medium text-[#101114] hover:bg-[#f5f5f7] rounded-lg" onClick={() => setOpen(false)}>Login</Link>
               <Link href="/register" className="inline-flex h-9 items-center justify-center rounded-[89px] bg-[#101114] px-4 text-xs font-semibold text-white shadow-xs" onClick={() => setOpen(false)}>Get Started</Link>
