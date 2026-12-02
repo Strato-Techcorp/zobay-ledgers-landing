@@ -109,20 +109,26 @@ html {
 
   /* Accordion / Details */
   details {
-    background: #f5f5f7;
-    border-radius: 14px;
-    margin-bottom: 8px;
-    padding: 18px 20px;
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 1px solid #ececf0;
+    margin-bottom: 0;
+    padding: 18px 0;
+  }
+
+  details:first-child {
+    border-top: 1px solid #ececf0;
   }
 
   summary {
     list-style: none;
     cursor: pointer;
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: center;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
+    color: #101114;
   }
 
   summary::-webkit-details-marker {
@@ -131,15 +137,21 @@ html {
 
   summary span {
     color: #9a9da6;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 400;
+    min-width: 16px;
   }
 
   summary::after {
-    content: "+";
+    content: "";
     margin-left: auto;
-    color: #6b6f76;
-    font-size: 16px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid #6b6f76;
+    border-bottom: 1.5px solid #6b6f76;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
   }
 
   @keyframes faqReveal {
@@ -155,7 +167,7 @@ html {
   }
 
   details[open] summary::after {
-    content: "–";
+    transform: rotate(-135deg);
   }
 
   details[open] p {
@@ -163,10 +175,11 @@ html {
   }
 
   details p {
-    color: #6b6f76;
-    font-size: 11.5px;
-    margin: 10px 0 0 28px;
-    max-width: 480px;
+    color: #5d616a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 0 30px;
+    max-width: 560px;
   }
 
   @keyframes viewFadeIn {
@@ -1966,7 +1979,7 @@ html {
   /* Left Navigation: Clean Pure White Background with Divider Line */
   .pl .sd {
     position: sticky;
-    top: 76px;
+    top: 72px;
     align-self: start;
     z-index: 10;
     display: flex;
@@ -1974,10 +1987,10 @@ html {
     gap: 4px;
     padding: 44px 0 60px 0;
     background: #ffffff !important;
-    max-height: calc(100vh - 76px);
+    max-height: calc(100vh - 72px);
     overflow-y: auto;
     scrollbar-width: none;
-    border-right: 1px solid #e5e7eb;
+    border-right: none;
     border-radius: 0;
     box-shadow: none;
   }
@@ -2093,8 +2106,6 @@ html {
     padding: 0;
     position: relative;
     background: transparent;
-    border-left: 1px solid #e5e7eb;
-    margin-left: -1px;
   }
 
   /* Right Canvas: Bleeds seamlessly to the right screen edge covering full width */
@@ -2104,13 +2115,13 @@ html {
     border: none !important;
     margin: 0 !important;
     padding: clamp(48px, 6vh, 80px) 0 clamp(48px, 6vh, 80px) clamp(28px, 3.5vw, 48px);
-    min-height: calc(100vh - 76px);
+    min-height: calc(100vh - 72px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     background: var(--b) !important;
     color: var(--t) !important;
-    scroll-margin-top: 76px;
+    scroll-margin-top: 70px;
     box-sizing: border-box;
     transition: background 0.3s ease, color 0.3s ease;
     position: relative;
@@ -2134,6 +2145,19 @@ html {
     z-index: 1;
   }
 
+  .company-hub-view .fb,
+  .resources-hub-view .fb {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 44px;
+    padding-bottom: 56px;
+  }
+
+  .company-hub-view .fb + .fb,
+  .resources-hub-view .fb + .fb {
+    border-top: 1px solid #e5e7eb !important;
+  }
+
   /* 01, 03, 05, 07: LIGHT SECTIONS (Zobay Theme) */
   .fb.lt {
     --b: #ffffff;
@@ -2143,10 +2167,11 @@ html {
     --cl: #ececf0;
     background: #ffffff !important;
     color: #101114 !important;
+    border-left: 1px solid #e5e7eb !important;
   }
 
   .fb.lt .fhd {
-    border-bottom: 1px solid #eef0f3;
+    border-bottom: none;
   }
 
   .fb.lt .fhd .pill {
@@ -2208,7 +2233,7 @@ html {
   }
 
   .fb.dk .fhd {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: none;
   }
 
   .fb.dk .fhd .pill {
@@ -2389,17 +2414,18 @@ html {
     width: 100%;
     background: #ffffff;
     color: #1f2937;
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
     border-radius: 16px;
     padding: 18px 20px;
     font-size: 11.5px;
-    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .ui:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 44px -4px rgba(0, 0, 0, 0.24);
+    border-color: #d1d5db;
+    box-shadow: none;
   }
 
   .uh {
@@ -2779,6 +2805,7 @@ html {
     .pl .sd {
       position: sticky;
       top: 72px;
+      z-index: 20;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -2788,13 +2815,13 @@ html {
       flex-wrap: nowrap;
       max-height: none;
       border-radius: 0;
-      margin-bottom: 0;
-      padding: 10px 0;
-      background: rgba(255, 255, 255, 0.95);
+      margin: 0 calc(clamp(16px, 4vw, 32px) * -1) 0;
+      padding: 10px clamp(16px, 4vw, 32px);
+      background: rgba(255, 255, 255, 0.96) !important;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-right: none;
-      border-bottom: 1px solid #eef0f4;
+      border-bottom: 1px solid #e5e7eb;
     }
 
     .pl .sd b {
@@ -2821,13 +2848,21 @@ html {
       margin-left: 0;
     }
 
-    .fb {
-      padding: 32px 0;
+    .fb,
+    .fb.lt {
+      padding: 36px 0;
       min-height: auto;
       margin-bottom: 0;
       border-radius: 0;
+      border-left: none !important;
       clip-path: none;
       box-shadow: none;
+    }
+
+    .fb.dk {
+      margin-inline: calc(clamp(16px, 4vw, 32px) * -1) !important;
+      padding: 36px clamp(16px, 4vw, 32px) !important;
+      width: auto;
     }
 
     .fb::after {
@@ -3820,22 +3855,6 @@ html {
   animation-play-state: paused;
 }
 
-@keyframes ctaWallUp {
-  to {
-    transform: translateY(calc(-50% - 7px));
-  }
-}
-
-@keyframes ctaWallDown {
-  from {
-    transform: translateY(calc(-50% - 7px));
-  }
-
-  to {
-    transform: translateY(0);
-  }
-}
-
 .cta-wall-banner .card {
   background: #fff;
   border: 1px solid #ececf0;
@@ -4480,6 +4499,22 @@ html {
   border-color: rgba(59, 130, 246, 0.3) !important;
   box-shadow: 0 18px 44px -8px rgba(59, 130, 246, 0.14) !important;
 }
+}
+
+@keyframes ctaWallUp {
+  to {
+    transform: translateY(calc(-50% - 7px));
+  }
+}
+
+@keyframes ctaWallDown {
+  from {
+    transform: translateY(calc(-50% - 7px));
+  }
+
+  to {
+    transform: translateY(0);
+  }
 }
 
 

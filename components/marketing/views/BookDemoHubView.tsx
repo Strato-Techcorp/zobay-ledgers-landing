@@ -26,7 +26,7 @@ export default function BookDemoHubView({ showToast }: { showToast: (m: string) 
         description="20 minutes. Live. No slides."
         primaryBtnText="Get Started Free"
         secondaryBtnText="Pricing"
-        secondaryBtnHref="#/Pricing"
+        secondaryBtnHref="/Pricing"
       />
       <section className="sec container-x">
         <div className="g2">

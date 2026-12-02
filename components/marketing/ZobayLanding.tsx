@@ -17,11 +17,14 @@ import CompanyHubView from "./views/CompanyHubView";
 import BookDemoHubView from "./views/BookDemoHubView";
 import { TermsView, PrivacyView, CookiesView, RefundView, NotFoundHubView } from "./views/LegalHubViews";
 import ZobayMotionFooter from "./ZobayMotionFooter";
+import CookieConsent from "./CookieConsent";
 
 // Aliases mapping old or deep links to [hubPage, sectionId]
 const ALIAS: Record<string, [string, string]> = {
   Invoicing: ["Product", "invoicing"],
   GST: ["Product", "gst"],
+  Eway: ["Product", "eway"],
+  Einvoice: ["Product", "einvoice"],
   Purchases: ["Product", "purchases"],
   Inventory: ["Product", "inventory"],
   Features: ["Product", "features"],
@@ -39,26 +42,74 @@ const ALIAS: Record<string, [string, string]> = {
   GSTGuide: ["Resources", "gstguide"],
   HelpCentre: ["Resources", "help"],
   CustomerStories: ["Resources", "stories"],
-  About: ["Company", "about"],
-  Careers: ["Company", "careers"],
-  Contact: ["Company", "contact"],
-  Partners: ["Company", "partners"],
-  Security: ["Company", "security"],
+  Company: ["About", "about"],
+  Careers: ["About", "careers"],
+  Contact: ["About", "contact"],
+  Partners: ["About", "partners"],
+  Security: ["About", "security"],
 };
 
-export default function ZobayLanding() {
+const CANONICAL_PAGES: Record<string, string> = {
+  home: "Home",
+  product: "Product",
+  solutions: "Solutions",
+  pricing: "Pricing",
+  resources: "Resources",
+  about: "About",
+  bookdemo: "BookDemo",
+  terms: "Terms",
+  privacy: "Privacy",
+  cookies: "Cookies",
+  refund: "Refund",
+  signup: "Signup",
+  login: "Login",
+};
+
+const ALIAS_LOWER: Record<string, [string, string]> = Object.fromEntries(
+  Object.entries(ALIAS).map(([k, v]) => [k.toLowerCase(), v])
+);
+
+function resolveRoute(page?: string, sec?: string): [string, string] {
+  const rawPage = (page || "Home").trim();
+  const lower = rawPage.toLowerCase();
+  if (ALIAS_LOWER[lower]) {
+    const [aPage, aSec] = ALIAS_LOWER[lower];
+    return [aPage, sec || aSec];
+  }
+  if (CANONICAL_PAGES[lower]) {
+    return [CANONICAL_PAGES[lower], sec || ""];
+  }
+  return [rawPage, sec || ""];
+}
+
+function formatRoutePath(page: string, sec?: string): string {
+  if (page === "About") {
+    return !sec || sec === "about" ? "/About" : `/About/${sec}`;
+  }
+  return sec ? `/${page}/${sec}` : `/${page}`;
+}
+
+interface ZobayLandingProps {
+  initialPage?: string;
+  initialSec?: string;
+}
+
+export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: ZobayLandingProps) {
   const router = useRouter();
   const routerRef = useRef(router);
   routerRef.current = router;
 
+  const [resolvedInitPage, resolvedInitSec] = resolveRoute(initialPage, initialSec);
+
   // Active page & section state
-  const [currentPage, setCurrentPage] = useState<string>("Home");
-  const [currentSec, setCurrentSec] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState<string>(resolvedInitPage);
+  const [currentSec, setCurrentSec] = useState<string>(resolvedInitSec);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const currentPageRef = useRef(currentPage);
   currentPageRef.current = currentPage;
   const currentSecRef = useRef(currentSec);
   currentSecRef.current = currentSec;
+  const prevPageRef = useRef(currentPage);
   const [showUp, setShowUp] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [modalData, setModalData] = useState<{ tag?: string; title: string; content: React.ReactNode } | null>(null);
@@ -113,19 +164,44 @@ export default function ZobayLanding() {
 
   // Navigate function
   const navigateTo = (page: string, sec?: string) => {
-    setCurrentPage(page);
-    setCurrentSec(sec || "");
+    const [resolvedPage, resolvedSec] = resolveRoute(page, sec);
+
+    if (resolvedPage === "Signup") {
+      window.location.href = appRoute("/register");
+      return;
+    }
+    if (resolvedPage === "Login") {
+      window.location.href = appRoute("/login");
+      return;
+    }
+
+    const samePageAndSec = resolvedPage === currentPageRef.current && resolvedSec === currentSecRef.current;
+    setCurrentPage(resolvedPage);
+    setCurrentSec(resolvedSec);
     setMobileMenuOpen(false);
     if (typeof window !== "undefined") {
-      const hash = sec ? `#/${page}/${sec}` : `#/${page}`;
-      window.location.hash = hash;
-      if (sec) {
-        setTimeout(() => {
-          const target = document.getElementById("s-" + sec) || document.getElementById(sec);
-          if (target) {
-            scrollToPosition(target, -116);
-          }
-        }, 100);
+      const nextPath = formatRoutePath(resolvedPage, resolvedSec);
+      if (window.location.pathname !== nextPath || window.location.hash) {
+        window.history.pushState(null, "", nextPath);
+      }
+      const selfScrollingHub =
+        resolvedPage === "Solutions" ||
+        resolvedPage === "Product" ||
+        resolvedPage === "Resources" ||
+        resolvedPage === "About";
+      if (resolvedSec) {
+        if (!selfScrollingHub || samePageAndSec) {
+          setTimeout(() => {
+            const target =
+              document.getElementById("s-" + resolvedSec) ||
+              document.getElementById("f-" + resolvedSec) ||
+              document.getElementById(resolvedSec);
+            if (target) {
+              const offset = target.classList.contains("fb") ? -72 : -116;
+              scrollToPosition(target, offset);
+            }
+          }, 100);
+        }
       } else {
         scrollToTopInstant();
       }
@@ -133,24 +209,27 @@ export default function ZobayLanding() {
   };
 
   useLayoutEffect(() => {
-    if (!currentSec) {
+    const pageChanged = prevPageRef.current !== currentPage;
+    prevPageRef.current = currentPage;
+    if (pageChanged || !currentSec) {
       scrollToTopInstant();
     }
   }, [currentPage, currentSec]);
 
-  // Parse URL hash on mount and hashchange
+  // Parse URL path on mount and popstate (also upgrades legacy #/... URLs cleanly)
   useEffect(() => {
-    const handleHash = (e?: any) => {
-      const raw = (window.location.hash || "").replace(/^#\/?/, "").split("?")[0] || "Home";
-      const parts = raw.split("/");
-      let page = parts[0] || "Home";
-      let sec = parts[1] || "";
+    const syncFromLocation = (isPopState = false) => {
+      const rawHash = window.location.hash || "";
+      let rawPath = "";
 
-      if (ALIAS[page]) {
-        const [aPage, aSec] = ALIAS[page];
-        page = aPage;
-        sec = aSec;
+      if (rawHash.startsWith("#/")) {
+        rawPath = rawHash.replace(/^#\/?/, "").split("?")[0];
+      } else {
+        rawPath = window.location.pathname.replace(/^\/+|\/+$/g, "");
       }
+
+      const parts = rawPath ? rawPath.split("/").filter(Boolean) : [];
+      const [page, sec] = resolveRoute(parts[0], parts[1]);
 
       if (page === "Signup") {
         window.location.href = appRoute("/register");
@@ -161,7 +240,13 @@ export default function ZobayLanding() {
         return;
       }
 
-      if (e?.type === "hashchange" && page === currentPageRef.current && sec === currentSecRef.current) {
+      const cleanPath = formatRoutePath(page, sec);
+      const isRootHome = window.location.pathname === "/" && page === "Home" && !sec && !rawHash;
+      if (rawHash.startsWith("#/") || (!isRootHome && window.location.pathname !== cleanPath)) {
+        window.history.replaceState(null, "", cleanPath);
+      }
+
+      if (isPopState && page === currentPageRef.current && sec === currentSecRef.current) {
         return;
       }
 
@@ -169,21 +254,33 @@ export default function ZobayLanding() {
       setCurrentSec(sec);
       setMobileMenuOpen(false);
 
+      const selfScrollingHub =
+        page === "Solutions" ||
+        page === "Product" ||
+        page === "Resources" ||
+        page === "About";
       if (sec) {
-        setTimeout(() => {
-          const target = document.getElementById("s-" + sec) || document.getElementById(sec);
-          if (target) {
-            scrollToPosition(target, -116);
-          }
-        }, 120);
+        if (!selfScrollingHub) {
+          setTimeout(() => {
+            const target =
+              document.getElementById("s-" + sec) ||
+              document.getElementById("f-" + sec) ||
+              document.getElementById(sec);
+            if (target) {
+              const offset = target.classList.contains("fb") ? -72 : -116;
+              scrollToPosition(target, offset);
+            }
+          }, 120);
+        }
       } else {
         scrollToTopInstant();
       }
     };
 
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
+    syncFromLocation(false);
+    const onPopState = () => syncFromLocation(true);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   // Optimized scroll listener for back-to-top and sidebar spy
@@ -402,19 +499,38 @@ export default function ZobayLanding() {
         }
       }
 
-      // Hash navigation links inside page
-      const a = target.closest<HTMLAnchorElement>('a[href^="#/"]');
+      // Internal path navigation links (also handles legacy #/ links)
+      const a = target.closest<HTMLAnchorElement>('a[href^="/"], a[href^="#/"]');
       if (a) {
+        if (
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.altKey ||
+          e.button !== 0 ||
+          a.target === "_blank" ||
+          a.hasAttribute("download")
+        ) {
+          return;
+        }
         const href = a.getAttribute("href");
         if (href) {
-          const clean = href.replace(/^#\/?/, "");
+          const clean = href.replace(/^(?:#\/?|\/)/, "").split("?")[0];
+          // Let external/static files or dashboard links behave normally
+          if (!clean || /\.[a-z0-9]+$/i.test(clean) || clean.startsWith("dashboard")) {
+            if (clean === "") {
+              e.preventDefault();
+              navigateTo("Home");
+            }
+            return;
+          }
           const [p, s] = clean.split("/");
-          if (p === "Signup") {
+          if (p === "Signup" || p === "register") {
             e.preventDefault();
             window.location.href = appRoute("/register");
             return;
           }
-          if (p === "Login") {
+          if (p === "Login" || p === "login") {
             e.preventDefault();
             window.location.href = appRoute("/login");
             return;
@@ -538,39 +654,39 @@ export default function ZobayLanding() {
         <div className="navbar-holder">
           <div className="navbar">
             <header className="nav container-x">
-            <a className="logo cursor-pointer" href="#/Home" onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
+            <a className="logo cursor-pointer" href="/Home" onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
               <span className="mk">Z</span>Zobay Ledgers
             </a>
 
             <nav id="main-nav" className={`nv ${mobileMenuOpen ? "open" : ""}`} aria-label="Main Navigation">
               <div className="ni">
-                <a href="#/Home" className={currentPage === "Home" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
+                <a href="/Home" className={currentPage === "Home" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
                   Home
                 </a>
               </div>
               <div className="ni">
-                <a href="#/Product" className={currentPage === "Product" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Product"); }}>
+                <a href="/Product" className={currentPage === "Product" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Product"); }}>
                   Product
                 </a>
               </div>
               <div className="ni">
-                <a href="#/Solutions" className={currentPage === "Solutions" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Solutions"); }}>
+                <a href="/Solutions" className={currentPage === "Solutions" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Solutions"); }}>
                   Solutions
                 </a>
               </div>
               <div className="ni">
-                <a href="#/Pricing" className={currentPage === "Pricing" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Pricing"); }}>
+                <a href="/Pricing" className={currentPage === "Pricing" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Pricing"); }}>
                   Pricing
                 </a>
               </div>
               <div className="ni">
-                <a href="#/Resources" className={currentPage === "Resources" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Resources"); }}>
+                <a href="/Resources" className={currentPage === "Resources" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Resources"); }}>
                   Resources
                 </a>
               </div>
               <div className="ni">
-                <a href="#/Company" className={currentPage === "Company" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Company"); }}>
-                  Company
+                <a href="/About" className={currentPage === "About" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("About"); }}>
+                  About
                 </a>
               </div>
               <div className="ni mobile-only-login">
@@ -621,7 +737,7 @@ export default function ZobayLanding() {
           {currentPage === "Resources" && (
             <ResourcesHubView onNavigate={navigateTo} onOpenModal={openModal} activeSec={currentSec} />
           )}
-          {currentPage === "Company" && (
+          {currentPage === "About" && (
             <CompanyHubView onNavigate={navigateTo} showToast={showToast} activeSec={currentSec} />
           )}
           {currentPage === "BookDemo" && (
@@ -629,15 +745,18 @@ export default function ZobayLanding() {
           )}
           {currentPage === "Terms" && <TermsView onNavigate={navigateTo} />}
           {currentPage === "Privacy" && <PrivacyView onNavigate={navigateTo} />}
-          {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} />}
+          {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} showToast={showToast} />}
           {currentPage === "Refund" && <RefundView onNavigate={navigateTo} />}
-          {!["Home", "Product", "Solutions", "Pricing", "Resources", "Company", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
+          {!["Home", "Product", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
             <NotFoundHubView onNavigate={navigateTo} />
           )}
         </main>
 
         {/* ===================== FOOTER ===================== */}
         <ZobayMotionFooter onNavigate={navigateTo} />
+
+        {/* ===================== COOKIE CONSENT ===================== */}
+        <CookieConsent onNavigate={navigateTo} showToast={showToast} />
 
         {/* ===================== GLOBAL MODAL ===================== */}
         <div

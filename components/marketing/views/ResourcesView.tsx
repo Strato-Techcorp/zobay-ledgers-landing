@@ -17,7 +17,7 @@ export default function ResourcesView({ onNavigate }: ViewProps) {
         <p>
           Explore recent articles on GST and cash flow, platform release notes, ready-to-use invoice formats, and answers in the{" "}
           <a
-            href="https://zobay-ledgers-landing.vercel.app/#/Resources/help"
+            href="/Resources/help"
             style={{ color: "#3b6cf6", textDecoration: "underline" }}
             onClick={(e) => {
               e.preventDefault();

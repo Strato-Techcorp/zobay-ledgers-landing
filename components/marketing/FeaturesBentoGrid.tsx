@@ -447,7 +447,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             <div className="mt-6">
               <a
                 className="btn dk"
-                href="#/Product"
+                href="/Product"
                 onClick={goProduct("accounting")}
               >
                 See all features

@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { readCookiePreferences, saveCookiePreferences } from "../CookieConsent";
 
 export function TermsView({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
@@ -79,7 +80,34 @@ export function PrivacyView({ onNavigate }: { onNavigate?: (page: string) => voi
   );
 }
 
-export function CookiesView({ onNavigate }: { onNavigate?: (page: string) => void }) {
+export function CookiesView({
+  onNavigate,
+  showToast,
+}: {
+  onNavigate?: (page: string) => void;
+  showToast?: (msg: string) => void;
+}) {
+  const [preferences, setPreferences] = useState(true);
+  const [analytics, setAnalytics] = useState(true);
+
+  useEffect(() => {
+    const sync = () => {
+      const existing = readCookiePreferences();
+      if (existing) {
+        setPreferences(existing.preferences);
+        setAnalytics(existing.analytics);
+      }
+    };
+    sync();
+    window.addEventListener("zobay:cookie-consent-updated", sync);
+    return () => window.removeEventListener("zobay:cookie-consent-updated", sync);
+  }, []);
+
+  const handleSave = () => {
+    saveCookiePreferences({ preferences, analytics });
+    showToast?.("Cookie preferences saved.");
+  };
+
   return (
     <div className="legal-view container-x" style={{ paddingTop: 48, paddingBottom: 80 }}>
       <span className="pill"><i></i>Cookies</span>
@@ -94,7 +122,68 @@ export function CookiesView({ onNavigate }: { onNavigate?: (page: string) => voi
 
         <section>
           <h2 style={{ fontSize: 20, fontWeight: 600, marginBottom: 8, color: "#101114" }}>2. Cookies We Use</h2>
-          <p>We use strictly essential cookies for secure login authentication, CSRF token validation, and load balancing across server instances. We do not sell user behavioral data to third-party ad networks.</p>
+          <p>We use strictly essential cookies for secure login authentication, CSRF token validation, and load balancing across server instances. Optional preference and analytics cookies help us remember your layout settings and measure product reliability. We do not sell user behavioral data to third-party ad networks.</p>
+        </section>
+
+        <section className="rounded-2xl border border-[#e6e6ec] bg-[#f9fafb] p-6">
+          <h2 style={{ fontSize: 20, fontWeight: 600, marginBottom: 6, color: "#101114" }}>3. Manage Cookie Preferences</h2>
+          <p style={{ color: "#555964", fontSize: 13.5, marginBottom: 16 }}>
+            Choose which optional cookies you allow on this browser. Essential cookies remain active so core billing and security features work reliably.
+          </p>
+
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#e6e6ec] bg-white px-4 py-3">
+              <div>
+                <div className="font-semibold text-[#101114]">Essential Cookies</div>
+                <div className="text-xs text-[#6b6f76]">Authentication, session security, and CSRF protection.</div>
+              </div>
+              <span className="rounded-full bg-[#e6e6ec] px-3 py-1 text-xs font-medium text-[#374151]">Always on</span>
+            </div>
+
+            <label className="flex items-center justify-between gap-4 rounded-xl border border-[#e6e6ec] bg-white px-4 py-3 cursor-pointer">
+              <div>
+                <div className="font-semibold text-[#101114]">Preference Cookies</div>
+                <div className="text-xs text-[#6b6f76]">Remembers your UI settings, selected tabs, and display preferences.</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={preferences}
+                onChange={(e) => setPreferences(e.target.checked)}
+                className="h-4 w-4 accent-[#101114] cursor-pointer"
+              />
+            </label>
+
+            <label className="flex items-center justify-between gap-4 rounded-xl border border-[#e6e6ec] bg-white px-4 py-3 cursor-pointer">
+              <div>
+                <div className="font-semibold text-[#101114]">Analytics Cookies</div>
+                <div className="text-xs text-[#6b6f76]">Helps us understand page performance and improve stability.</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={analytics}
+                onChange={(e) => setAnalytics(e.target.checked)}
+                className="h-4 w-4 accent-[#101114] cursor-pointer"
+              />
+            </label>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button type="button" className="btn dk sm" onClick={handleSave}>
+              Save Preferences
+            </button>
+            <button
+              type="button"
+              className="btn lt sm"
+              onClick={() => {
+                setPreferences(true);
+                setAnalytics(true);
+                saveCookiePreferences({ preferences: true, analytics: true });
+                showToast?.("All cookies accepted.");
+              }}
+            >
+              Accept All
+            </button>
+          </div>
         </section>
       </div>
 
