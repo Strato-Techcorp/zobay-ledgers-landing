@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 import AnimatedPricingCards from "../AnimatedPricingCards";
 
 interface ViewProps {
@@ -16,13 +16,13 @@ export default function PricingView({ onNavigate }: ViewProps) {
         <h1>Clear plans. Zero hidden complexity.</h1>
         <p>Begin free or try Business and Enterprise free for 14 days—no credit card required.</p>
         <div className="cta">
-          <Link className="btn dk" href="/register">Get Started Free</Link>
+          <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
           <button className="btn lt" onClick={() => onNavigate("Contact")}>Talk to Sales</button>
         </div>
       </section>
 
       <section className="sec w" style={{ paddingTop: 30 }}>
-        <div className="bg-gradient-to-b from-[#f5f6f8] via-[#f8f9fa] to-[#f1f3f5]">
+        <div className="bg-gradient-to-b from-[#F5F8FC] via-[#F5F8FC] to-[#E8EEF7]">
           <AnimatedPricingCards />
         </div>
       </section>
@@ -64,42 +64,42 @@ export default function PricingView({ onNavigate }: ViewProps) {
         <div className="g3">
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
             </span>
             <h3>Secure by default</h3>
             <p>Encryption and daily backups on every plan.</p>
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
             </span>
             <h3>GST-ready invoices</h3>
             <p>The right tax split on every document.</p>
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
             </span>
             <h3>Works on any device</h3>
             <p>Phone, tablet or computer.</p>
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/></svg>
             </span>
             <h3>Free updates</h3>
             <p>New features arrive at no extra cost.</p>
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7"/></svg>
             </span>
             <h3>Easy onboarding</h3>
             <p>Sign up with your mobile and start billing.</p>
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg>
             </span>
             <h3>Cancel anytime</h3>
             <p>No lock-in contracts.</p>
@@ -116,7 +116,7 @@ export default function PricingView({ onNavigate }: ViewProps) {
             <button className="btn dk sm" onClick={() => onNavigate("Contact")}>Contact Support</button>
           </div>
           <div>
-            <details open>
+            <details>
               <summary><span>01</span>Is there a free trial?</summary>
               <p>Yes, 14 days on every paid plan.</p>
             </details>
@@ -141,7 +141,7 @@ export default function PricingView({ onNavigate }: ViewProps) {
           <h2>Ready to simplify your billing?</h2>
           <p>Start your free 14-day trial. No credit card required.</p>
           <div className="cta">
-            <Link className="btn dk" href="/register">Get Started Free</Link>
+            <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
             <button className="btn wh" onClick={() => onNavigate("BookDemo")}>Book a Demo</button>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 
 interface ViewProps {
   onNavigate: (page: string) => void;
@@ -17,7 +17,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
         <h1>Create GST Invoices in Under a Minute</h1>
         <p>Quotations, proforma and tax invoices, credit notes and non-GST bills, all in one simple flow.</p>
         <div className="cta">
-          <Link className="btn dk" href="/register">Get Started Free</Link>
+          <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
           <button className="btn lt" onClick={() => onNavigate("Features")}>Book a Demo</button>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
         <div className="g3">
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -53,7 +53,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -62,7 +62,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -71,7 +71,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -80,7 +80,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M4 9l1-5h14l1 5M4 9v11h16V9M10 20v-6h4v6"/>
               </svg>
             </span>
@@ -89,7 +89,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M13 3L5 14h6l-1 7 8-11h-6z"/>
               </svg>
             </span>
@@ -203,7 +203,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
             <span className="pill"><i />FAQ</span>
             <h2>Frequently Asked Questions</h2>
             <p>Everything you need to know, explained clearly and simply.</p>
-            <Link className="btn dk sm" href="/register">Contact Support</Link>
+            <a className="btn dk sm" href="/About/contact">Contact Support</a>
           </div>
           <div>
             <details open>
@@ -231,7 +231,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           <h2>Ready to simplify your billing?</h2>
           <p>Start your free 14-day trial. No credit card required.</p>
           <div className="cta">
-            <Link className="btn dk" href="/register">Get Started Free</Link>
+            <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
             <button className="btn wh" onClick={() => onNavigate("Features")}>Book a Demo</button>
           </div>
         </div>

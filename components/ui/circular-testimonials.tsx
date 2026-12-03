@@ -36,6 +36,7 @@ export interface CircularTestimonialsProps {
 }
 
 function calculateGap(width: number) {
+  if (width < 640) return Math.max(20, Math.round(width * 0.08));
   const minWidth = 1024;
   const maxWidth = 1456;
   const minGap = 60;
@@ -54,8 +55,8 @@ export const CircularTestimonials = ({
 }: CircularTestimonialsProps) => {
   // Color & font config
   const colorName = colors.name ?? "#000";
-  const colorDesignation = colors.designation ?? "#6b7280";
-  const colorTestimony = colors.testimony ?? "#4b5563";
+  const colorDesignation = colors.designation ?? "#5B6B85";
+  const colorTestimony = colors.testimony ?? "#5B6B85";
   const colorArrowBg = colors.arrowBackground ?? "#141414";
   const colorArrowFg = colors.arrowForeground ?? "#f1f1f7";
   const colorArrowHoverBg = colors.arrowHoverBackground ?? "#00a6fb";

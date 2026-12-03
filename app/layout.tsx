@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Inter as InterFont, Geist, Outfit, Instrument_Serif } from "next/font/google";
 import "./globals.css";
@@ -19,6 +19,7 @@ const ember = localFont({
   ],
   variable: "--font-ember",
   display: "swap",
+  preload: false,
 });
 
 const emberDisplay = localFont({
@@ -30,6 +31,7 @@ const emberDisplay = localFont({
   ],
   variable: "--font-ember-display",
   display: "swap",
+  preload: false,
 });
 
 const inter = InterFont({
@@ -38,6 +40,11 @@ const inter = InterFont({
   variable: "--font-inter",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: "Zobay Ledgers — Modern Billing, GST & Accounting for Indian Businesses",

@@ -15,11 +15,11 @@ export default function TerracottaCtaBanner({
   description = "Create GST invoices, e-way bills and e-invoices, track stock and see your profit. One app, built for Indian businesses.",
 }: TerracottaCtaBannerProps) {
   return (
-    <section className="sec container-x cta-wall-section bg-white" aria-label="Get started with Zobay Ledger">
+    <section className="sec container-x cta-wall-section bg-white" aria-label="Get started with Zobay Ledgers">
       <div className="cta-wall-banner">
         <div className="cta">
           <div className="copy">
-            <h1>{heading}</h1>
+            <h2>{heading}</h2>
             <p>{description}</p>
             <a className="go" href={appRoute("/register")}>
               Get Started <i>→</i>
@@ -185,7 +185,7 @@ function Col3Cards() {
         </div>
         <div className="row">
           <span>Valid till</span>
-          <b>25 Nov</b>
+          <b>Valid 30 days</b>
         </div>
       </div>
 

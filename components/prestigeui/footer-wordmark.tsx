@@ -55,6 +55,7 @@ export function Wordmark({ text }: { text: string }) {
   const boxRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLSpanElement>(null);
   const [shown, setShown] = React.useState(false);
+  const [lit, setLit] = React.useState(false);
 
   React.useLayoutEffect(() => {
     const box = boxRef.current;
@@ -74,6 +75,16 @@ export function Wordmark({ text }: { text: string }) {
     const ro = new ResizeObserver(fit);
     ro.observe(box);
     document.fonts?.ready.then(fit).catch(() => {});
+
+    const checkInView = () => {
+      const rect = box.getBoundingClientRect();
+      if (rect.top <= (window.innerHeight || 800) + 60 && rect.bottom >= -60) {
+        setShown(true);
+        return true;
+      }
+      return false;
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -81,10 +92,21 @@ export function Wordmark({ text }: { text: string }) {
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.01, rootMargin: "60px 0px" },
     );
     io.observe(box);
+
+    const onScroll = () => {
+      if (checkInView()) {
+        window.removeEventListener("scroll", onScroll);
+        io.disconnect();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    checkInView();
+
     return () => {
+      window.removeEventListener("scroll", onScroll);
       ro.disconnect();
       io.disconnect();
     };
@@ -94,6 +116,7 @@ export function Wordmark({ text }: { text: string }) {
     const box = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty("--wx", `${event.clientX - box.left}px`);
     event.currentTarget.style.setProperty("--wy", `${event.clientY - box.top}px`);
+    setLit(true);
   };
 
   const letters =
@@ -103,8 +126,11 @@ export function Wordmark({ text }: { text: string }) {
     <div
       ref={boxRef}
       aria-hidden
+      onPointerDown={move}
       onPointerMove={move}
-      className="group/wm relative overflow-hidden select-none pb-4 sm:pb-6 [--wx:50%] [--wy:0px]"
+      onPointerLeave={() => setLit(false)}
+      onPointerCancel={() => setLit(false)}
+      className="group/wm relative overflow-hidden select-none pb-4 sm:pb-6 [--wx:50%] [--wy:50%]"
     >
       <span ref={measureRef} className="invisible absolute top-0 left-0 font-semibold tracking-[-0.065em] whitespace-nowrap [font-size:100px]">
         {text}
@@ -131,6 +157,7 @@ export function Wordmark({ text }: { text: string }) {
             className={cn(
               letters,
               "absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-500 group-hover/wm:opacity-100 motion-reduce:hidden",
+              lit && "opacity-100",
             )}
             style={{
               backgroundImage:

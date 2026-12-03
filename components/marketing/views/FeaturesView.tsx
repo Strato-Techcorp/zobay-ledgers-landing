@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 
 interface ViewProps {
   onNavigate: (page: string) => void;
@@ -17,8 +17,8 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
         <h1>Every Tool Your Business Needs.</h1>
         <p>Nine modules that work together, from the first quotation to the final balance sheet.</p>
         <div className="cta">
-          <Link className="btn dk" href="/register">Get Started Free</Link>
-          <Link className="btn lt" href="/register">Book a Demo</Link>
+          <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
+          <button className="btn lt" onClick={() => onNavigate("BookDemo")}>Book a Demo</button>
         </div>
       </section>
 
@@ -27,7 +27,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Invoicing */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Invoicing")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -51,7 +51,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* GST */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("GST")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
               </svg>
             </span>
@@ -72,7 +72,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Purchases */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Purchases")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 4h3l2 11h10l2-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>
               </svg>
             </span>
@@ -93,7 +93,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Inventory */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Inventory")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>
               </svg>
             </span>
@@ -215,8 +215,8 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           <h2>Ready to simplify your billing?</h2>
           <p>Start your free 14-day trial. No credit card required.</p>
           <div className="cta">
-            <Link className="btn dk" href="/register">Get Started Free</Link>
-            <Link className="btn wh" href="/register">Book a Demo</Link>
+            <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
+            <button className="btn wh" onClick={() => onNavigate("BookDemo")}>Book a Demo</button>
           </div>
         </div>
       </section>

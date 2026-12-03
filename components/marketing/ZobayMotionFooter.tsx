@@ -16,6 +16,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
 
   const nav = (page: string, sec?: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    e.stopPropagation();
     onNavigate(page, sec);
   };
 
@@ -23,7 +24,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
     <footer
       ref={footerRef}
       className={cn(
-        "dark w-full mt-0 overflow-hidden font-sans bg-[#0d0e12] border-t border-[#1e222a] text-[#9aa0a6] [--background:#0d0e12] [--foreground:#f4f5f7] [--border:#1e222a]",
+        "dark w-full mt-0 overflow-hidden font-sans bg-[#0A2645] border-t border-[#12365E] text-[#B4C4E0] [--background:#0A2645] [--foreground:#ffffff] [--border:#12365E]",
         accentVars,
       )}
     >
@@ -41,29 +42,30 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             {/* Newsletter Container */}
             <form
               noValidate
-              className="nl flex items-center gap-2 bg-[#17191f] border border-[#7d8087] rounded-[16px] p-1.5 max-w-md w-full focus-within:border-[#404656] transition-colors"
+              className="nl flex items-center gap-2 bg-[#0D2E54] border border-[#B4C4E0] rounded-[16px] p-1.5 max-w-md w-full focus-within:border-[#404656] transition-colors"
               style={{ borderRadius: "16px" }}
             >
               <input
                 type="email"
+                aria-label="Email address for newsletter"
                 placeholder="Enter your email"
-                className="px-3 sm:px-4 py-2 text-xs sm:text-sm text-[#101114] placeholder-[#8a8d95] outline-none flex-1 min-w-0 h-[42px]"
+                className="px-3 sm:px-4 py-2 text-xs sm:text-sm text-[#0A2645] placeholder-[#5B6B85] outline-none flex-1 min-w-0 h-[42px]"
                 style={{
                   backgroundColor: "#ffffff",
-                  color: "#101114",
+                  color: "#0A2645",
                   borderRadius: "12px",
-                  border: "1px solid #e6e6ec",
+                  border: "1px solid #D5DEEC",
                   height: "42px",
                 }}
               />
               <button
                 type="submit"
-                className="bg-white hover:bg-neutral-100 active:scale-95 text-[#101114] font-semibold text-xs sm:text-sm px-4 sm:px-6 h-[42px] transition-all flex-shrink-0 cursor-pointer shadow-sm"
+                className="bg-white hover:bg-neutral-100 active:scale-95 text-[#0A2645] font-semibold text-xs sm:text-sm px-4 sm:px-6 h-[42px] transition-all flex-shrink-0 cursor-pointer shadow-sm"
                 style={{
                   backgroundColor: "#ffffff",
-                  color: "#101114",
+                  color: "#0A2645",
                   borderRadius: "12px",
-                  border: "1px solid #e6e6ec",
+                  border: "1px solid #D5DEEC",
                   height: "42px",
                 }}
               >
@@ -77,7 +79,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
               <a
                 href="/Privacy"
                 onClick={nav("Privacy")}
-                className="text-[#9aa0a6] hover:text-white underline decoration-[#404656] hover:decoration-white transition-colors"
+                className="text-[#B4C4E0] hover:text-[#2DD4A0] underline decoration-[#B4C4E0]/50 hover:decoration-[#2DD4A0] transition-colors"
               >
                 Privacy Policy
               </a>
@@ -91,7 +93,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <div className="space-y-5 sm:space-y-6">
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Location</h4>
-                <p className="text-xs text-[#9aa0a6] leading-relaxed">
+                <p className="text-xs text-[#B4C4E0] leading-relaxed">
                   67, Queens Rd, Tasker Town, Shivaji Nagar,
                   <br />
                   Bengaluru, Karnataka 560051
@@ -102,7 +104,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Email</h4>
                 <a
                   href="mailto:support.ledgers@zobay.in"
-                  className="text-xs text-[#9aa0a6] hover:text-white transition-colors"
+                  className="text-xs text-[#B4C4E0] hover:text-[#2DD4A0] transition-colors"
                 >
                   support.ledgers@zobay.in
                 </a>
@@ -113,23 +115,23 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
             <div className="space-y-5 sm:space-y-6">
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Call us</h4>
-                <p className="text-xs text-[#9aa0a6]">+919845066216</p>
+                <p className="text-xs text-[#B4C4E0]">+919845066216</p>
               </div>
 
               <div>
                 <h4 className="text-sm font-semibold text-white tracking-wide mb-1.5 sm:mb-2">Working hours</h4>
-                <p className="text-xs text-[#9aa0a6] leading-relaxed">Mon – Sat, 9:00 AM – 6:00 PM IST</p>
+                <p className="text-xs text-[#B4C4E0] leading-relaxed">Mon – Sat, 9:00 AM – 6:00 PM IST</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* ================= MIDDLE SECTION: 4 COLUMNS ================= */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 pt-8 sm:pt-12 pb-10 sm:pb-16 border-t border-[#181b22]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 pt-8 sm:pt-12 pb-10 sm:pb-16 border-t border-[#12365E]">
           {/* Column 1: Product */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Product</h4>
-            <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
+            <ul className="space-y-2.5 text-xs text-[#B4C4E0]">
               <li>
                 <a
                   href="/Product/invoicing"
@@ -199,7 +201,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
           {/* Column 2: Solutions */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Solutions</h4>
-            <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
+            <ul className="space-y-2.5 text-xs text-[#B4C4E0]">
               <li>
                 <a
                   href="/Solutions/retail"
@@ -251,7 +253,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
           {/* Column 3: Resources */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">Resources</h4>
-            <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
+            <ul className="space-y-2.5 text-xs text-[#B4C4E0]">
               <li>
                 <a
                   href="/Resources/blog"
@@ -294,7 +296,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
           {/* Column 4: About */}
           <div>
             <h4 className="text-sm font-semibold text-white mb-4 tracking-wide">About</h4>
-            <ul className="space-y-2.5 text-xs text-[#9aa0a6]">
+            <ul className="space-y-2.5 text-xs text-[#B4C4E0]">
               <li>
                 <a
                   href="/About"
@@ -348,7 +350,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
               type="button"
               onClick={() => scrollToTop(footerRef.current)}
               className={cn(
-                "group inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[#9aa0a6] transition-colors hover:text-white",
+                "group inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[#B4C4E0] transition-colors hover:text-[#2DD4A0]",
                 ring,
               )}
             >
