@@ -242,7 +242,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                 </div>
                 <footer className="spf">
                   <span>Best for retail shops, counters and owner-operated businesses.</span>
-                  <button className="btn dk sm" onClick={() => onNavigate("Product", "invoicing")}>
+                  <button className="btn dk sm" onClick={() => onNavigate("Product", "inventory")}>
                     See retail benefits →
                   </button>
                 </footer>
@@ -479,7 +479,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                 </div>
                 <footer className="spf">
                   <span>Best for consultants, agencies, designers, contractors and independent professionals.</span>
-                  <button className="btn wh sm" onClick={() => onNavigate("Product", "invoicing")}>
+                  <button className="btn wh sm" onClick={() => onNavigate("Product", "accounting")}>
                     See services benefits →
                   </button>
                 </footer>

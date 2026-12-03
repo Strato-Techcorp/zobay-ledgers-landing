@@ -31,15 +31,15 @@ export default function BusinessSolutions() {
       <div className="mx-auto w-full max-w-[1120px] px-4 lg:px-0">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-[12px]">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-[7px] rounded-full border border-[#ececf0] bg-white px-3 py-[5px] font-[--font-inter] text-[10px] text-[#2a2c33]">
-              <span className="h-2 w-2 rounded-full bg-[#101114] block" />
+            <div className="inline-flex items-center gap-[7px] rounded-full border border-[#D5DEEC] bg-white px-3 py-[5px] font-[--font-inter] text-[10px] text-[#2a2c33]">
+              <span className="h-2 w-2 rounded-full bg-[#0A2645] block" />
               <span>Solutions</span>
             </div>
-            <h2 className="font-[--font-inter] text-[30px] font-medium leading-[1.15] tracking-[-0.03em] text-[#101114]">
+            <h2 className="font-[--font-inter] text-[30px] font-medium leading-[1.15] tracking-[-0.03em] text-[#0A2645]">
               Business Solutions for Every Need
             </h2>
           </div>
-          <p className="font-[--font-inter] text-[12px] leading-[1.55] text-[#6b6f76] max-w-[360px] leading-relaxed">
+          <p className="font-[--font-inter] text-[12px] leading-[1.55] text-[#5B6B85] max-w-[360px] leading-relaxed">
             Whether you run a retail shop, wholesale agency, or service firm, we&apos;ve got you covered.
           </p>
         </div>
@@ -49,29 +49,29 @@ export default function BusinessSolutions() {
               const Icon = s.icon;
               const isActive = activeTab === s.id;
               return (
-                <button key={s.id} type="button" onClick={() => setActiveTab(s.id)} className={`w-full text-left p-[20px] rounded-[16px] transition-all cursor-pointer flex items-center justify-between border ${isActive ? "bg-[#101114] text-white border-[#101114] shadow-md" : "bg-[#f5f5f7] text-slate-800 border-[#ececf0] hover:bg-[#e6e6ec]"}`}>
+                <button key={s.id} type="button" onClick={() => setActiveTab(s.id)} className={`w-full text-left p-[20px] rounded-[16px] transition-all cursor-pointer flex items-center justify-between border ${isActive ? "bg-[#0A2645] text-white border-[#0A2645] shadow-md" : "bg-[#E8EEF7] text-slate-800 border-[#D5DEEC] hover:bg-[#D5DEEC]"}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isActive ? "bg-white/15 text-white" : "bg-white text-[#6b6f76] shadow-xs"}`}><Icon size={16} /></div>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isActive ? "bg-white/15 text-white" : "bg-white text-[#5B6B85] shadow-xs"}`}><Icon size={16} /></div>
                     <div>
                       <div className="font-[--font-inter] text-[13px] font-bold">{s.title}</div>
-                      <div className={`font-[--font-inter] text-[11px] mt-[0.5px] max-w-[260px] ${isActive ? "text-slate-300" : "text-[#6b6f76]"}`}>{s.desc}</div>
+                      <div className={`font-[--font-inter] text-[11px] mt-[0.5px] max-w-[260px] ${isActive ? "text-slate-300" : "text-[#5B6B85]"}`}>{s.desc}</div>
                     </div>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform shrink-0 ${isActive ? "text-white translate-x-1" : "text-[#9a9da6]"}`} />
+                  <ChevronRight size={16} className={`transition-transform shrink-0 ${isActive ? "text-white translate-x-1" : "text-[#5B6B85]"}`} />
                 </button>
               );
             })}
           </div>
           <div className="lg:col-span-7">
-            <div className="relative rounded-[24px] bg-gradient-to-br from-[#101114] to-[#2c2e35] p-[32px] text-white overflow-hidden min-h-[380px] flex flex-col justify-between shadow-xl">
+            <div className="relative rounded-[24px] bg-gradient-to-br from-[#0A2645] to-[#12365E] p-[32px] text-white overflow-hidden min-h-[380px] flex flex-col justify-between shadow-xl">
               <div className="relative z-10 space-y-3">
                 <span className="inline-block px-3 py-[1px] rounded-full text-[11px] font-semibold bg-white/10 backdrop-blur-md border border-white/20">{selected.stats}</span>
                 <h3 className="text-[30px] md:text-[36px] font-bold tracking-tight">{selected.title}</h3>
-                <p className="text-sm text-[#9a9da6] max-w-[330px] leading-relaxed">{selected.desc}</p>
+                <p className="text-sm text-[#5B6B85] max-w-[330px] leading-relaxed">{selected.desc}</p>
               </div>
               <div className="relative z-10 pt-[32px] flex items-center justify-between border-t border-white/15">
-                <div><div className="text-3xl font-extrabold font-mono tracking-tight text-white">1M+</div><div className="text-[10px] text-[#9a9da6]">Transactions processed seamlessly</div></div>
-                <div className="flex -space-x-2"><div className="w-8 h-8 rounded-full bg-[#3b6cf6] border-2 border-[#101114] flex items-center justify-center text-[10px] font-bold">RS</div><div className="w-8 h-8 rounded-full bg-[#1c8a3f] border-2 border-[#101114] flex items-center justify-center text-[10px] font-bold">VP</div><div className="w-8 h-8 rounded-full bg-[#d97706] border-2 border-[#101114] flex items-center justify-center text-[10px] font-bold">AG</div></div>
+                <div><div className="text-3xl font-extrabold font-mono tracking-tight text-white">1M+</div><div className="text-[10px] text-[#5B6B85]">Transactions processed seamlessly</div></div>
+                <div className="flex -space-x-2"><div className="w-8 h-8 rounded-full bg-[#0E9F78] border-2 border-[#0A2645] flex items-center justify-center text-[10px] font-bold">RS</div><div className="w-8 h-8 rounded-full bg-[#0E9F78] border-2 border-[#0A2645] flex items-center justify-center text-[10px] font-bold">VP</div><div className="w-8 h-8 rounded-full bg-[#d97706] border-2 border-[#0A2645] flex items-center justify-center text-[10px] font-bold">AG</div></div>
               </div>
             </div>
           </div>

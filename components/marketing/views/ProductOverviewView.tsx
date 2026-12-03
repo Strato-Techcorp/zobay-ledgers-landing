@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 
 interface ViewProps {
   onNavigate: (page: string) => void;
@@ -17,9 +17,9 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
         <h1>One Platform for Your Entire Business.</h1>
         <p>Sales, purchases, stock, payments, accounting and staff, connected and easy to use.</p>
         <div className="cta">
-          <Link className="btn dk" href="/register">
+          <a className="btn dk" href={appRoute("/register")}>
             Get Started Free
-          </Link>
+          </a>
           <button className="btn lt" onClick={() => onNavigate("Features")}>
             Book a Demo
           </button>
@@ -36,7 +36,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           {/* Invoicing & Quotations */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Invoicing")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" />
               </svg>
             </span>
@@ -60,7 +60,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           {/* GST & Compliance */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("GST")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" />
               </svg>
             </span>
@@ -81,7 +81,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           {/* Purchases & Payments */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Purchases")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 4h3l2 11h10l2-8H7" /><circle cx="10" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" />
               </svg>
             </span>
@@ -102,7 +102,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           {/* Inventory */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Inventory")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 7l9-4 9 4v10l-9 4-9-4z" /><path d="M3 7l9 4 9-4M12 11v10" />
               </svg>
             </span>
@@ -123,7 +123,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           {/* See all features */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Features")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M13 3L5 14h6l-1 7 8-11h-6z" />
               </svg>
             </span>
@@ -224,7 +224,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
             <span className="pill"><i />FAQ</span>
             <h2>Frequently Asked Questions</h2>
             <p>Everything you need to know, explained clearly and simply.</p>
-            <Link className="btn dk sm" href="/register">Contact Support</Link>
+            <a className="btn dk sm" href="/About/contact">Contact Support</a>
           </div>
           <div>
             <details open>
@@ -249,7 +249,7 @@ export default function ProductOverviewView({ onNavigate }: ViewProps) {
           <h2>Ready to simplify your billing?</h2>
           <p>Start your free 14-day trial. No credit card required.</p>
           <div className="cta">
-            <Link className="btn dk" href="/register">Get Started Free</Link>
+            <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
             <button className="btn wh" onClick={() => onNavigate("Features")}>Book a Demo</button>
           </div>
         </div>

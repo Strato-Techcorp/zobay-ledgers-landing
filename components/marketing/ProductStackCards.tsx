@@ -83,7 +83,7 @@ const PRODUCT_STACKS: Record<string, StackingCardItem[]> = {
             </div>
             <div className="row"><span>Consignment value</span><b>₹84,500</b></div>
             <div className="row"><span>Vehicle</span><b>MH 12 AB 1234</b></div>
-            <div className="row"><span>Valid till</span><b>25 Nov</b></div>
+            <div className="row"><span>Valid till</span><b>30 days</b></div>
           </div>
         </MockupStage>
       ),
@@ -107,8 +107,8 @@ const PRODUCT_STACKS: Record<string, StackingCardItem[]> = {
               <span className="chip">IRN generated</span>
             </div>
             <div style={{ display: "flex", gap: "12px", alignItems: "center", marginTop: "8px" }}>
-              <svg viewBox="0 0 21 21" width="64" height="64" style={{ flex: "none", background: "#fff", border: "1px solid #e6e6ec", borderRadius: "8px", padding: "5px" }}>
-                <g fill="#101114">
+              <svg viewBox="0 0 21 21" width="64" height="64" style={{ flex: "none", background: "#fff", border: "1px solid #D5DEEC", borderRadius: "8px", padding: "5px" }}>
+                <g fill="#0A2645">
                   <rect x="0" y="7" width="1" height="1" /><rect x="0" y="10" width="1" height="1" />
                   <rect x="1" y="7" width="1" height="1" /><rect x="3" y="9" width="1" height="1" />
                   <rect x="5" y="7" width="1" height="1" /><rect x="8" y="4" width="1" height="1" />

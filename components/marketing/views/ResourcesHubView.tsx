@@ -44,6 +44,11 @@ const BLOG_POSTS = [
     img: "/images/people/blog-gst.jpg",
     alt: "GST",
     ph: "a",
+    body: [
+      "Every GST-registered business must issue a tax invoice that includes your GSTIN, a sequential invoice number, the customer's billing state, and HSN/SAC codes for each item.",
+      "For sales within the same state, tax splits equally into CGST and SGST. For interstate sales, a single IGST rate applies—Zobay Ledgers detects this automatically from the customer's state.",
+      "Keeping sequential invoice numbers and clean tax splits ensures your GSTR-1 and GSTR-3B exports match your books without manual month-end rework.",
+    ],
   },
   {
     cat: "Accounting",
@@ -52,6 +57,11 @@ const BLOG_POSTS = [
     img: "/images/people/blog-cashflow.jpg",
     alt: "Accounting",
     ph: "b",
+    body: [
+      "Cash flow problems usually start with delayed invoicing and untracked customer dues—not a lack of sales. Send invoices the moment goods ship and include a direct UPI payment link.",
+      "Review your party ageing report every Monday so 30-day and 60-day overdue balances get polite reminders before they turn into bad debts.",
+      "Matching supplier due dates with incoming customer receipts keeps your working capital predictable even during seasonal peaks.",
+    ],
   },
   {
     cat: "Inventory",
@@ -60,6 +70,11 @@ const BLOG_POSTS = [
     img: "/images/people/blog-inventory.jpg",
     alt: "Inventory",
     ph: "c",
+    body: [
+      "Stock-outs on fast-moving SKUs cost you both immediate sales and repeat customers. Set a minimum reorder threshold for your top 20% revenue-generating items based on supplier lead time.",
+      "When every sale and purchase automatically adjusts stock levels in real time, you spot low-stock items days before the shelf actually empties.",
+      "Convert low-stock alerts directly into purchase orders so your team never has to count shelves manually before reordering.",
+    ],
   },
   {
     cat: "Productivity",
@@ -68,6 +83,11 @@ const BLOG_POSTS = [
     img: "/images/people/manufacturing-head.jpg",
     alt: "Customer Story",
     ph: "d",
+    body: [
+      "Saved customer profiles, pre-filled HSN codes, and item price lists eliminate repetitive typing at the billing counter.",
+      "Pick a party, add line items by name or barcode, and let Zobay Ledgers calculate discounts, round-offs, and GST splits automatically.",
+      "Share the finished PDF directly on WhatsApp or email in one click so customers receive their bill before they leave the counter.",
+    ],
   },
   {
     cat: "GST",
@@ -76,6 +96,11 @@ const BLOG_POSTS = [
     img: "/images/people/business-growth.jpg",
     alt: "Customer Story",
     ph: "e",
+    body: [
+      "Under GST Rule 138, an e-way bill is generally required when moving goods worth more than ₹50,000 in a single consignment.",
+      "It records the invoice number, HSN summary, consignment value, transporter ID, and vehicle registration number before dispatch.",
+      "Instead of re-entering invoice lines on the portal, Zobay Ledgers pre-fills Part A and Part B from your saved tax invoice.",
+    ],
   },
   {
     cat: "Accounting",
@@ -84,6 +109,11 @@ const BLOG_POSTS = [
     img: "/images/people/retail-owner.jpg",
     alt: "Customer Story",
     ph: "a",
+    body: [
+      "Paper registers are easy to start with, but calculating monthly profit, party balances, and GST input credit by hand takes hours every week.",
+      "Start by importing your active customer list and opening balances—you do not need years of historical entries to switch.",
+      "Once daily sales and expenses are recorded digitally, your cash book, party ledgers, and P&L stay up to date automatically.",
+    ],
   },
   {
     cat: "Productivity",
@@ -92,6 +122,11 @@ const BLOG_POSTS = [
     img: "/images/people/wholesale-trader.jpg",
     alt: "Customer Story",
     ph: "b",
+    body: [
+      "Wholesale and service businesses often send multiple revisions before a buyer confirms an order. Tracking estimates in scattered chats leads to pricing mistakes.",
+      "Create a clean quotation with validity dates and itemized GST, then convert the approved quote into a tax invoice in a single click.",
+      "All quantities, rates, and customer details carry over intact, cutting order-to-dispatch time in half.",
+    ],
   },
   {
     cat: "Inventory",
@@ -100,6 +135,11 @@ const BLOG_POSTS = [
     img: "/images/people/blog-inventory.jpg",
     alt: "Inventory",
     ph: "c",
+    body: [
+      "A useful stock report answers three simple questions: what is selling fast, what is tying up cash on the shelf, and what needs reordering today.",
+      "Compare purchase value against current stock-in-hand to identify slow-moving items you can bundle or discount.",
+      "Keeping item categories clean lets you check godown value and gross margins in seconds from your phone.",
+    ],
   },
   {
     cat: "GST",
@@ -108,16 +148,105 @@ const BLOG_POSTS = [
     img: "/images/people/manufacturing-head.jpg",
     alt: "Customer Story",
     ph: "d",
+    body: [
+      "Input Tax Credit (ITC) reduces the GST you pay by offsetting the tax already paid on eligible business purchases.",
+      "Common reasons ITC gets blocked include missing supplier GSTINs, mismatched invoice dates, or claiming credit on ineligible personal expenses.",
+      "Recording every purchase bill with the supplier's GSTIN and reconciling against GSTR-2B each month protects your cash from surprise tax demands.",
+    ],
   },
 ];
 
 const INVOICE_TEMPLATES = [
-  { title: "Classic Tax Invoice", desc: "A clean, traditional layout." },
-  { title: "Modern Tax Invoice", desc: "Bold headings and generous spacing." },
-  { title: "Proforma Invoice", desc: "For advance billing and approvals." },
-  { title: "Quotation", desc: "Send estimates with validity dates." },
-  { title: "Credit Note", desc: "For returns and corrections." },
-  { title: "Non-GST Bill", desc: "A simple bill without tax." },
+  {
+    title: "Classic Tax Invoice",
+    desc: "A clean, traditional layout.",
+    docNo: "Invoice #INV-1042",
+    status: "Paid",
+    statusClass: "chip",
+    items: [
+      { label: "Cotton shirts × 20", amount: "₹12,000" },
+      { label: "Denim × 10", amount: "₹9,500" },
+    ],
+    taxLabel: "GST 12%",
+    taxAmount: "₹2,580",
+    total: "₹24,080",
+    note: "Includes GSTIN header, HSN summary, CGST/SGST split, and authorized signatory block.",
+  },
+  {
+    title: "Modern Tax Invoice",
+    desc: "Bold headings and generous spacing.",
+    docNo: "Invoice #INV-1048",
+    status: "Paid · UPI",
+    statusClass: "chip",
+    items: [
+      { label: "Linen kurta × 15", amount: "₹18,000" },
+      { label: "Cotton trousers × 12", amount: "₹14,400" },
+    ],
+    taxLabel: "CGST 6% + SGST 6%",
+    taxAmount: "₹3,888",
+    total: "₹36,288",
+    note: "Contemporary layout with embedded UPI QR code, itemized tax breakdown, and payment terms.",
+  },
+  {
+    title: "Proforma Invoice",
+    desc: "For advance billing and approvals.",
+    docNo: "Proforma #PI-118",
+    status: "Awaiting Approval",
+    statusClass: "chip b",
+    items: [
+      { label: "Bulk packaging boxes × 500", amount: "₹25,000" },
+      { label: "Custom print setup", amount: "₹3,500" },
+    ],
+    taxLabel: "IGST 18%",
+    taxAmount: "₹5,130",
+    total: "₹33,630",
+    note: "Used to confirm order value and advance payment before final tax invoice dispatch.",
+  },
+  {
+    title: "Quotation",
+    desc: "Send estimates with validity dates.",
+    docNo: "Quote #QT-204",
+    status: "Valid 15 days",
+    statusClass: "chip b",
+    items: [
+      { label: "Office desks × 6", amount: "₹42,000" },
+      { label: "Ergonomic chairs × 6", amount: "₹30,000" },
+    ],
+    taxLabel: "GST 18%",
+    taxAmount: "₹12,960",
+    total: "₹84,960",
+    note: "Clearly displays validity date, delivery timeline, and converts to an invoice in one click.",
+  },
+  {
+    title: "Credit Note",
+    desc: "For returns and corrections.",
+    docNo: "Credit Note #CN-042",
+    status: "Issued",
+    statusClass: "chip",
+    items: [
+      { label: "Returned cotton shirts × 4", amount: "₹2,400" },
+      { label: "Damaged transit adjustment", amount: "₹600" },
+    ],
+    taxLabel: "GST 12% reversal",
+    taxAmount: "₹360",
+    total: "₹3,360",
+    note: "Links directly to the original invoice number for accurate GST return adjustments.",
+  },
+  {
+    title: "Non-GST Bill",
+    desc: "A simple bill without tax.",
+    docNo: "Bill #NB-309",
+    status: "Paid · Cash",
+    statusClass: "chip",
+    items: [
+      { label: "Fresh produce crate × 8", amount: "₹4,800" },
+      { label: "Local delivery charge", amount: "₹350" },
+    ],
+    taxLabel: null,
+    taxAmount: null,
+    total: "₹5,150",
+    note: "Designed for composition dealers and exempt supplies with zero GST line items.",
+  },
 ];
 
 const GST_GUIDES = [
@@ -192,15 +321,23 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
     const resolved = resolveTab(activeSec);
     setActiveTab(resolved);
     if (activeSec && typeof window !== "undefined") {
-      const target = document.getElementById(`s-${resolved}`);
-      if (target) {
-        isManualScrollingRef.current = true;
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        const timer = window.setTimeout(() => {
+      isManualScrollingRef.current = true;
+      let timer = 0;
+      const rafId = window.requestAnimationFrame(() => {
+        const target = document.getElementById(`s-${resolved}`);
+        if (target) {
+          const offset = window.innerWidth < 1024 ? -136 : -84;
+          const top = target.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+        timer = window.setTimeout(() => {
           isManualScrollingRef.current = false;
-        }, 750);
-        return () => window.clearTimeout(timer);
-      }
+        }, 1000);
+      });
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        if (timer) window.clearTimeout(timer);
+      };
     }
   }, [activeSec]);
 
@@ -256,7 +393,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
   };
 
   return (
-    <div className="resources-hub-view bg-white text-[#101114]">
+    <div className="resources-hub-view bg-white text-[#0A2645]">
       <PageInteractiveHero
         pill="Resources"
         title="Latest guides, product updates, and billing templates."
@@ -334,22 +471,27 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                     </div>
                   </div>
 
-                  <div className="g3 bl">
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 bl">
                     {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
-                      <a key={post.title} href="#" data-modal data-cat={post.cat}>
-                        <div className={`ph ${post.ph}`}>
-                          <img src={post.img} alt={post.alt} />
+                      <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
+                        <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E8EEF7]">
+                          <img
+                            src={post.img}
+                            alt={post.alt}
+                            className="w-full aspect-[16/10] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.04]"
+                          />
                         </div>
-                        <small>{post.meta}</small>
-                        <h3>{post.title}</h3>
-                        <em>
-                          Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
-                        </em>
+                        <div className="px-2 break-words">
+                          <small className="block">{post.meta}</small>
+                          <h3>{post.title}</h3>
+                          <em className="inline-flex items-center gap-1 whitespace-nowrap">
+                            Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                          </em>
+                        </div>
                         <div className="art" hidden>
-                          <p>
-                            Learn how top businesses manage tax compliance, prevent cash flow crunches, and automate invoicing workflows with Zobay Ledgers.
-                          </p>
-                          <p>Zobay Ledgers helps small and mid-size businesses keep billing, GST, stock and accounts simple.</p>
+                          {post.body.map((para, idx) => (
+                            <p key={idx}>{para}</p>
+                          ))}
                         </div>
                       </a>
                     ))}
@@ -374,24 +516,24 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                         <div className="sky" style={{ minHeight: "200px", padding: "20px" }}>
                           <div className="mc">
                             <div className="row" style={{ border: 0, paddingTop: 0 }}>
-                              <b>Invoice #INV-1042</b>
-                              <span className="chip">Paid</span>
+                              <b>{tpl.docNo}</b>
+                              <span className={tpl.statusClass}>{tpl.status}</span>
                             </div>
-                            <div className="row">
-                              <span>Cotton shirts × 20</span>
-                              <b>₹12,000</b>
-                            </div>
-                            <div className="row">
-                              <span>Denim × 10</span>
-                              <b>₹9,500</b>
-                            </div>
-                            <div className="row">
-                              <span>GST 12%</span>
-                              <b>₹2,580</b>
-                            </div>
+                            {tpl.items.map((item) => (
+                              <div key={item.label} className="row">
+                                <span>{item.label}</span>
+                                <b>{item.amount}</b>
+                              </div>
+                            ))}
+                            {tpl.taxLabel && (
+                              <div className="row">
+                                <span>{tpl.taxLabel}</span>
+                                <b>{tpl.taxAmount}</b>
+                              </div>
+                            )}
                             <div className="row">
                               <b>Total</b>
-                              <b>₹24,080</b>
+                              <b>{tpl.total}</b>
                             </div>
                           </div>
                         </div>
@@ -401,30 +543,36 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                           <a className="btn dk sm" href="/register">
                             Use Template
                           </a>
-                          <a className="btn lt sm" href="#" data-modal>
+                          <a
+                            className="btn lt sm"
+                            href="#"
+                            data-modal
+                            data-modal-title={tpl.title}
+                            data-modal-tag="Template Preview"
+                          >
                             Preview
                             <div className="art" hidden>
-                              <p>Preview of the {tpl.title} template. Replace with your final design.</p>
+                              <p>{tpl.note}</p>
                               <div className="mc">
                                 <div className="row" style={{ border: 0, paddingTop: 0 }}>
-                                  <b>Invoice #INV-1042</b>
-                                  <span className="chip">Paid</span>
+                                  <b>{tpl.docNo}</b>
+                                  <span className={tpl.statusClass}>{tpl.status}</span>
                                 </div>
-                                <div className="row">
-                                  <span>Cotton shirts × 20</span>
-                                  <b>₹12,000</b>
-                                </div>
-                                <div className="row">
-                                  <span>Denim × 10</span>
-                                  <b>₹9,500</b>
-                                </div>
-                                <div className="row">
-                                  <span>GST 12%</span>
-                                  <b>₹2,580</b>
-                                </div>
+                                {tpl.items.map((item) => (
+                                  <div key={item.label} className="row">
+                                    <span>{item.label}</span>
+                                    <b>{item.amount}</b>
+                                  </div>
+                                ))}
+                                {tpl.taxLabel && (
+                                  <div className="row">
+                                    <span>{tpl.taxLabel}</span>
+                                    <b>{tpl.taxAmount}</b>
+                                  </div>
+                                )}
                                 <div className="row">
                                   <b>Total</b>
-                                  <b>₹24,080</b>
+                                  <b>{tpl.total}</b>
                                 </div>
                               </div>
                             </div>
@@ -478,43 +626,43 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 space-y-4">
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
                           <Mail className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#101114]">Email</div>
-                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#101114]">
+                          <div className="text-xs font-semibold text-[#0A2645]">Email</div>
+                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0A2645]">
                             support.ledgers@zobay.in
                           </a>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
                           <Phone className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#101114]">Phone</div>
+                          <div className="text-xs font-semibold text-[#0A2645]">Phone</div>
                           <p className="text-sm text-[#5c6270]">+919845066216</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
                           <MapPin className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#101114]">Office</div>
+                          <div className="text-xs font-semibold text-[#0A2645]">Office</div>
                           <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#3b6cf6]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
                           <Clock className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#101114]">Working hours</div>
+                          <div className="text-xs font-semibold text-[#0A2645]">Working hours</div>
                           <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
                         </div>
                       </div>

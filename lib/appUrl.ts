@@ -5,7 +5,7 @@
  * - NEXT_PUBLIC_APP_URL (fallback base URL)
  */
 export const APP_URL = (
-  process.env.NEXT_PUBLIC_APP_URL || "https://dev.billing-books.zobay.in"
+  process.env.NEXT_PUBLIC_APP_URL || "https://billing-books.zobay.in"
 ).replace(/\/+$/, "");
 
 export const LOGIN_URL = (

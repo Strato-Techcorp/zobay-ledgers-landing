@@ -10,6 +10,7 @@ import { appRoute } from "@/lib/appUrl";
 
 import HomeHubView from "./views/HomeHubView";
 import ProductHubView from "./views/ProductHubView";
+import FeaturesView from "./views/FeaturesView";
 import SolutionsHubView from "./views/SolutionsHubView";
 import PricingHubView from "./views/PricingHubView";
 import ResourcesHubView from "./views/ResourcesHubView";
@@ -27,7 +28,6 @@ const ALIAS: Record<string, [string, string]> = {
   Einvoice: ["Product", "einvoice"],
   Purchases: ["Product", "purchases"],
   Inventory: ["Product", "inventory"],
-  Features: ["Product", "features"],
   Accounting: ["Product", "accounting"],
   Parties: ["Product", "parties"],
   Staff: ["Product", "staff"],
@@ -52,6 +52,7 @@ const ALIAS: Record<string, [string, string]> = {
 const CANONICAL_PAGES: Record<string, string> = {
   home: "Home",
   product: "Product",
+  features: "Features",
   solutions: "Solutions",
   pricing: "Pricing",
   resources: "Resources",
@@ -197,7 +198,8 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               document.getElementById("f-" + resolvedSec) ||
               document.getElementById(resolvedSec);
             if (target) {
-              const offset = target.classList.contains("fb") ? -72 : -116;
+              const fbOffset = window.innerWidth < 1024 ? -136 : -84;
+              const offset = target.classList.contains("fb") ? fbOffset : -116;
               scrollToPosition(target, offset);
             }
           }, 100);
@@ -267,7 +269,8 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               document.getElementById("f-" + sec) ||
               document.getElementById(sec);
             if (target) {
-              const offset = target.classList.contains("fb") ? -72 : -116;
+              const fbOffset = window.innerWidth < 1024 ? -136 : -84;
+              const offset = target.classList.contains("fb") ? fbOffset : -116;
               scrollToPosition(target, offset);
             }
           }, 120);
@@ -341,12 +344,46 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
     return () => window.removeEventListener("scroll", handleScroll);
   }, [currentPage]);
 
+  // Keep the active tab (.on) visible in horizontal mobile sidebar (.sd) as content scrolls
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sd = document.querySelector<HTMLElement>(".sd");
+    if (!sd) return;
+
+    let lastActiveEl: HTMLElement | null = null;
+
+    const scrollActiveTabIntoView = (behavior: ScrollBehavior = "smooth") => {
+      if (sd.scrollWidth <= sd.clientWidth + 2) return;
+      const activeLink = sd.querySelector<HTMLElement>("a.on");
+      if (!activeLink || activeLink === lastActiveEl) return;
+      lastActiveEl = activeLink;
+
+      const sdRect = sd.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      const targetLeft = Math.max(
+        0,
+        sd.scrollLeft + (linkRect.left - sdRect.left) - (sdRect.width - linkRect.width) / 2
+      );
+      sd.scrollTo({ left: targetLeft, behavior });
+    };
+
+    scrollActiveTabIntoView("auto");
+
+    const observer = new MutationObserver(() => {
+      scrollActiveTabIntoView("smooth");
+    });
+    observer.observe(sd, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, [currentPage]);
+
   // Scroll-driven hero parallax & below-the-fold section reveals (entrance handled cleanly by CSS slideInTop)
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
       // 1. Hero scroll-driven parallax & subtle fade (explicit fromTo guarantees opacity: 1 at scroll 0)
@@ -364,6 +401,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               start: "top 72px",
               end: "bottom top",
               scrub: 0.6,
+              invalidateOnRefresh: true,
             },
           }
         );
@@ -384,30 +422,37 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               start: "top 80%",
               end: "bottom top",
               scrub: 0.6,
+              invalidateOnRefresh: true,
             },
           }
         );
       }
 
       const viewportH = window.innerHeight || 800;
+      const isMobile = window.innerWidth < 768;
+      const revealY = isMobile ? 12 : 22;
+      const revealDuration = isMobile ? 0.42 : 0.6;
 
       // 3. Smooth scroll-reveal for below-the-fold section blocks (never hides above-the-fold text)
       const revealBlocks = document.querySelectorAll(
         "main .sec .ch, main .sec .sh, main .sec .cb, main .sec .gs, main .sec .tm, main .sec .faq, main .fs .fh, main .fs .cd.wide, main .fs .tm, main .fs .acc, main .fs .sky"
       );
       revealBlocks.forEach((el) => {
-        if (el.getBoundingClientRect().top <= viewportH * 0.95) return;
+        if (el.getBoundingClientRect().top <= viewportH * 0.98) return;
+        const animateIn = () => {
+          gsap.fromTo(
+            el,
+            { y: revealY, opacity: 0 },
+            { y: 0, opacity: 1, duration: revealDuration, ease: "power2.out", clearProps: "transform,opacity" }
+          );
+        };
         ScrollTrigger.create({
           trigger: el,
-          start: "top 90%",
+          start: "top 98%",
           once: true,
-          onEnter: () => {
-            gsap.fromTo(
-              el,
-              { y: 22, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", clearProps: "transform,opacity" }
-            );
-          },
+          invalidateOnRefresh: true,
+          onEnter: animateIn,
+          onEnterBack: animateIn,
         });
       });
 
@@ -416,30 +461,56 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
         "main .g2, main .g3, main .g4, main .st4, main .tlv, main .security-cards-row"
       );
       cardGrids.forEach((grid) => {
-        if (grid.getBoundingClientRect().top <= viewportH * 0.95) return;
+        if (grid.getBoundingClientRect().top <= viewportH * 0.98) return;
         const items = Array.from(grid.children);
         if (items.length === 0) return;
+        const animateGrid = () => {
+          gsap.fromTo(
+            items,
+            { y: revealY, opacity: 0 },
+            { y: 0, opacity: 1, duration: revealDuration, stagger: isMobile ? 0.04 : 0.06, ease: "power2.out", clearProps: "transform,opacity" }
+          );
+        };
         ScrollTrigger.create({
           trigger: grid,
-          start: "top 90%",
+          start: "top 98%",
           once: true,
-          onEnter: () => {
-            gsap.fromTo(
-              items,
-              { y: 20, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power2.out", clearProps: "transform,opacity" }
-            );
-          },
+          invalidateOnRefresh: true,
+          onEnter: animateGrid,
+          onEnterBack: animateGrid,
         });
       });
     });
 
-    const refreshTimer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 120);
+    let rafId = 0;
+    const scheduleRefresh = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const refreshTimer = window.setTimeout(scheduleRefresh, 120);
+    document.fonts?.ready?.then(scheduleRefresh).catch(() => {});
+
+    const mainEl = document.querySelector("main");
+    const resizeObserver =
+      mainEl && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleRefresh)
+        : null;
+    if (resizeObserver && mainEl) {
+      resizeObserver.observe(mainEl);
+    }
+
+    window.addEventListener("resize", scheduleRefresh, { passive: true });
+    window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
 
     return () => {
       window.clearTimeout(refreshTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", scheduleRefresh);
+      window.removeEventListener("orientationchange", scheduleRefresh);
       ctx.revert();
     };
   }, [currentPage]);
@@ -447,6 +518,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
   // Global click delegator for links, modals, interactive solutions, pricing, etc.
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
       const target = e.target as HTMLElement;
       if (!target) return;
 
@@ -481,8 +553,15 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
       const mdTrigger = target.closest<HTMLElement>("[data-modal]");
       if (mdTrigger) {
         e.preventDefault();
-        const h = mdTrigger.querySelector("h3")?.textContent || mdTrigger.textContent?.replace("Preview", "").trim() || "Preview";
-        const chip = mdTrigger.querySelector(".chip")?.textContent || mdTrigger.getAttribute("data-cat") || "";
+        const h =
+          mdTrigger.getAttribute("data-modal-title") ||
+          mdTrigger.querySelector("h3")?.textContent ||
+          "Preview";
+        const chip =
+          mdTrigger.getAttribute("data-modal-tag") ||
+          mdTrigger.querySelector(".chip")?.textContent ||
+          mdTrigger.getAttribute("data-cat") ||
+          "";
         const art = mdTrigger.querySelector(".art")?.innerHTML || "";
         openModal(chip, h, <div dangerouslySetInnerHTML={{ __html: art }} />);
         return;
@@ -586,47 +665,109 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
 
   // Forms submission handler
   useEffect(() => {
-    const onFormSubmit = (e: SubmitEvent) => {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const onFormSubmit = async (e: SubmitEvent) => {
       const f = e.target as HTMLFormElement;
       if (!f) return;
       e.preventDefault();
 
       if (f.classList.contains("nl")) {
         const inp = f.querySelector<HTMLInputElement>("input");
-        if (!inp || !/^[^s@]+@[^s@]+.[^s@]+$/.test(inp.value.trim())) {
+        const email = inp?.value.trim() || "";
+        if (!EMAIL_RE.test(email)) {
           showToast("Please enter a valid email address");
+          inp?.focus();
           return;
         }
-        f.reset();
-        showToast("Subscribed! Check your inbox (demo).");
+        try {
+          const res = await fetch("/api/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showToast(data.error || "Unable to subscribe right now.");
+            return;
+          }
+          f.reset();
+          showToast(data.message || "Subscribed! Check your inbox.");
+        } catch {
+          showToast("Network error. Please try again.");
+        }
         return;
       }
 
       if (f.classList.contains("pf")) {
         const inp = f.querySelector<HTMLInputElement>("input");
-        const v = (inp?.value || "").replace(/\D/g, "");
-        const clean = v.slice(-10);
-        if (!/^[6-9]\d{9}$/.test(clean)) {
+        const raw = (inp?.value || "").trim();
+        if (!/^[6-9]\d{9}$/.test(raw)) {
           showToast("Enter a valid 10-digit mobile number");
+          inp?.focus();
           return;
         }
         f.reset();
-        router.push(`/register?phone=${clean}`);
+        window.location.href = appRoute(`/register?phone=${raw}`);
         return;
       }
 
-      const k = f.dataset.k;
-      let msg = "Thanks! We will get back to you shortly.";
-      if (k === "contact") msg = "Message sent. We usually reply within one business day.";
-      else if (k === "demo") msg = "Demo request received. We will confirm by email.";
-      else if (k === "partner") msg = "Application received. We will be in touch within two business days.";
-      f.reset();
-      showToast(msg);
+      const controls = Array.from(
+        f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+          "input, textarea, select"
+        )
+      );
+
+      const fields: Array<{ label: string; type: string; value: string; required: boolean }> = [];
+      for (const ctrl of controls) {
+        const val = ctrl.value.trim();
+        const isRequired = ctrl.hasAttribute("required");
+        const label =
+          ctrl.getAttribute("aria-label") ||
+          ctrl.getAttribute("placeholder") ||
+          ctrl.name ||
+          "Field";
+
+        if (isRequired && !val) {
+          showToast("Please fill in all required fields.");
+          ctrl.focus();
+          return;
+        }
+        if (ctrl instanceof HTMLInputElement && ctrl.type === "email" && val && !EMAIL_RE.test(val)) {
+          showToast("Please enter a valid email address.");
+          ctrl.focus();
+          return;
+        }
+        fields.push({
+          label,
+          type: ctrl instanceof HTMLInputElement ? ctrl.type : ctrl.tagName.toLowerCase(),
+          value: val,
+          required: isRequired,
+        });
+      }
+
+      const k = f.dataset.k || "contact";
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: k, fields }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(data.error || "Please check your inputs and try again.");
+          return;
+        }
+        f.reset();
+        showToast(data.message || "Thanks! We will get back to you shortly.");
+      } catch {
+        showToast("Network error. Please try again.");
+      }
     };
 
     document.addEventListener("submit", onFormSubmit as any);
     return () => document.removeEventListener("submit", onFormSubmit as any);
-  }, [router]);
+  }, []);
 
   // Escape key closes modal
   useEffect(() => {
@@ -728,6 +869,9 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
           {currentPage === "Product" && (
             <ProductHubView onNavigate={navigateTo} activeSec={currentSec} />
           )}
+          {currentPage === "Features" && (
+            <FeaturesView onNavigate={navigateTo} />
+          )}
           {currentPage === "Solutions" && (
             <SolutionsHubView onNavigate={navigateTo} activeSec={currentSec} />
           )}
@@ -747,7 +891,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
           {currentPage === "Privacy" && <PrivacyView onNavigate={navigateTo} />}
           {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} showToast={showToast} />}
           {currentPage === "Refund" && <RefundView onNavigate={navigateTo} />}
-          {!["Home", "Product", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
+          {!["Home", "Product", "Features", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
             <NotFoundHubView onNavigate={navigateTo} />
           )}
         </main>
@@ -792,7 +936,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
 
         {/* ===================== SCROLL TO TOP BUTTON ===================== */}
         <button
-          className={`up ${showUp ? "on" : ""}`}
+          className={`up fixed bottom-4 right-4 ${showUp ? "on" : ""}`}
           aria-label="Back to top"
           onClick={() => scrollToPosition(0)}
         >

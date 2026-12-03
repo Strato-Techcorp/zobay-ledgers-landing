@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 import {
   Bell,
   Eye,
@@ -17,22 +18,22 @@ export default function Hero() {
     <section className="relative w-full overflow-hidden bg-white py-[46px] pb-[10px] text-center">
       <div className="mx-auto w-full max-w-[1120px] px-4 lg:px-0">
         <div className="inline-flex items-center justify-center mb-[18px]">
-          <div className="inline-flex items-center gap-[7px] rounded-full border border-[#ececf0] bg-white px-3 py-[5px] font-[--font-inter] text-[10px] text-[#2a2c33]">
-            <span className="h-2 w-2 rounded-full bg-[#101114] block" />
+          <div className="inline-flex items-center gap-[7px] rounded-full border border-[#D5DEEC] bg-white px-3 py-[5px] font-[--font-inter] text-[10px] text-[#2a2c33]">
+            <span className="h-2 w-2 rounded-full bg-[#0A2645] block" />
             <span>Zobay Ledgers — Secure · Fast · No Hidden Fees</span>
           </div>
         </div>
-        <h1 className="mx-auto max-w-[600px] font-[--font-inter] text-[44px] font-medium leading-[1.1] tracking-[-0.035em] text-[#101114] mb-0">
+        <h1 className="mx-auto max-w-[600px] font-[--font-inter] text-[44px] font-medium leading-[1.1] tracking-[-0.035em] text-[#0A2645] mb-0">
           Create invoices in seconds, not hours.
         </h1>
-        <p className="mx-auto max-w-[430px] font-[--font-inter] text-[12px] leading-[1.55] text-[#6b6f76] mt-[16px] mb-[22px]">
+        <p className="mx-auto max-w-[430px] font-[--font-inter] text-[12px] leading-[1.55] text-[#5B6B85] mt-[16px] mb-[22px]">
           Billing, GST and accounts for your business in one place. Log in with your mobile number, no password needed.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-[10px] mb-[34px]">
-          <Link href="/register" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#101114] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-xs hover:bg-[#2c2e35] transition-colors">
+          <a href={appRoute("/register")} className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#0A2645] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-xs hover:bg-[#12365E] transition-colors">
             Get Started Free
-          </Link>
-          <Link href="#product" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#f1f1f4] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-[#101114] hover:bg-[#e6e6ec] transition-colors">
+          </a>
+          <Link href="#product" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#E8EEF7] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-[#0A2645] hover:bg-[#D5DEEC] transition-colors">
             See How It Works
           </Link>
         </div>
@@ -63,7 +64,7 @@ export default function Hero() {
                     className="w-10 h-10 rounded-[10px] object-cover shrink-0"
                   />
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#101114] leading-tight">
+                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] leading-tight">
                       Sharma Traders
                     </div>
                     <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[10px] font-normal text-[#8E95A2] mt-0.5">
@@ -71,7 +72,7 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#101114] font-mono">
+                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] font-mono">
                   +$400.00
                 </div>
               </div>
@@ -86,7 +87,7 @@ export default function Hero() {
                     className="w-10 h-10 rounded-[10px] object-cover shrink-0"
                   />
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#101114] leading-tight">
+                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] leading-tight">
                       Sharma Traders
                     </div>
                     <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[10px] font-normal text-[#8E95A2] mt-0.5">
@@ -94,7 +95,7 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#101114] font-mono">
+                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] font-mono">
                   +$400.00
                 </div>
               </div>
@@ -138,7 +139,7 @@ export default function Hero() {
             </div>
 
             {/* Central iPhone Mockup (Figma: iPhone 16 Plus, Width 298px, Height 320px) */}
-            <div className="relative z-10 w-[298px] h-[330px] rounded-t-[34px] bg-[#101114] p-2.5 pb-0 shadow-[0_20px_50px_rgba(0,0,0,0.25)] border-t-[3px] border-x-[3px] border-[#22242A]">
+            <div className="relative z-10 w-[298px] h-[330px] rounded-t-[34px] bg-[#0A2645] p-2.5 pb-0 shadow-[0_20px_50px_rgba(0,0,0,0.25)] border-t-[3px] border-x-[3px] border-[#22242A]">
               {/* Speaker Notch */}
               <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-black rounded-full z-30 flex items-center justify-center">
                 <div className="w-2.5 h-2.5 rounded-full bg-slate-900" />
@@ -213,7 +214,7 @@ export default function Hero() {
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-md bg-[#101114] text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-md bg-[#0A2645] text-white flex items-center justify-center">
                         <CreditCard size={12} />
                       </div>
                       <div>

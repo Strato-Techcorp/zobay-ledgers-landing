@@ -39,12 +39,12 @@ export default function FAQSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-[30px] items-start">
           <div className="lg:col-span-4 space-y-4">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-0.5 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#101114]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0A2645]" />
               <span className="text-[10px] font-normal leading-[15.5px] text-[#2A2C33]">
                 FAQ
               </span>
             </div>
-            <h2 className="text-[28px] md:text-[34px] font-medium tracking-[-0.8px] text-[#101114]">
+            <h2 className="text-[28px] md:text-[34px] font-medium tracking-[-0.8px] text-[#0A2645]">
               Frequently Asked Questions
             </h2>
             <p className="text-[12px] md:text-[13px] text-[#686F76] leading-relaxed">
@@ -53,7 +53,7 @@ export default function FAQSection() {
             <div className="pt-2">
               <Link
                 href="/login"
-                className="inline-flex px-5 py-2.5 rounded-full bg-[#101114] text-white text-xs font-semibold hover:bg-black transition-colors"
+                className="inline-flex px-5 py-2.5 rounded-full bg-[#0A2645] text-white text-xs font-semibold hover:bg-black transition-colors"
               >
                 Ask Support
               </Link>
@@ -63,12 +63,12 @@ export default function FAQSection() {
             {FAQS.map((faq, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div key={idx} className="rounded-[14px] bg-[#f5f5f7] border border-[#ececf0] overflow-hidden transition-all">
+                <div key={idx} className="rounded-[14px] bg-[#E8EEF7] border border-[#D5DEEC] overflow-hidden transition-all">
                   <button type="button" onClick={() => setOpenIdx(isOpen ? null : idx)} className="w-full p-[18px] md:p-[20px] text-left flex items-center justify-between gap-[16px] cursor-pointer">
-                    <span className="font-[--font-inter] text-[13px] font-bold text-[#101114]">{faq.q}</span>
-                    <span className="text-[16px] text-[#6b6f76] transition-transform">{isOpen ? "–" : "+"}</span>
+                    <span className="font-[--font-inter] text-[13px] font-bold text-[#0A2645]">{faq.q}</span>
+                    <span className="text-[16px] text-[#5B6B85] transition-transform">{isOpen ? "–" : "+"}</span>
                   </button>
-                  {isOpen && (<div className="px-[20px] pb-[20px] text-[11.5px] text-[#6b6f76] leading-relaxed border-t border-[#ececf0]/50 pt-[3px]">{faq.a}</div>)}
+                  {isOpen && (<div className="px-[20px] pb-[20px] text-[11.5px] text-[#5B6B85] leading-relaxed border-t border-[#D5DEEC]/50 pt-[3px]">{faq.a}</div>)}
                 </div>
               );
             })}

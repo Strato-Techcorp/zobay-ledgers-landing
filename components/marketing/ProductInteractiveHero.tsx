@@ -42,7 +42,7 @@ export function ProductInteractiveHero() {
             href={appRoute("/register")}
             className="pressure-hero-btn-primary"
             style={{
-              backgroundColor: "#101114",
+              backgroundColor: "#0A2645",
               color: "#ffffff",
               display: "inline-flex",
               alignItems: "center",
@@ -64,7 +64,7 @@ export function ProductInteractiveHero() {
             className="pressure-hero-btn-secondary"
             style={{
               backgroundColor: "rgba(255, 255, 255, 0.9)",
-              color: "#101114",
+              color: "#0A2645",
               border: "1px solid rgba(0, 0, 0, 0.15)",
               display: "inline-flex",
               alignItems: "center",

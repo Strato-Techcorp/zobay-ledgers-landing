@@ -11,6 +11,9 @@ interface ProductHubViewProps {
 
 export default function ProductHubView({ onNavigate, activeSec }: ProductHubViewProps) {
   const [activeTab, setActiveTab] = useState<string>(() => activeSec || "invoicing");
+  const [quoteConverted, setQuoteConverted] = useState(false);
+  const [ewayShared, setEwayShared] = useState(false);
+  const [poRaised, setPoRaised] = useState(false);
   const isManualScrollingRef = React.useRef<boolean>(Boolean(activeSec));
 
   useEffect(() => {
@@ -227,13 +230,19 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="sn">
                       <div className="ui">
                         <div className="uh">
-                          <b>Quotation #QT-218</b>
-                          <span className="chip">Accepted</span>
+                          <b>{quoteConverted ? "Invoice #INV-1049" : "Quotation #QT-218"}</b>
+                          <span className="chip">{quoteConverted ? "Converted" : "Accepted"}</span>
                         </div>
                         <div className="r"><span>Customer</span><b>Patel Hardware</b></div>
                         <div className="r"><span>Items</span><b>14</b></div>
                         <div className="r t"><span>Total</span><b>₹61,400</b></div>
-                        <span className="ab">Convert to invoice →</span>
+                        <button
+                          type="button"
+                          className="ab"
+                          onClick={() => setQuoteConverted((prev) => !prev)}
+                        >
+                          {quoteConverted ? "Converted to INV-1049 ✓" : "Convert to invoice →"}
+                        </button>
                       </div>
                     </div>
                     <div className="ft2">
@@ -348,10 +357,16 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                     <div className="sn">
                       <div className="ui">
                         <div className="uh"><b>E-way bill</b><span className="chip">Generated</span></div>
-                        <div className="r"><span>Invoice</span><b>INV-1042</b></div>
+                        <div className="r"><span>Invoice</span><b>INV-2041</b></div>
                         <div className="r"><span>Consignment value</span><b>₹84,500</b></div>
                         <div className="r"><span>Distance</span><b>148 km</b></div>
-                        <span className="ab">Share with driver</span>
+                        <button
+                          type="button"
+                          className="ab"
+                          onClick={() => setEwayShared((prev) => !prev)}
+                        >
+                          {ewayShared ? "Shared with driver ✓" : "Share with driver"}
+                        </button>
                       </div>
                     </div>
                     <div className="ft2">
@@ -414,8 +429,8 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                           <span className="chip">IRN generated</span>
                         </div>
                         <div className="qrw">
-                          <svg viewBox="0 0 21 21" width="64" height="64" style={{ flex: "none", background: "#fff", border: "1px solid #e6e6ec", borderRadius: 8, padding: 5 }}>
-                            <g fill="#101114">
+                          <svg viewBox="0 0 21 21" width="64" height="64" style={{ flex: "none", background: "#fff", border: "1px solid #D5DEEC", borderRadius: 8, padding: 5 }}>
+                            <g fill="#0A2645">
                               <rect x="0" y="7" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/>
                               <rect x="1" y="7" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/>
                               <rect x="3" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/>
@@ -454,7 +469,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             <small>IRN</small><br />
                             <b className="mono">9f3a6c1e…b7d204c1</b><br />
                             <small>Ack no. 112410087431</small><br />
-                            <span className="chip b" style={{ marginTop: 4, display: "inline-block" }}>QR code · Print ready</span>
+                            <span className="chip b" style={{ marginTop: 4 }}>QR code · Print ready</span>
                           </div>
                         </div>
                       </div>
@@ -517,7 +532,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                         <div className="r"><span>Supplier A</span><b>₹420/kg</b></div>
                         <div className="r hi">
                           <span>Supplier B</span>
-                          <b>₹405/kg <span className="chip" style={{ marginLeft: 6 }}>Best match</span></b>
+                          <b>₹405/kg <span className="chip">Best match</span></b>
                         </div>
                         <div className="r"><span>Supplier C</span><b>₹418/kg</b></div>
                       </div>
@@ -630,7 +645,13 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             <div className="r"><span>Cotton socks</span><span className="chip">Reordered</span></div>
                           </div>
                           <div className="side">
-                            <span className="ab">Raise purchase order</span>
+                            <button
+                              type="button"
+                              className="ab"
+                              onClick={() => setPoRaised((prev) => !prev)}
+                            >
+                              {poRaised ? "PO-312 Raised ✓" : "Raise purchase order"}
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -656,9 +677,9 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                       <div className="ui">
                         <div className="uh"><b>Profit & Loss</b></div>
                         <div className="r"><span>Sales</span><b>₹4,82,000</b></div>
-                        <div className="r"><span>Purchases</span><b>₹2,91,500</b></div>
+                        <div className="r"><span>Purchases</span><b>₹2,51,300</b></div>
                         <div className="r"><span>Expenses</span><b>₹48,300</b></div>
-                        <div className="r t"><span>Net profit</span><b>₹1,42,200</b></div>
+                        <div className="r t"><span>Net profit</span><b>₹1,82,400</b></div>
                       </div>
                     </div>
                     <div className="ft2">
