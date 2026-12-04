@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { appRoute } from "@/lib/appUrl";
 import {
   ArrowRight,
   Clock,
@@ -540,7 +541,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                         <h3 style={{ marginTop: "14px" }}>{tpl.title}</h3>
                         <p>{tpl.desc}</p>
                         <div style={{ marginTop: "14px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                          <a className="btn dk sm" href="/register">
+                          <a className="btn dk sm" href={appRoute("/register")}>
                             Use Template
                           </a>
                           <a

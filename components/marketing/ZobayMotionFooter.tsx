@@ -26,6 +26,7 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
       className={cn(
         "dark w-full mt-0 overflow-hidden font-sans bg-[#0A2645] border-t border-[#12365E] text-[#B4C4E0] [--background:#0A2645] [--foreground:#ffffff] [--border:#12365E]",
         accentVars,
+        "[--footer-accent:#2DD4A0] dark:[--footer-accent:#2DD4A0]",
       )}
     >
       <div className="container-x py-10 sm:py-14 lg:py-16">

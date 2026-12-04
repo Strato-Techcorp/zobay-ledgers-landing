@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { appRoute } from "@/lib/appUrl";
 
 const FAQS = [
   {
@@ -51,12 +51,12 @@ export default function FAQSection() {
               Have questions about how Zobay Ledgers works for your shop or enterprise? We&apos;ve got answers.
             </p>
             <div className="pt-2">
-              <Link
-                href="/login"
+              <a
+                href={appRoute("/login")}
                 className="inline-flex px-5 py-2.5 rounded-full bg-[#0A2645] text-white text-xs font-semibold hover:bg-black transition-colors"
               >
                 Ask Support
-              </Link>
+              </a>
             </div>
           </div>
           <div className="lg:col-span-8 space-y-[8px]">

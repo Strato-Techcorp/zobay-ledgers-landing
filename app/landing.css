@@ -4680,6 +4680,529 @@ html {
   border-color: rgba(59, 130, 246, 0.3) !important;
   box-shadow: 0 18px 44px -8px rgba(59, 130, 246, 0.14) !important;
 }
+
+/* ==========================================================================
+   Product & Solutions Hub Views — Zoho-inspired Human Design in Zobay Theme
+   ========================================================================== */
+.product-hub-view .pl .sd,
+.solutions-hub-view .pl .sd {
+  padding: 48px 0 64px;
+  gap: 2px;
+}
+
+.product-hub-view .pl .sd b,
+.solutions-hub-view .pl .sd b {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding: 0 20px 20px;
+}
+
+.product-hub-view .pl .sd a,
+.product-hub-view .pl.dk .sd a,
+.solutions-hub-view .pl .sd a,
+.solutions-hub-view .pl.dk .sd a {
+  padding: 12px 20px;
+  border-radius: 0 !important;
+  font-weight: 400;
+  background: transparent !important;
+  color: #5B6B85 !important;
+}
+
+.product-hub-view .pl .sd a:hover,
+.product-hub-view .pl.dk .sd a:hover,
+.solutions-hub-view .pl .sd a:hover,
+.solutions-hub-view .pl.dk .sd a:hover {
+  background: transparent !important;
+  color: #0A2645 !important;
+}
+
+.product-hub-view .pl .sd a.on,
+.product-hub-view .pl.dk .sd a.on,
+.product-hub-view .pl .sd a.on:hover,
+.product-hub-view .pl.dk .sd a.on:hover,
+.solutions-hub-view .pl .sd a.on,
+.solutions-hub-view .pl.dk .sd a.on,
+.solutions-hub-view .pl .sd a.on:hover,
+.solutions-hub-view .pl.dk .sd a.on:hover {
+  background: #0A2645 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 0 !important;
+}
+
+.product-hub-view .fb,
+.solutions-hub-view .fb {
+  padding: 80px 0 80px clamp(28px, 3.5vw, 48px);
+}
+
+.product-hub-view .fhd,
+.solutions-hub-view .fhd {
+  align-items: baseline;
+  gap: 36px;
+  margin-bottom: 36px;
+  padding-bottom: 12px;
+}
+
+.product-hub-view .fhd .eyebrow,
+.solutions-hub-view .fhd .eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0E9F78;
+}
+
+.product-hub-view .fb.dk .fhd .eyebrow,
+.solutions-hub-view .fb.dk .fhd .eyebrow {
+  color: #7DD3FC;
+}
+
+.product-hub-view .fhd h2,
+.solutions-hub-view .fhd h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+}
+
+.product-hub-view .fhd p,
+.solutions-hub-view .fhd p {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.product-hub-view .fgrid,
+.solutions-hub-view .fgrid {
+  gap: 36px;
+  row-gap: 44px;
+}
+
+.product-hub-view .fc:not(.c3),
+.solutions-hub-view .fc:not(.c3) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-hub-view .fc.c3,
+.solutions-hub-view .fc.c3 {
+  margin-top: 8px;
+  padding-top: 36px !important;
+  gap: 40px;
+}
+
+/* Zoho-style borderless card illustration stage */
+.product-hub-view .z-panel,
+.solutions-hub-view .z-panel {
+  height: 276px;
+  padding: 28px;
+  border-radius: 14px;
+  border: none;
+  box-shadow: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+/* Light sections: warm cream panel */
+.product-hub-view .fb.lt .z-panel,
+.solutions-hub-view .fb.lt .z-panel {
+  background: #F6F0E3;
+}
+
+/* Dark navy sections: deeper navy panel (matches Zoho dark-green-on-green) */
+.product-hub-view .fb.dk .z-panel,
+.solutions-hub-view .fb.dk .z-panel {
+  background: #071D36;
+}
+
+.product-hub-view .fc:hover .z-panel,
+.solutions-hub-view .fc:hover .z-panel {
+  transform: translateY(-2px);
+}
+
+.product-hub-view .z-stack,
+.solutions-hub-view .z-stack {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+}
+
+.product-hub-view .z-offset-left,
+.solutions-hub-view .z-offset-left {
+  transform: none;
+}
+
+.product-hub-view .z-offset-right,
+.solutions-hub-view .z-offset-right {
+  transform: none;
+}
+
+.product-hub-view .z-offset-wide,
+.solutions-hub-view .z-offset-wide {
+  max-width: 360px;
+  transform: none;
+}
+
+.product-hub-view .z-card-back,
+.solutions-hub-view .z-card-back {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0.55;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transform: translate(10px, 10px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 400;
+  color: #5B6B85;
+  transition: transform 0.25s ease;
+}
+
+.product-hub-view .fc:hover .z-card-back,
+.solutions-hub-view .fc:hover .z-card-back {
+  transform: translate(13px, 13px);
+}
+
+.product-hub-view .z-card-main,
+.solutions-hub-view .z-card-main {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: #0A2645;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease;
+}
+
+.product-hub-view .fc:hover .z-card-main,
+.solutions-hub-view .fc:hover .z-card-main {
+  transform: translateY(-3px);
+}
+
+.product-hub-view .z-card-top,
+.solutions-hub-view .z-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-hub-view .z-tag,
+.solutions-hub-view .z-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.product-hub-view .z-party,
+.solutions-hub-view .z-party {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-hub-view .z-party b,
+.solutions-hub-view .z-party b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0A2645;
+  line-height: 1.25;
+}
+
+.product-hub-view .z-party small,
+.product-hub-view .z-head-line small,
+.solutions-hub-view .z-party small,
+.solutions-hub-view .z-head-line small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #5B6B85;
+}
+
+.product-hub-view .z-head-line,
+.solutions-hub-view .z-head-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-hub-view .z-head-line b,
+.solutions-hub-view .z-head-line b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0A2645;
+}
+
+.product-hub-view .z-avatar,
+.solutions-hub-view .z-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}
+
+.product-hub-view .av-blue,
+.solutions-hub-view .av-blue {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.product-hub-view .av-green,
+.solutions-hub-view .av-green {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.product-hub-view .av-amber,
+.solutions-hub-view .av-amber {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.product-hub-view .z-metrics,
+.solutions-hub-view .z-metrics {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-hub-view .z-metrics small,
+.solutions-hub-view .z-metrics small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #5B6B85;
+  margin-bottom: 2px;
+}
+
+.product-hub-view .z-metrics strong,
+.solutions-hub-view .z-metrics strong {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0A2645;
+}
+
+.product-hub-view .z-metrics span,
+.solutions-hub-view .z-metrics span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0A2645;
+}
+
+.product-hub-view .z-metrics .ab,
+.solutions-hub-view .z-metrics .ab {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.product-hub-view .z-bars,
+.solutions-hub-view .z-bars {
+  display: flex;
+  gap: 4px;
+  height: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+.product-hub-view .bar-green,
+.solutions-hub-view .bar-green { background: #0E9F78; }
+.product-hub-view .bar-blue,
+.solutions-hub-view .bar-blue { background: #2563EB; }
+.product-hub-view .bar-amber,
+.solutions-hub-view .bar-amber { background: #D97706; }
+.product-hub-view .bar-red,
+.solutions-hub-view .bar-red { background: #DC2626; }
+.product-hub-view .bar-muted,
+.solutions-hub-view .bar-muted { background: #CBD5E1; }
+
+.product-hub-view .z-spark,
+.solutions-hub-view .z-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.product-hub-view .z-spark i,
+.solutions-hub-view .z-spark i {
+  display: block;
+  width: 4px;
+  background: #0A2645;
+  border-radius: 2px;
+  opacity: 0.45;
+}
+
+.product-hub-view .z-badge,
+.solutions-hub-view .z-badge {
+  position: absolute;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+
+.product-hub-view .z-badge-tr,
+.solutions-hub-view .z-badge-tr { top: -11px; right: -10px; }
+.product-hub-view .z-badge-tl,
+.solutions-hub-view .z-badge-tl { top: -11px; left: -10px; }
+.product-hub-view .z-badge-bl,
+.solutions-hub-view .z-badge-bl { bottom: -11px; left: -10px; }
+
+.product-hub-view .chip-green,
+.solutions-hub-view .chip-green { background: #D1FAE5; color: #065F46; }
+.product-hub-view .chip-blue,
+.solutions-hub-view .chip-blue { background: #DBEAFE; color: #1E40AF; }
+.product-hub-view .chip-amber,
+.solutions-hub-view .chip-amber { background: #FEF3C7; color: #92400E; }
+.product-hub-view .chip-red,
+.solutions-hub-view .chip-red { background: #FEE2E2; color: #991B1B; }
+
+.product-hub-view .z-sq,
+.solutions-hub-view .z-sq {
+  position: absolute;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.product-hub-view .z-sq-bl,
+.solutions-hub-view .z-sq-bl { bottom: -12px; left: -12px; }
+.product-hub-view .z-sq-br,
+.solutions-hub-view .z-sq-br { bottom: -12px; right: -12px; }
+
+.product-hub-view .sq-amber,
+.solutions-hub-view .sq-amber { background: #FEF3C7; color: #B45309; }
+.product-hub-view .sq-green,
+.solutions-hub-view .sq-green { background: #D1FAE5; color: #047857; }
+
+.product-hub-view .ft2 h3,
+.solutions-hub-view .ft2 h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.product-hub-view .ft2 p,
+.solutions-hub-view .ft2 p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+
+.product-hub-view .z-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.product-hub-view .z-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 54px;
+}
+
+.product-hub-view .z-tile-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.product-hub-view .fb.lt .z-tile-box {
+  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  color: #0A2645;
+}
+
+.product-hub-view .fb.dk .z-tile-box {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.product-hub-view .z-tile-lbl {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.product-hub-view .fb.lt .z-tile-lbl {
+  color: #5B6B85;
+}
+
+.product-hub-view .fb.dk .z-tile-lbl {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 900px) {
+  .product-hub-view .fb,
+  .product-hub-view .fb.lt,
+  .product-hub-view .fb.dk,
+  .solutions-hub-view .fb,
+  .solutions-hub-view .fb.lt,
+  .solutions-hub-view .fb.dk {
+    padding: 56px 0;
+  }
+
+  .product-hub-view .fhd,
+  .solutions-hub-view .fhd {
+    align-items: flex-start;
+  }
+
+  .product-hub-view .z-offset-left,
+  .product-hub-view .z-offset-right,
+  .product-hub-view .z-offset-wide,
+  .solutions-hub-view .z-offset-left,
+  .solutions-hub-view .z-offset-right,
+  .solutions-hub-view .z-offset-wide {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .product-hub-view .z-panel,
+  .solutions-hub-view .z-panel {
+    height: auto;
+    min-height: 240px;
+    padding: 24px 20px;
+  }
+}
 }
 
 @keyframes ctaWallUp {
