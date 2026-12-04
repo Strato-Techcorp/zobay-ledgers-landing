@@ -120,7 +120,7 @@ export function Wordmark({ text }: { text: string }) {
   };
 
   const letters =
-    "block whitespace-nowrap text-center font-semibold leading-[0.8] tracking-[-0.065em] [font-size:var(--wordmark-size,18vw)]";
+    "block whitespace-nowrap text-center font-semibold leading-[1.08] tracking-[-0.065em] [font-size:var(--wordmark-size,18vw)]";
 
   return (
     <div
@@ -132,12 +132,38 @@ export function Wordmark({ text }: { text: string }) {
       onPointerCancel={() => setLit(false)}
       className="group/wm relative overflow-hidden select-none pb-4 sm:pb-6 [--wx:50%] [--wy:50%]"
     >
+      <style>{`
+        @keyframes wm-green-sweep {
+          0% {
+            -webkit-mask-position: 140% 0;
+            mask-position: 140% 0;
+          }
+          100% {
+            -webkit-mask-position: -40% 0;
+            mask-position: -40% 0;
+          }
+        }
+        .wm-green-mask {
+          -webkit-mask-image: linear-gradient(105deg, transparent 20%, rgba(0, 0, 0, 0.9) 45%, #000 50%, rgba(0, 0, 0, 0.9) 55%, transparent 80%);
+          mask-image: linear-gradient(105deg, transparent 20%, rgba(0, 0, 0, 0.9) 45%, #000 50%, rgba(0, 0, 0, 0.9) 55%, transparent 80%);
+          -webkit-mask-size: 220% 100%;
+          mask-size: 220% 100%;
+          animation: wm-green-sweep 5.5s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .wm-green-mask {
+            animation: none;
+            -webkit-mask-position: 50% 0;
+            mask-position: 50% 0;
+          }
+        }
+      `}</style>
       <span ref={measureRef} className="invisible absolute top-0 left-0 font-semibold tracking-[-0.065em] whitespace-nowrap [font-size:100px]">
         {text}
       </span>
       <div
         className={cn(
-          "pt-[0.06em] pb-[0.16em] transition-[transform,opacity] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none [font-size:var(--wordmark-size,18vw)]",
+          "pt-[0.04em] pb-[0.12em] transition-[transform,opacity] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none [font-size:var(--wordmark-size,18vw)]",
           shown ? "translate-y-0 opacity-100" : "translate-y-[18%] opacity-0",
         )}
       >
@@ -152,16 +178,26 @@ export function Wordmark({ text }: { text: string }) {
           >
             {text}
           </span>
+          {/* Ambient green color animation mask (matches hero #2DD4A0 / #0E9F78 accent). */}
+          <span
+            className={cn(letters, "wm-green-mask pointer-events-none absolute inset-0 bg-clip-text text-transparent")}
+            style={{
+              backgroundImage:
+                "linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 8%, rgba(45, 212, 160, 0.88) 56%, rgba(14, 159, 120, 0.72) 96%)",
+            }}
+          >
+            {text}
+          </span>
           {/* Lit copy, revealed only around the pointer. */}
           <span
             className={cn(
               letters,
-              "absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-500 group-hover/wm:opacity-100 motion-reduce:hidden",
+              "pointer-events-none absolute inset-0 bg-clip-text text-transparent opacity-0 transition-opacity duration-500 group-hover/wm:opacity-100 motion-reduce:hidden",
               lit && "opacity-100",
             )}
             style={{
               backgroundImage:
-                "linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 95%, transparent), color-mix(in oklab, var(--footer-accent) 65%, transparent) 92%)",
+                "linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 95%, transparent), color-mix(in oklab, var(--footer-accent, #2DD4A0) 80%, transparent) 92%)",
               WebkitMaskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
               maskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
             }}

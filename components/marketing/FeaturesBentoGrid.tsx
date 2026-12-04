@@ -449,11 +449,11 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             <div className="mt-6">
               <a
                 className="btn dk"
-                href="/Features"
+                href="/Product/features"
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
-                    onNavigate("Features");
+                    onNavigate("Product", "features");
                   }
                 }}
               >

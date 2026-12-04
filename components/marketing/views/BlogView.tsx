@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { appRoute } from "@/lib/appUrl";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -28,7 +29,7 @@ export default function BlogView({ onNavigate }: ViewProps) {
         <h1>Insights for Smarter Business Decisions.</h1>
         <p>Guides on GST, accounting, inventory and growing your business.</p>
         <div className="cta">
-          <a className="btn dk" href="/register">Get Started Free</a>
+          <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
           <a className="btn lt" onClick={(e) => { e.preventDefault(); onNavigate("BookDemo"); }}>Book a Demo</a>
         </div>
       </section>
@@ -72,7 +73,7 @@ export default function BlogView({ onNavigate }: ViewProps) {
           <h2>Ready to simplify your billing?</h2>
           <p>Start your free 14-day trial. No credit card required.</p>
           <div className="cta">
-            <a className="btn dk" href="/register">Get Started Free</a>
+            <a className="btn dk" href={appRoute("/register")}>Get Started Free</a>
             <a className="btn wh" onClick={(e) => { e.preventDefault(); onNavigate("BookDemo"); }}>Book a Demo</a>
           </div>
         </div>
