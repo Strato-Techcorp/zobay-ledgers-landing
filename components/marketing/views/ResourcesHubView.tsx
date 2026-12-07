@@ -90,71 +90,6 @@ const BLOG_POSTS = [
       "Share the finished PDF directly on WhatsApp or email in one click so customers receive their bill before they leave the counter.",
     ],
   },
-  {
-    cat: "GST",
-    meta: "GST · 5 min read",
-    title: "E-way Bills Explained in Plain Language",
-    img: "/images/people/business-growth.jpg",
-    alt: "Customer Story",
-    ph: "e",
-    body: [
-      "Under GST Rule 138, an e-way bill is generally required when moving goods worth more than ₹50,000 in a single consignment.",
-      "It records the invoice number, HSN summary, consignment value, transporter ID, and vehicle registration number before dispatch.",
-      "Instead of re-entering invoice lines on the portal, Zobay Ledgers pre-fills Part A and Part B from your saved tax invoice.",
-    ],
-  },
-  {
-    cat: "Accounting",
-    meta: "Accounting · 4 min read",
-    title: "Moving from Paper Registers to Digital Books",
-    img: "/images/people/retail-owner.jpg",
-    alt: "Customer Story",
-    ph: "a",
-    body: [
-      "Paper registers are easy to start with, but calculating monthly profit, party balances, and GST input credit by hand takes hours every week.",
-      "Start by importing your active customer list and opening balances—you do not need years of historical entries to switch.",
-      "Once daily sales and expenses are recorded digitally, your cash book, party ledgers, and P&L stay up to date automatically.",
-    ],
-  },
-  {
-    cat: "Productivity",
-    meta: "Productivity · 4 min read",
-    title: "Quotation to Invoice: A Faster Way to Close Sales",
-    img: "/images/people/wholesale-trader.jpg",
-    alt: "Customer Story",
-    ph: "b",
-    body: [
-      "Wholesale and service businesses often send multiple revisions before a buyer confirms an order. Tracking estimates in scattered chats leads to pricing mistakes.",
-      "Create a clean quotation with validity dates and itemized GST, then convert the approved quote into a tax invoice in a single click.",
-      "All quantities, rates, and customer details carry over intact, cutting order-to-dispatch time in half.",
-    ],
-  },
-  {
-    cat: "Inventory",
-    meta: "Inventory · 5 min read",
-    title: "Reading Your Stock Report Without Being an Accountant",
-    img: "/images/people/blog-inventory.jpg",
-    alt: "Inventory",
-    ph: "c",
-    body: [
-      "A useful stock report answers three simple questions: what is selling fast, what is tying up cash on the shelf, and what needs reordering today.",
-      "Compare purchase value against current stock-in-hand to identify slow-moving items you can bundle or discount.",
-      "Keeping item categories clean lets you check godown value and gross margins in seconds from your phone.",
-    ],
-  },
-  {
-    cat: "GST",
-    meta: "GST · 6 min read",
-    title: "Input Tax Credit: Common Mistakes and How to Avoid Them",
-    img: "/images/people/manufacturing-head.jpg",
-    alt: "Customer Story",
-    ph: "d",
-    body: [
-      "Input Tax Credit (ITC) reduces the GST you pay by offsetting the tax already paid on eligible business purchases.",
-      "Common reasons ITC gets blocked include missing supplier GSTINs, mismatched invoice dates, or claiming credit on ineligible personal expenses.",
-      "Recording every purchase bill with the supplier's GSTIN and reconciling against GSTR-2B each month protects your cash from surprise tax demands.",
-    ],
-  },
 ];
 
 const INVOICE_TEMPLATES = [
@@ -472,7 +407,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 bl">
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 bl">
                     {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
                       <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
                         <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E8EEF7]">
@@ -511,75 +446,79 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                     <p>Pick a design and start billing. Preview any template before you use it.</p>
                   </header>
 
-                  <div className="g3">
+                  <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                     {INVOICE_TEMPLATES.map((tpl) => (
-                      <div key={tpl.title} className="cd h">
-                        <div className="sky" style={{ minHeight: "200px", padding: "20px" }}>
-                          <div className="mc">
-                            <div className="row" style={{ border: 0, paddingTop: 0 }}>
-                              <b>{tpl.docNo}</b>
-                              <span className={tpl.statusClass}>{tpl.status}</span>
+                      <article key={tpl.title} className="fc">
+                        <div className="z-panel" style={{ height: "auto", minHeight: "260px", padding: "24px" }}>
+                          <div className="z-card-main w-full" style={{ maxWidth: "320px", gap: "10px" }}>
+                            <div className="z-card-top" style={{ paddingBottom: "8px", borderBottom: "1px solid #f0f0f3" }}>
+                              <b className="text-[12.5px] font-semibold text-[#17181C]">{tpl.docNo}</b>
+                              <span className={`z-tag ${tpl.statusClass}`}>{tpl.status}</span>
                             </div>
-                            {tpl.items.map((item) => (
-                              <div key={item.label} className="row">
-                                <span>{item.label}</span>
-                                <b>{item.amount}</b>
+                            <div className="flex flex-col gap-2 text-[12px]">
+                              {tpl.items.map((item) => (
+                                <div key={item.label} className="flex items-center justify-between gap-2 text-[#555964]">
+                                  <span>{item.label}</span>
+                                  <b className="text-[#17181C] font-semibold shrink-0">{item.amount}</b>
+                                </div>
+                              ))}
+                              {tpl.taxLabel && (
+                                <div className="flex items-center justify-between gap-2 text-[#555964]">
+                                  <span>{tpl.taxLabel}</span>
+                                  <b className="text-[#17181C] font-semibold shrink-0">{tpl.taxAmount}</b>
+                                </div>
+                              )}
+                              <div className="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-[#e5e7eb] text-[13px]">
+                                <b className="text-[#17181C]">Total</b>
+                                <b className="text-[#3155D9] font-bold shrink-0">{tpl.total}</b>
                               </div>
-                            ))}
-                            {tpl.taxLabel && (
-                              <div className="row">
-                                <span>{tpl.taxLabel}</span>
-                                <b>{tpl.taxAmount}</b>
-                              </div>
-                            )}
-                            <div className="row">
-                              <b>Total</b>
-                              <b>{tpl.total}</b>
                             </div>
                           </div>
                         </div>
-                        <h3 style={{ marginTop: "14px" }}>{tpl.title}</h3>
-                        <p>{tpl.desc}</p>
-                        <div style={{ marginTop: "14px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                          <a className="btn dk sm" href={appRoute("/register")}>
-                            Use Template
-                          </a>
-                          <a
-                            className="btn lt sm"
-                            href="#"
-                            data-modal
-                            data-modal-title={tpl.title}
-                            data-modal-tag="Template Preview"
-                          >
-                            Preview
-                            <div className="art" hidden>
-                              <p>{tpl.note}</p>
-                              <div className="mc">
-                                <div className="row" style={{ border: 0, paddingTop: 0 }}>
-                                  <b>{tpl.docNo}</b>
-                                  <span className={tpl.statusClass}>{tpl.status}</span>
-                                </div>
-                                {tpl.items.map((item) => (
-                                  <div key={item.label} className="row">
-                                    <span>{item.label}</span>
-                                    <b>{item.amount}</b>
+                        <div className="ft2" style={{ marginTop: "18px" }}>
+                          <h3>{tpl.title}</h3>
+                          <p>{tpl.desc}</p>
+                          <div style={{ marginTop: "14px", display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                            <a className="btn dk sm" href={appRoute("/register")}>
+                              Use Template
+                            </a>
+                            <a
+                              className="btn lt sm"
+                              href="#"
+                              data-modal
+                              data-modal-title={tpl.title}
+                              data-modal-tag="Template Preview"
+                            >
+                              Preview
+                              <div className="art" hidden>
+                                <p>{tpl.note}</p>
+                                <div className="mc">
+                                  <div className="row" style={{ border: 0, paddingTop: 0 }}>
+                                    <b>{tpl.docNo}</b>
+                                    <span className={tpl.statusClass}>{tpl.status}</span>
                                   </div>
-                                ))}
-                                {tpl.taxLabel && (
+                                  {tpl.items.map((item) => (
+                                    <div key={item.label} className="row">
+                                      <span>{item.label}</span>
+                                      <b>{item.amount}</b>
+                                    </div>
+                                  ))}
+                                  {tpl.taxLabel && (
+                                    <div className="row">
+                                      <span>{tpl.taxLabel}</span>
+                                      <b>{tpl.taxAmount}</b>
+                                    </div>
+                                  )}
                                   <div className="row">
-                                    <span>{tpl.taxLabel}</span>
-                                    <b>{tpl.taxAmount}</b>
+                                    <b>Total</b>
+                                    <b>{tpl.total}</b>
                                   </div>
-                                )}
-                                <div className="row">
-                                  <b>Total</b>
-                                  <b>{tpl.total}</b>
                                 </div>
                               </div>
-                            </div>
-                          </a>
+                            </a>
+                          </div>
                         </div>
-                      </div>
+                      </article>
                     ))}
                   </div>
                 </div>
@@ -596,7 +535,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                     <p>Short, clear guides for business owners. General information only, not tax advice.</p>
                   </header>
 
-                  <div className="g3">
+                  <div className="g3" style={{ gap: "24px" }}>
                     {GST_GUIDES.map((guide) => (
                       <a key={guide.chip} className="cd h" href="#" data-modal>
                         <span className="chip b">{guide.chip}</span>
@@ -671,7 +610,11 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
 
                     <div className="lg:col-span-7">
                       <form
-                        className="form rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                        className="form rounded-2xl border p-6 sm:p-8"
+                        style={{
+                          background: "linear-gradient(180deg, #ffffff 0%, #F5F8FC 100%)",
+                          borderColor: "#D5DEEC",
+                        }}
                         data-k="contact"
                         noValidate
                       >
