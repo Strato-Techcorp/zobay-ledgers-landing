@@ -62,9 +62,8 @@ export function PageInteractiveHero({
             {primaryBtnText && (
               <a
                 href={primaryBtnHref}
-                className="pressure-hero-btn-primary"
+                className="pressure-hero-btn-primary button-primary"
                 style={{
-                  backgroundColor: "#0A2645",
                   color: "#ffffff",
                   display: "inline-flex",
                   alignItems: "center",
@@ -74,7 +73,6 @@ export function PageInteractiveHero({
                   fontSize: "14px",
                   fontWeight: 500,
                   textDecoration: "none",
-                  boxShadow: "0 4px 14px rgba(0, 0, 0, 0.16)",
                   transition: "all 0.2s ease",
                 }}
               >

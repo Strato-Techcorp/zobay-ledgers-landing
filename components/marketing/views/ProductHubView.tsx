@@ -201,7 +201,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
     }
   };
 
-  const isDarkActive = ["gst", "einvoice", "inventory"].includes(activeTab);
+  const isDarkActive = activeTab === "accounting";
 
   return (
     <div className="product-hub-view">
@@ -470,7 +470,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 02 · GST & Compliance */}
-              <section className="fb dk" id="f-gst" aria-labelledby="h-gst">
+              <section className="fb sec-lavender" id="f-gst" aria-labelledby="h-gst">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -612,7 +612,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 03 · E-way Bills */}
-              <section className="fb lt" id="f-eway" aria-labelledby="h-eway">
+              <section className="fb sec-blue" id="f-eway" aria-labelledby="h-eway">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -758,7 +758,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 04 · E-Invoice */}
-              <section className="fb dk" id="f-einvoice" aria-labelledby="h-einvoice">
+              <section className="fb sec-paper" id="f-einvoice" aria-labelledby="h-einvoice">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -929,7 +929,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 05 · Purchases & Payments */}
-              <section className="fb lt" id="f-purchases" aria-labelledby="h-purchases">
+              <section className="fb sec-coral" id="f-purchases" aria-labelledby="h-purchases">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -1071,7 +1071,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 06 · Inventory */}
-              <section className="fb dk" id="f-inventory" aria-labelledby="h-inventory">
+              <section className="fb sec-sand" id="f-inventory" aria-labelledby="h-inventory">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -1212,7 +1212,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 07 · Accounting & Reports */}
-              <section className="fb lt" id="f-accounting" aria-labelledby="h-accounting">
+              <section className="fb dk" id="f-accounting" aria-labelledby="h-accounting">
                 <div className="fin">
                   <header className="fhd">
                     <div>

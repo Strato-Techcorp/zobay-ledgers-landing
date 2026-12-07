@@ -166,7 +166,8 @@ const BENTO_STYLES = `
     margin-bottom: 64px;
   }
 
-  .zhb-top h1 {
+  .zhb-top h1,
+  .zhb-top h2 {
     font-weight: 500;
     font-size: clamp(1.85rem, 3.1vw, 2.85rem);
     letter-spacing: -0.03em;
@@ -176,7 +177,8 @@ const BENTO_STYLES = `
     margin: 0;
   }
 
-  .zhb-top h1 b {
+  .zhb-top h1 b,
+  .zhb-top h2 b {
     font-weight: 600;
     color: var(--zhb-text);
   }
@@ -208,17 +210,19 @@ const BENTO_STYLES = `
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    background: #0A2645;
+    background: linear-gradient(135deg, #3155D9 0%, #5146E5 55%, #6D5CE7 100%);
     color: #ffffff;
     border-radius: 999px;
     padding: 10px 20px;
     font: 500 13px var(--font-inter), Inter, sans-serif;
     text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 8px 20px rgba(49, 85, 217, 0.22);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .landing-root .zhb-top-cta a.zhb-cta-dk:hover {
-    background: #23252c;
+    background: linear-gradient(135deg, #263B9F 0%, #4437C7 55%, #5B4BD4 100%);
+    box-shadow: 0 10px 24px rgba(49, 85, 217, 0.30);
     transform: translateY(-1px);
   }
 
@@ -1227,16 +1231,66 @@ export default function HomeHeroBento() {
     el.style.setProperty("--c-br", "0");
   };
 
+  const leftBars = ["68%", "56%", "44%", "33%", "23%", "15%"];
+  const rightBars = ["15%", "23%", "33%", "44%", "56%", "68%"];
+
   return (
-    <section className="zhb bg-white" aria-label="Zobay Ledgers overview">
+    <section
+      className="zhb relative overflow-hidden bg-white"
+      aria-label="Zobay Ledgers overview"
+    >
+      {/* Soft blurred rising vertical gradient bars framing the hero on white */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
+      >
+        {/* Left descending bars */}
+        <div className="absolute bottom-0 left-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
+          {leftBars.map((height, i) => (
+            <div
+              key={`l-${i}`}
+              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
+              style={{
+                height,
+                background:
+                  "linear-gradient(to top, rgba(49, 85, 217, 0.52) 0%, rgba(98, 80, 232, 0.28) 48%, rgba(238, 242, 255, 0) 100%)",
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Right ascending bars */}
+        <div className="absolute bottom-0 right-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
+          {rightBars.map((height, i) => (
+            <div
+              key={`r-${i}`}
+              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
+              style={{
+                height,
+                background:
+                  "linear-gradient(to top, rgba(49, 85, 217, 0.52) 0%, rgba(98, 80, 232, 0.28) 48%, rgba(238, 242, 255, 0) 100%)",
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Subtle bottom fade into white */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-16"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%)",
+          }}
+        />
+      </div>
       <style dangerouslySetInnerHTML={{ __html: BENTO_STYLES }} />
-      <div className="container-x">
+      <div className="container-x relative z-10">
         <div className="zhb-top">
-          <h1>
+          <h2>
             Every invoice, tax split, and rupee
             <br />
             <b>accounted for.</b>
-          </h1>
+          </h2>
           <div className="zhb-top-right">
             <p>
               One workspace for GST invoicing, e-way bills, inventory, and party ledgers—engineered so your team can bill in seconds and stay audit-ready every day.
