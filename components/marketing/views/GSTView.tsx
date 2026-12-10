@@ -41,7 +41,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
         <div className="g3">
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
               </svg>
             </span>
@@ -50,7 +50,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/>
               </svg>
             </span>
@@ -59,7 +59,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -68,7 +68,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>
               </svg>
             </span>
@@ -77,7 +77,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8"/>
               </svg>
             </span>
@@ -86,7 +86,7 @@ export default function GSTView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M13 3L5 14h6l-1 7 8-11h-6z"/>
               </svg>
             </span>

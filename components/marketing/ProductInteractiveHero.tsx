@@ -1,28 +1,14 @@
 "use client";
 
 import React from "react";
-import { PressureGrid } from "@/components/prestigeui/background-grid";
+import HeroBarsBackground from "./HeroBarsBackground";
 import { appRoute } from "@/lib/appUrl";
 
 export function ProductInteractiveHero() {
   return (
-    <PressureGrid
-      className="flex min-h-[320px] md:min-h-[380px] items-center justify-center bg-white cursor-crosshair select-none"
-      cellSize={24} // exact 24px cell size
-      accent="Cobalt" // Cobalt accent (#2563eb)
-      depth={1.0} // 1.0x depth
-      interactive={true} // on
-      ripples={true} // on
-      idle={true} // on
-      fadeEdges="bottom"
-      strokeColor="rgba(0, 0, 0, 0.06)" // light subtle grid lines
-    >
-      <div className="container-x py-8 md:py-10 text-center flex flex-col items-center">
-        {/* Exact original Product Pill */}
-        <span className="pill light-pill mb-2.5">
-          <i></i>Product
-        </span>
-
+    <section className="relative overflow-hidden flex min-h-[320px] md:min-h-[380px] items-center justify-center bg-white select-none">
+      <HeroBarsBackground />
+      <div className="container-x relative z-10 py-8 md:py-10 text-center flex flex-col items-center">
         {/* Exact original Heading in One Line, No Shadow */}
         <h1
           className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] sm:whitespace-nowrap select-none"
@@ -47,7 +33,7 @@ export function ProductInteractiveHero() {
               alignItems: "center",
               justifyContent: "center",
               padding: "12px 28px",
-              borderRadius: "9999px",
+              borderRadius: "8px",
               fontSize: "14px",
               fontWeight: 500,
               textDecoration: "none",
@@ -62,13 +48,13 @@ export function ProductInteractiveHero() {
             className="pressure-hero-btn-secondary"
             style={{
               backgroundColor: "rgba(255, 255, 255, 0.9)",
-              color: "#0A2645",
+              color: "#0F2B5E",
               border: "1px solid rgba(0, 0, 0, 0.15)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
               padding: "12px 28px",
-              borderRadius: "9999px",
+              borderRadius: "8px",
               fontSize: "14px",
               fontWeight: 500,
               textDecoration: "none",
@@ -80,7 +66,7 @@ export function ProductInteractiveHero() {
           </a>
         </div>
       </div>
-    </PressureGrid>
+    </section>
   );
 }
 

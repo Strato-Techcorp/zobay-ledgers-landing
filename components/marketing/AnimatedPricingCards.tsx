@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { appRoute } from "@/lib/appUrl";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import confetti from "canvas-confetti";
 import NumberFlow from "@number-flow/react";
 import { Check } from "lucide-react";
 
@@ -46,15 +45,17 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
       const rect = e?.currentTarget?.getBoundingClientRect();
       const x = rect ? (rect.left + rect.width / 2) / window.innerWidth : 0.5;
       const y = rect ? (rect.top + rect.height / 2) / window.innerHeight : 0.35;
-      confetti({
-        particleCount: 65,
-        spread: 75,
-        origin: { x, y },
-        colors: ["#0A2645", "#5B6B85", "#B4C4E0", "#2DD4A0", "#0E9F78"],
-        ticks: 200,
-        gravity: 1.1,
-        decay: 0.94,
-        shapes: ["circle"],
+      import("canvas-confetti").then(({ default: confetti }) => {
+        confetti({
+          particleCount: 65,
+          spread: 75,
+          origin: { x, y },
+          colors: ["#0F2B5E", "#5B6B85", "#B4C4E0", "#1A8A9E", "#1A8A9E"],
+          ticks: 200,
+          gravity: 1.1,
+          decay: 0.94,
+          shapes: ["circle"],
+        });
       });
     }
   };
@@ -65,14 +66,14 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
     >
       <style>{`
         .pricing-outline-btn {
-          color: #0A2645 !important;
+          color: #0F2B5E !important;
           background-color: #ffffff !important;
         }
         .pricing-outline-btn:hover,
         .pricing-outline-btn:active {
           color: #ffffff !important;
-          background-color: #0A2645 !important;
-          border-color: #0A2645 !important;
+          background-color: #0F2B5E !important;
+          border-color: #0F2B5E !important;
         }
       `}</style>
       {/* Top Toggle Pill */}
@@ -83,8 +84,8 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             aria-pressed={billingPeriod === "m"}
             onClick={(e) => handlePeriodChange("m", e)}
             className={`whitespace-nowrap rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${billingPeriod === "m"
-                ? "bg-[#0A2645] text-white font-semibold shadow-xs"
-                : "text-[#5B6B85] hover:text-[#0A2645]"
+                ? "bg-[#0F2B5E] text-white font-semibold shadow-xs"
+                : "text-[#5B6B85] hover:text-[#0F2B5E]"
               }`}
           >
             Monthly
@@ -94,12 +95,12 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             aria-pressed={billingPeriod === "y"}
             onClick={(e) => handlePeriodChange("y", e)}
             className={`whitespace-nowrap inline-flex items-center gap-2 rounded-[9px] px-4 py-2 text-[13px] font-medium transition-all cursor-pointer ${billingPeriod === "y"
-                ? "bg-[#0A2645] text-white font-semibold shadow-xs"
-                : "text-[#5B6B85] hover:text-[#0A2645]"
+                ? "bg-[#0F2B5E] text-white font-semibold shadow-xs"
+                : "text-[#5B6B85] hover:text-[#0F2B5E]"
               }`}
           >
             <span>Yearly</span>
-            <span className="rounded-full bg-[#E6FAF3] px-2 py-0.5 text-[11px] font-semibold text-[#0E9F78]">
+            <span className="rounded-full bg-[#E6F0F4] px-2 py-0.5 text-[11px] font-semibold text-[#1A8A9E]">
               2 months free
             </span>
           </button>
@@ -118,12 +119,12 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className={`relative touch-manipulation cursor-pointer bg-white border rounded-[18px] p-6 sm:p-8 flex flex-col justify-between lg:min-h-[435px] transition-[border-color,box-shadow] duration-300 ${
             selectedCard === "starter"
-              ? "border-[#0A2645]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
-              : "border-[#D5DEEC] hover:border-[#0A2645]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
+              ? "border-[#0F2B5E]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
+              : "border-[#D5DEEC] hover:border-[#0F2B5E]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
           }`}
         >
           <div>
-            <h3 className="text-[20px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+            <h3 className="text-[20px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
               Starter
             </h3>
             <p className="mt-1.5 text-[13px] leading-[1.5] text-[#5B6B85]">
@@ -131,7 +132,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </p>
 
             <div className="mt-5 flex items-baseline gap-1.5">
-              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                 ₹0
               </span>
               <span className="text-[13px] text-[#5B6B85]">
@@ -154,23 +155,23 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>50 invoices a month</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>1 user</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Basic reports</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Quotations and credit notes</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Email support</span>
               </li>
             </ul>
@@ -208,17 +209,17 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
           }`}
           style={{
             backgroundImage:
-              "linear-gradient(120deg, #0A2645, #5B6B85, #0A2645, #B4C4E0, #0A2645)",
+              "linear-gradient(120deg, #0F2B5E, #5B6B85, #0F2B5E, #B4C4E0, #0F2B5E)",
             backgroundSize: "300% 300%",
           }}
         >
           <div className="h-full w-full rounded-[16px] bg-white p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[20px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+                <h3 className="text-[20px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                   Business
                 </h3>
-                <span className="inline-flex items-center rounded-full bg-[#0E9F78] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-white">
+                <span className="inline-flex items-center rounded-full bg-[#1A8A9E] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.05em] text-white">
                   Most popular
                 </span>
               </div>
@@ -228,10 +229,10 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               </p>
 
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+                <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                   ₹
                 </span>
-                <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+                <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                   <span className="sr-only">{billingPeriod === "y" ? "4,990" : "499"}</span>
                   <span aria-hidden="true">
                     <NumberFlow
@@ -251,9 +252,9 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
                 onClick={onRegisterClick}
                 style={{
                   color: "#ffffff",
-                  background: "#0A2645",
+                  background: "#0F2B5E",
                 }}
-                className="mt-5 block w-full rounded-[10px] py-2.5 text-center text-[13.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_rgba(10,38,69,0.22)] hover:shadow-[0_14px_30px_rgba(10,38,69,0.34)] hover:bg-[#12365E] hover:-translate-y-0.5 active:scale-[0.98]"
+                className="mt-5 block w-full rounded-[10px] py-2.5 text-center text-[13.5px] font-semibold transition-all duration-200 shadow-[0_10px_24px_rgba(10,38,69,0.22)] hover:shadow-[0_14px_30px_rgba(10,38,69,0.34)] hover:bg-[#0A1A33] hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 Get Started Free
               </a>
@@ -265,27 +266,27 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
               </div>
               <ul className="space-y-2.5 text-[13px] text-[#374151]">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>Unlimited invoices</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>GST and e-way bills</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>E-invoice</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>Inventory and purchases</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>5 staff users</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                   <span>Full accounting reports</span>
                 </li>
               </ul>
@@ -303,12 +304,12 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
           transition={{ duration: 0.35, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className={`relative touch-manipulation cursor-pointer bg-white border rounded-[18px] p-6 sm:p-8 flex flex-col justify-between lg:min-h-[535px] transition-[border-color,box-shadow] duration-300 ${
             selectedCard === "enterprise"
-              ? "border-[#0A2645]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
-              : "border-[#D5DEEC] hover:border-[#0A2645]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
+              ? "border-[#0F2B5E]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
+              : "border-[#D5DEEC] hover:border-[#0F2B5E]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
           }`}
         >
           <div>
-            <h3 className="text-[20px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+            <h3 className="text-[20px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
               Enterprise
             </h3>
             <p className="mt-1.5 text-[13px] leading-[1.5] text-[#5B6B85]">
@@ -316,10 +317,10 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </p>
 
             <div className="mt-5 flex items-baseline gap-1">
-              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                 ₹
               </span>
-              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                 <span className="sr-only">{billingPeriod === "y" ? "14,990" : "1,499"}</span>
                 <span aria-hidden="true">
                   <NumberFlow
@@ -349,27 +350,27 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Everything in Business</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Unlimited users</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Multiple businesses</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Online store</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Custom roles and access</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Dedicated manager</span>
               </li>
             </ul>
@@ -386,12 +387,12 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
           transition={{ duration: 0.35, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className={`relative touch-manipulation cursor-pointer bg-white border rounded-[18px] p-6 sm:p-8 flex flex-col justify-between lg:min-h-[565px] transition-[border-color,box-shadow] duration-300 ${
             selectedCard === "custom"
-              ? "border-[#0A2645]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
-              : "border-[#D5DEEC] hover:border-[#0A2645]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
+              ? "border-[#0F2B5E]/45 shadow-[0_18px_40px_rgba(10,38,69,0.12)]"
+              : "border-[#D5DEEC] hover:border-[#0F2B5E]/35 shadow-[0_6px_24px_rgba(10,38,69,0.03)] hover:shadow-[0_18px_40px_rgba(10,38,69,0.09)]"
           }`}
         >
           <div>
-            <h3 className="text-[20px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+            <h3 className="text-[20px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
               Custom
             </h3>
             <p className="mt-1.5 text-[13px] leading-[1.5] text-[#5B6B85]">
@@ -399,7 +400,7 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </p>
 
             <div className="mt-5 flex items-baseline gap-1.5">
-              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0A2645]">
+              <span className="text-[36px] font-bold tracking-[-0.03em] text-[#0F2B5E]">
                 Custom
               </span>
               <span className="text-[13px] text-[#5B6B85]">
@@ -421,31 +422,31 @@ export default function AnimatedPricingCards({ onRegisterClick }: AnimatedPricin
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#374151]">
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Everything in Enterprise</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Custom ERP &amp; API integrations</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Dedicated cloud &amp; SLA</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Custom workflows &amp; approvals</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>White-label &amp; custom domain</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>24/7 priority phone support</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 text-[#0E9F78] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#1A8A9E] shrink-0 mt-0.5" />
                 <span>Dedicated onboarding &amp; training</span>
               </li>
             </ul>

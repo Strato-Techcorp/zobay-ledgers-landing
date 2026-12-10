@@ -313,7 +313,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
             {/* Main Content Area: 7 Full-Screen Showcase Sections */}
             <div className="mn">
               {/* 01 · Invoicing & Quotations */}
-              <section className="fb lt" id="f-invoicing" aria-labelledby="h-invoicing">
+              <section className="fb sec-mist" id="f-invoicing" aria-labelledby="h-invoicing">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -470,7 +470,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 02 · GST & Compliance */}
-              <section className="fb sec-lavender" id="f-gst" aria-labelledby="h-gst">
+              <section className="fb sec-teal" id="f-gst" aria-labelledby="h-gst">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -612,7 +612,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 03 · E-way Bills */}
-              <section className="fb sec-blue" id="f-eway" aria-labelledby="h-eway">
+              <section className="fb sec-mist" id="f-eway" aria-labelledby="h-eway">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -758,7 +758,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 04 · E-Invoice */}
-              <section className="fb sec-paper" id="f-einvoice" aria-labelledby="h-einvoice">
+              <section className="fb sec-teal" id="f-einvoice" aria-labelledby="h-einvoice">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -783,7 +783,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             </div>
                             <div className="qrw">
                               <svg viewBox="0 0 21 21" width="52" height="52" style={{ flex: "none", background: "#fff", border: "1px solid #D5DEEC", borderRadius: 8, padding: 4 }}>
-                                <g fill="#0A2645">
+                                <g fill="#0F2B5E">
                                   <rect x="0" y="7" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/>
                                   <rect x="1" y="7" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/>
                                   <rect x="3" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/>
@@ -929,7 +929,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 05 · Purchases & Payments */}
-              <section className="fb sec-coral" id="f-purchases" aria-labelledby="h-purchases">
+              <section className="fb sec-mist" id="f-purchases" aria-labelledby="h-purchases">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -1071,7 +1071,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 06 · Inventory */}
-              <section className="fb sec-sand" id="f-inventory" aria-labelledby="h-inventory">
+              <section className="fb sec-teal" id="f-inventory" aria-labelledby="h-inventory">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -1212,7 +1212,7 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
               </section>
 
               {/* 07 · Accounting & Reports */}
-              <section className="fb dk" id="f-accounting" aria-labelledby="h-accounting">
+              <section className="fb sec-mist" id="f-accounting" aria-labelledby="h-accounting">
                 <div className="fin">
                   <header className="fhd">
                     <div>

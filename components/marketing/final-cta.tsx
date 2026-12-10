@@ -7,14 +7,14 @@ export default function FinalCTA() {
   return (
     <footer className="w-full bg-white pb-[12px] pt-[6px]">
       <div className="mx-auto w-full max-w-[1120px] px-4 lg:px-0">
-        <div className="rounded-[28px] bg-[#0A2645] text-white p-[32px] md:p-[56px] space-y-[48px] shadow-2xl">
+        <div className="rounded-[28px] bg-[#0F2B5E] text-white p-[32px] md:p-[56px] space-y-[48px] shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[32px] pb-[40px] border-b border-white/10">
             <div className="space-y-4 max-w-[320px]">
               <h2 className="font-[--font-inter] text-[34px] font-medium leading-[1.15] tracking-[-0.03em] text-white">Start Billing Smarter Today.</h2>
               <p className="font-[--font-inter] text-xs text-[#5B6B85]">Join 50,000+ businesses saving hours every week on GST billing, stock, and collections.</p>
               <div className="flex items-center gap-[10px] max-w-[360px] rounded-[99px] bg-white/10 p-[1px] border border-white/15 backdrop-blur-md">
                 <input type="email" placeholder="Enter your email" className="w-full bg-transparent px-[14px] text-[12px] text-white placeholder:text-[#5B6B85] focus:outline-none" />
-                <a href={appRoute("/register")} className="px-[16px] py-[8px] rounded-full bg-white text-[#0A2645] text-[10px] font-semibold hover:bg-[#D5DEEC] transition-colors shrink-0">Get Started</a>
+                <a href={appRoute("/register")} className="px-[16px] py-[8px] rounded-full bg-white text-[#0F2B5E] text-[10px] font-semibold hover:bg-[#D5DEEC] transition-colors shrink-0">Get Started</a>
               </div>
             </div>
             <div className="space-y-2 text-xs text-[#5B6B85]">

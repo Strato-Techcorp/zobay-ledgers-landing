@@ -329,7 +329,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
   };
 
   return (
-    <div className="resources-hub-view bg-white text-[#0A2645]">
+    <div className="resources-hub-view bg-white text-[#0F2B5E]">
       <PageInteractiveHero
         pill="Resources"
         title="Latest guides, product updates, and billing templates."
@@ -381,11 +381,11 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
             {/* Right Main Content */}
             <div className="mn">
               {/* 01 · Blog */}
-              <section className="fb lt" id="s-blog" aria-labelledby="h-blog">
+              <section className="fb sec-mist" id="s-blog" aria-labelledby="h-blog">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>01 · BLOG</span>
+                      <span className="eyebrow">01 · BLOG</span>
                       <h2 id="h-blog">Guides for sharper business.</h2>
                     </div>
                     <p>GST, accounting and stock in plain words.</p>
@@ -407,10 +407,10 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 bl">
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 bl">
                     {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
                       <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
-                        <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E8EEF7]">
+                        <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E6F0F4]">
                           <img
                             src={post.img}
                             alt={post.alt}
@@ -436,11 +436,11 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
               </section>
 
               {/* 02 · Invoice Templates */}
-              <section className="fb lt" id="s-templates" aria-labelledby="h-templates">
+              <section className="fb sec-teal" id="s-templates" aria-labelledby="h-templates">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>02 · INVOICE TEMPLATES</span>
+                      <span className="eyebrow">02 · INVOICE TEMPLATES</span>
                       <h2 id="h-templates">Invoice Templates</h2>
                     </div>
                     <p>Pick a design and start billing. Preview any template before you use it.</p>
@@ -470,7 +470,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                               )}
                               <div className="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-[#e5e7eb] text-[13px]">
                                 <b className="text-[#17181C]">Total</b>
-                                <b className="text-[#3155D9] font-bold shrink-0">{tpl.total}</b>
+                                <b className="text-[#0F2B5E] font-bold shrink-0">{tpl.total}</b>
                               </div>
                             </div>
                           </div>
@@ -525,11 +525,11 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
               </section>
 
               {/* 03 · GST Guide */}
-              <section className="fb lt" id="s-gstguide" aria-labelledby="h-gstguide">
+              <section className="fb sec-mist" id="s-gstguide" aria-labelledby="h-gstguide">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>03 · GST GUIDE</span>
+                      <span className="eyebrow">03 · GST GUIDE</span>
                       <h2 id="h-gstguide">GST Guide</h2>
                     </div>
                     <p>Short, clear guides for business owners. General information only, not tax advice.</p>
@@ -553,11 +553,11 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
               </section>
 
               {/* 04 · Help Centre (Same layout as Company page Contact section) */}
-              <section className="fb lt" id="s-help" aria-labelledby="h-help">
+              <section className="fb sec-teal" id="s-help" aria-labelledby="h-help">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>04 · HELP CENTRE</span>
+                      <span className="eyebrow">04 · HELP CENTRE</span>
                       <h2 id="h-help">We would love to hear from you.</h2>
                     </div>
                     <p>Questions, feedback, or support—our team replies quickly.</p>
@@ -566,43 +566,43 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 space-y-4">
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Mail className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Email</div>
-                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0A2645]">
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Email</div>
+                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0F2B5E]">
                             support.ledgers@zobay.in
                           </a>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Phone className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Phone</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Phone</div>
                           <p className="text-sm text-[#5c6270]">+919845066216</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <MapPin className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Office</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Office</div>
                           <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Clock className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Working hours</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Working hours</div>
                           <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
                         </div>
                       </div>

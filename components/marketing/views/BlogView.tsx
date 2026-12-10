@@ -46,7 +46,7 @@ export default function BlogView({ onNavigate }: ViewProps) {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 bl">
           {posts.map((post) => (
             <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
-              <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E8EEF7]">
+              <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E6F0F4]">
                 <img
                   src={post.img}
                   alt="Blog Article"
