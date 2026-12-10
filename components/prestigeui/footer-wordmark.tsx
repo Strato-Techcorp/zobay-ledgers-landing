@@ -120,7 +120,7 @@ export function Wordmark({ text }: { text: string }) {
   };
 
   const letters =
-    "block whitespace-nowrap text-center font-semibold leading-[1.08] tracking-[-0.065em] [font-size:var(--wordmark-size,18vw)]";
+    "block whitespace-nowrap text-center font-[family-name:var(--font-wordmark)] font-bold leading-[1.08] tracking-[-0.02em] [font-size:var(--wordmark-size,18vw)]";
 
   return (
     <div
@@ -158,7 +158,7 @@ export function Wordmark({ text }: { text: string }) {
           }
         }
       `}</style>
-      <span ref={measureRef} className="invisible absolute top-0 left-0 font-semibold tracking-[-0.065em] whitespace-nowrap [font-size:100px]">
+      <span ref={measureRef} className="invisible absolute top-0 left-0 font-[family-name:var(--font-wordmark)] font-bold tracking-[-0.02em] whitespace-nowrap [font-size:100px]">
         {text}
       </span>
       <div

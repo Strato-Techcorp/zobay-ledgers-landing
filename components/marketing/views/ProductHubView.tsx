@@ -127,7 +127,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
   );
   const [quoteConverted, setQuoteConverted] = useState(false);
   const [ewayShared, setEwayShared] = useState(false);
-  const [poRaised, setPoRaised] = useState(false);
   const isManualScrollingRef = React.useRef<boolean>(Boolean(activeSec));
 
   useEffect(() => {
@@ -420,51 +419,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                         />
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Share, collect and follow up</h3>
-                        <p>Send invoices anywhere and track paid, pending, overdue and returned transactions.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Paid", icon: IcoCheck },
-                            { label: "Pending", icon: IcoClock },
-                            { label: "Follow-up", icon: IcoZap },
-                            { label: "E-way", icon: IcoTruck },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>12 paid · 3 pending · 1 overdue</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Collections</b>
-                              </div>
-                              <span className="z-tag chip-green">12 Paid · 1 Overdue</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Collected today</small>
-                                <strong>₹1,24,800</strong>
-                              </div>
-                              <div>
-                                <small>Balance due</small>
-                                <span>₹42,600</span>
-                              </div>
-                            </div>
-                            <div className="z-bars" aria-hidden="true">
-                              <span style={{ width: "74%" }} className="bar-green" />
-                              <span style={{ width: "18%" }} className="bar-amber" />
-                              <span style={{ width: "8%" }} className="bar-red" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
                 </div>
               </section>
@@ -524,62 +478,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                       <div className="z-panel">
                         <div className="z-stack">
                           <div className="z-card-back" aria-hidden="true">
-                            <span>24 purchase bills</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Input credit captured</b>
-                              </div>
-                              <span className="z-tag chip-green">Claimable</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Total ITC</small>
-                                <strong>₹31,400</strong>
-                              </div>
-                              <div>
-                                <small>Available</small>
-                                <span>₹18,600</span>
-                              </div>
-                            </div>
-                            <div className="z-bars" aria-hidden="true">
-                              <span style={{ width: "60%" }} className="bar-green" />
-                              <span style={{ width: "40%" }} className="bar-muted" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="ft2">
-                        <h3>Input credit, captured</h3>
-                        <p>See claimable GST from purchase bills in one place.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Purchase ITC", icon: IcoCart },
-                            { label: "Claimable", icon: IcoCheck },
-                            { label: "Offset", icon: IcoRupee },
-                            { label: "Ledger", icon: IcoBars },
-                          ]}
-                        />
-                      </div>
-                    </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>GST summary and readiness</h3>
-                        <p>Review output tax, input credit, net payable and return status before filing.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "GSTR-1", icon: IcoCheck },
-                            { label: "GSTR-3B", icon: IcoClock },
-                            { label: "Summary", icon: IcoBars },
-                            { label: "Filing", icon: IcoShield },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
                             <span>Output ₹48,200 · Input ₹31,400</span>
                           </div>
                           <div className="z-card-main">
@@ -605,6 +503,18 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             </div>
                           </div>
                         </div>
+                      </div>
+                      <div className="ft2">
+                        <h3>GST summary and readiness</h3>
+                        <p>Review output tax, input credit, net payable and return status before filing.</p>
+                        <SubFeatureTiles
+                          items={[
+                            { label: "GSTR-1", icon: IcoCheck },
+                            { label: "GSTR-3B", icon: IcoClock },
+                            { label: "Summary", icon: IcoBars },
+                            { label: "Filing", icon: IcoShield },
+                          ]}
+                        />
                       </div>
                     </article>
                   </div>
@@ -706,51 +616,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             { label: "Validity", icon: IcoClock },
                           ]}
                         />
-                      </div>
-                    </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Track validity before expiry</h3>
-                        <p>See active, extended and expiring consignments before action is needed.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Active", icon: IcoCheck },
-                            { label: "Extended", icon: IcoZap },
-                            { label: "Expiring", icon: IcoClock },
-                            { label: "Alerts", icon: IcoShield },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>EWB · INV-1040 · Extended</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Consignments</b>
-                              </div>
-                              <span className="z-tag chip-red">2 need attention</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>EWB · INV-1042</small>
-                                <strong>Active</strong>
-                              </div>
-                              <div>
-                                <small>EWB · INV-1037</small>
-                                <span>Expires today</span>
-                              </div>
-                            </div>
-                            <div className="z-bars" aria-hidden="true">
-                              <span style={{ width: "55%" }} className="bar-green" />
-                              <span style={{ width: "25%" }} className="bar-blue" />
-                              <span style={{ width: "20%" }} className="bar-red" />
-                            </div>
-                          </div>
-                        </div>
                       </div>
                     </article>
                   </div>
@@ -880,50 +745,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                         />
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Status and corrections</h3>
-                        <p>Track issued, queued and cancelled e-invoices in one list.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Issued", icon: IcoCheck },
-                            { label: "Queued", icon: IcoClock },
-                            { label: "Cancelled", icon: IcoDoc },
-                            { label: "Sync", icon: IcoZap },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>INV-1039 · Iyer Textiles · Cancelled</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-party">
-                                <span className="z-avatar av-blue">ST</span>
-                                <div>
-                                  <b>Sharma Traders</b>
-                                  <small>INV-1042</small>
-                                </div>
-                              </div>
-                              <span className="z-tag chip-green">IRN issued</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Patel Hardware</small>
-                                <span>INV-1043 · Queued</span>
-                              </div>
-                              <div>
-                                <small>Updated</small>
-                                <strong>Just now</strong>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
                 </div>
               </section>
@@ -987,58 +808,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                       <div className="z-panel">
                         <div className="z-stack">
                           <div className="z-card-back" aria-hidden="true">
-                            <span>RFQ → PO → GRN → Bill</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Purchase orders</b>
-                              </div>
-                              <span className="z-tag chip-blue">Vendor bill</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>PO-219</small>
-                                <strong>Received</strong>
-                              </div>
-                              <div>
-                                <small>PO-218 / PO-220</small>
-                                <span>Sent · Overdue</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="ft2">
-                        <h3>Bills update the business</h3>
-                        <p>Connect purchase orders, vendor bills, stock and input credit.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "PO", icon: IcoCart },
-                            { label: "GRN", icon: IcoBox },
-                            { label: "Vendor Bill", icon: IcoDoc },
-                            { label: "ITC", icon: IcoRupee },
-                          ]}
-                        />
-                      </div>
-                    </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Know what you owe</h3>
-                        <p>Track supplier balances, due dates and payment priorities.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Payables", icon: IcoRupee },
-                            { label: "Due Dates", icon: IcoClock },
-                            { label: "Vendors", icon: IcoUser },
-                            { label: "Settle", icon: IcoCheck },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
                             <span>Singh Agro ₹6,400 · Patel ₹0</span>
                           </div>
                           <div className="z-card-main">
@@ -1064,6 +833,18 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             </div>
                           </div>
                         </div>
+                      </div>
+                      <div className="ft2">
+                        <h3>Know what you owe</h3>
+                        <p>Track supplier balances, due dates and payment priorities.</p>
+                        <SubFeatureTiles
+                          items={[
+                            { label: "Payables", icon: IcoRupee },
+                            { label: "Due Dates", icon: IcoClock },
+                            { label: "Vendors", icon: IcoUser },
+                            { label: "Settle", icon: IcoCheck },
+                          ]}
+                        />
                       </div>
                     </article>
                   </div>
@@ -1164,49 +945,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                         />
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Reorder before the shelf is empty</h3>
-                        <p>Set low-stock thresholds, receive alerts and raise purchase orders when needed.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Thresholds", icon: IcoBars },
-                            { label: "Alerts", icon: IcoClock },
-                            { label: "Reorder", icon: IcoZap },
-                            { label: "PO", icon: IcoCart },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>Leather belts · 7 left</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Reorder alerts</b>
-                              </div>
-                              <span className="z-tag chip-red">Low stock</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Canvas shoes</small>
-                                <strong>12 left</strong>
-                              </div>
-                              <button
-                                type="button"
-                                className="ab"
-                                onClick={() => setPoRaised((prev) => !prev)}
-                              >
-                                {poRaised ? "PO-312 Raised" : "Raise purchase order"}
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
                 </div>
               </section>
@@ -1303,46 +1041,6 @@ export default function ProductHubView({ onNavigate, activeSec }: ProductHubView
                             { label: "Balance", icon: IcoBars },
                           ]}
                         />
-                      </div>
-                    </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Books your CA can use</h3>
-                        <p>Keep balance sheet, ledger history, exports and accountant access organised.</p>
-                        <SubFeatureTiles
-                          items={[
-                            { label: "Balance Sheet", icon: IcoDoc },
-                            { label: "Ledger", icon: IcoBars },
-                            { label: "Exports", icon: IcoZap },
-                            { label: "CA Access", icon: IcoUser },
-                          ]}
-                        />
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>1,248 ledger entries</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Accountant ready</b>
-                              </div>
-                              <span className="z-tag chip-green">CA access · Enabled</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Balance sheet</small>
-                                <strong>Updated today</strong>
-                              </div>
-                              <div>
-                                <small>Statements</small>
-                                <span>Export ready</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
                       </div>
                     </article>
                   </div>
