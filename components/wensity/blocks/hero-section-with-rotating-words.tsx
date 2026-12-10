@@ -271,7 +271,7 @@ export function HeroSectionWithRotatingWords({
             <a
               href={primaryCta.href}
               aria-label={primaryCta.ariaLabel ?? primaryCta.label}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3155D9] to-[#6250E8] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(49,85,217,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(49,85,217,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3155D9] focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0F2B5E] hover:bg-[#0A1A33] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(49,85,217,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(49,85,217,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3155D9] focus-visible:ring-offset-2"
             >
               <span>{primaryCta.label}</span>
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -280,7 +280,7 @@ export function HeroSectionWithRotatingWords({
             <Link
               href={primaryCta.href}
               aria-label={primaryCta.ariaLabel ?? primaryCta.label}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3155D9] to-[#6250E8] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(49,85,217,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(49,85,217,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3155D9] focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0F2B5E] hover:bg-[#0A1A33] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(49,85,217,0.24)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(49,85,217,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3155D9] focus-visible:ring-offset-2"
             >
               <span>{primaryCta.label}</span>
               <ArrowRight className="size-4" aria-hidden="true" />

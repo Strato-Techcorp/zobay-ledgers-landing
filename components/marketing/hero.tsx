@@ -30,10 +30,10 @@ export default function Hero() {
           Billing, GST and accounts for your business in one place. Log in with your mobile number, no password needed.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-[10px] mb-[34px]">
-          <a href={appRoute("/register")} className="inline-flex items-center gap-[8px] rounded-[99px] bg-[linear-gradient(135deg,#0F2B5E_0%,#155E75_55%,#1A8A9E_100%)] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(49,85,217,0.22)] hover:bg-[linear-gradient(135deg,#0A1A33_0%,#0F2B5E_55%,#147283_100%)] hover:shadow-[0_10px_24px_rgba(49,85,217,0.30)] transition-all">
+          <a href={appRoute("/register")} className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#0F2B5E] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(49,85,217,0.22)] hover:bg-[#0A1A33] hover:shadow-[0_10px_24px_rgba(49,85,217,0.30)] transition-all">
             Get Started Free
           </a>
-          <Link href="#product" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[linear-gradient(135deg,#E7624F_0%,#F28A73_100%)] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(231,98,79,0.22)] hover:opacity-95 transition-all">
+          <Link href="#product" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[#0F2B5E] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(49,85,217,0.22)] hover:bg-[#0A1A33] hover:shadow-[0_10px_24px_rgba(49,85,217,0.30)] transition-all">
             See How It Works
           </Link>
         </div>

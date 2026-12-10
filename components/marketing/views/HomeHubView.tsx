@@ -177,7 +177,7 @@ const marqueeKeyframes = `
     font-weight: 600 !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
-    background: linear-gradient(180deg, #1A8A9E 0%, #0F2B5E 100%) !important;
+    background: #0F2B5E !important;
     color: #ffffff !important;
     border: none !important;
     cursor: pointer !important;
@@ -185,7 +185,7 @@ const marqueeKeyframes = `
   }
 
   .pf .btn:hover {
-    background: linear-gradient(180deg, #147283 0%, #0A1A33 100%) !important;
+    background: #0A1A33 !important;
     transform: translateY(-1px) !important;
   }
 

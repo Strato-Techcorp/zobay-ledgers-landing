@@ -211,7 +211,7 @@ const BENTO_STYLES = `
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    background: linear-gradient(180deg, #1A8A9E 0%, #0F2B5E 100%);
+    background: #0F2B5E;
     color: #ffffff;
     border-radius: 8px;
     padding: 10px 20px;
@@ -222,7 +222,7 @@ const BENTO_STYLES = `
   }
 
   .landing-root .zhb-top-cta a.zhb-cta-dk:hover {
-    background: linear-gradient(180deg, #147283 0%, #0A1A33 100%);
+    background: #0A1A33;
     box-shadow: 0 10px 24px rgba(49, 85, 217, 0.30);
     transform: translateY(-1px);
   }

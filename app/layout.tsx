@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter as InterFont, Geist } from "next/font/google";
+import { Inter as InterFont, Geist, Bai_Jamjuree } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,13 @@ const inter = InterFont({
   preload: true,
 });
 
+const wordmarkFont = Bai_Jamjuree({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-wordmark",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn(inter.variable, geist.variable)}>
+    <html lang="en" className={cn(inter.variable, geist.variable, wordmarkFont.variable)}>
       <body>{children}</body>
     </html>
   );

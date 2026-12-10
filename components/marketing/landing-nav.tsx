@@ -98,7 +98,7 @@ export default function LandingNav() {
         </nav>
         <div className="hidden md:flex items-center gap-[18px] shrink-0">
           <a href={appRoute("/login")} className="font-[--font-inter] text-[12px] font-medium text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors">Login</a>
-          <a href={appRoute("/register")} className="inline-flex items-center gap-2 rounded-[8px] bg-gradient-to-b from-[#1A8A9E] to-[#0F2B5E] px-5 py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-xs hover:from-[#147283] hover:to-[#0A1A33] transition-colors">Get Started</a>
+          <a href={appRoute("/register")} className="inline-flex items-center gap-2 rounded-[8px] bg-[#0F2B5E] px-5 py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-xs hover:bg-[#0A1A33] transition-colors">Get Started</a>
         </div>
         <button onClick={() => setOpen(!open)} className="p-2 text-[#0F2B5E] hover:bg-[#E6F0F4] rounded-full md:hidden cursor-pointer" aria-label="Toggle navigation menu">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -114,7 +114,7 @@ export default function LandingNav() {
             <Link href="/About" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>About</Link>
             <div className="flex flex-col gap-2.5 border-t border-[#D5DEEC] pt-4 mt-2">
               <a href={appRoute("/login")} className="text-center py-2 text-sm font-medium text-[#0F2B5E] hover:bg-[#E6F0F4] rounded-lg" onClick={() => setOpen(false)}>Login</a>
-              <a href={appRoute("/register")} className="inline-flex h-9 items-center justify-center rounded-[8px] bg-gradient-to-b from-[#1A8A9E] to-[#0F2B5E] px-4 text-xs font-semibold text-white shadow-xs" onClick={() => setOpen(false)}>Get Started</a>
+              <a href={appRoute("/register")} className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#0F2B5E] hover:bg-[#0A1A33] px-4 text-xs font-semibold text-white shadow-xs transition-colors" onClick={() => setOpen(false)}>Get Started</a>
             </div>
           </nav>
         </div>
