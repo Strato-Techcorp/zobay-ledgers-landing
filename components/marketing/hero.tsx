@@ -19,18 +19,18 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-[1120px] px-4 lg:px-0">
         <div className="inline-flex items-center justify-center mb-[18px]">
           <div className="inline-flex items-center gap-[7px] rounded-full border border-[#D5DEEC] bg-white px-3 py-[5px] font-[--font-inter] text-[10px] text-[#2a2c33]">
-            <span className="h-2 w-2 rounded-full bg-[#0A2645] block" />
+            <span className="h-2 w-2 rounded-full bg-[#0F2B5E] block" />
             <span>Zobay Ledgers — Secure · Fast · No Hidden Fees</span>
           </div>
         </div>
-        <h1 className="mx-auto max-w-[600px] font-[--font-inter] text-[44px] font-medium leading-[1.1] tracking-[-0.035em] text-[#0A2645] mb-0">
+        <h1 className="mx-auto max-w-[600px] font-[--font-inter] text-[44px] font-medium leading-[1.1] tracking-[-0.035em] text-[#0F2B5E] mb-0">
           Create invoices in seconds, not hours.
         </h1>
         <p className="mx-auto max-w-[430px] font-[--font-inter] text-[12px] leading-[1.55] text-[#5B6B85] mt-[16px] mb-[22px]">
           Billing, GST and accounts for your business in one place. Log in with your mobile number, no password needed.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-[10px] mb-[34px]">
-          <a href={appRoute("/register")} className="inline-flex items-center gap-[8px] rounded-[99px] bg-[linear-gradient(135deg,#3155D9_0%,#5146E5_55%,#6D5CE7_100%)] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(49,85,217,0.22)] hover:bg-[linear-gradient(135deg,#263B9F_0%,#4437C7_55%,#5B4BD4_100%)] hover:shadow-[0_10px_24px_rgba(49,85,217,0.30)] transition-all">
+          <a href={appRoute("/register")} className="inline-flex items-center gap-[8px] rounded-[99px] bg-[linear-gradient(135deg,#0F2B5E_0%,#155E75_55%,#1A8A9E_100%)] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(49,85,217,0.22)] hover:bg-[linear-gradient(135deg,#0A1A33_0%,#0F2B5E_55%,#147283_100%)] hover:shadow-[0_10px_24px_rgba(49,85,217,0.30)] transition-all">
             Get Started Free
           </a>
           <Link href="#product" className="inline-flex items-center gap-[8px] rounded-[99px] bg-[linear-gradient(135deg,#E7624F_0%,#F28A73_100%)] px-[20px] py-[11px] font-[--font-inter] text-[12px] font-medium text-white shadow-[0_8px_20px_rgba(231,98,79,0.22)] hover:opacity-95 transition-all">
@@ -64,7 +64,7 @@ export default function Hero() {
                     className="w-10 h-10 rounded-[10px] object-cover shrink-0"
                   />
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] leading-tight">
+                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0F2B5E] leading-tight">
                       Sharma Traders
                     </div>
                     <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[10px] font-normal text-[#8E95A2] mt-0.5">
@@ -72,7 +72,7 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] font-mono">
+                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0F2B5E] font-mono">
                   +$400.00
                 </div>
               </div>
@@ -87,7 +87,7 @@ export default function Hero() {
                     className="w-10 h-10 rounded-[10px] object-cover shrink-0"
                   />
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] leading-tight">
+                    <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0F2B5E] leading-tight">
                       Sharma Traders
                     </div>
                     <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[10px] font-normal text-[#8E95A2] mt-0.5">
@@ -95,7 +95,7 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0A2645] font-mono">
+                <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[13px] font-bold text-[#0F2B5E] font-mono">
                   +$400.00
                 </div>
               </div>
@@ -139,7 +139,7 @@ export default function Hero() {
             </div>
 
             {/* Central iPhone Mockup (Figma: iPhone 16 Plus, Width 298px, Height 320px) */}
-            <div className="relative z-10 w-[298px] h-[330px] rounded-t-[34px] bg-[#0A2645] p-2.5 pb-0 shadow-[0_20px_50px_rgba(0,0,0,0.25)] border-t-[3px] border-x-[3px] border-[#22242A]">
+            <div className="relative z-10 w-[298px] h-[330px] rounded-t-[34px] bg-[#0F2B5E] p-2.5 pb-0 shadow-[0_20px_50px_rgba(0,0,0,0.25)] border-t-[3px] border-x-[3px] border-[#22242A]">
               {/* Speaker Notch */}
               <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-black rounded-full z-30 flex items-center justify-center">
                 <div className="w-2.5 h-2.5 rounded-full bg-slate-900" />
@@ -214,7 +214,7 @@ export default function Hero() {
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-md bg-[#0A2645] text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-md bg-[#0F2B5E] text-white flex items-center justify-center">
                         <CreditCard size={12} />
                       </div>
                       <div>

@@ -173,7 +173,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
             {/* Main Content Area: 5 Full-Screen Showcase Sections */}
             <div className="mn">
               {/* 01 · Retail (Light Theme) */}
-              <section className="fb lt" id="s-retail" aria-labelledby="h-retail">
+              <section className="fb sec-mist" id="s-retail" aria-labelledby="h-retail">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -301,7 +301,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
               </section>
 
               {/* 02 · Wholesale & Distribution (Dark Theme) */}
-              <section className="fb dk" id="s-wholesale" aria-labelledby="h-wholesale">
+              <section className="fb sec-teal" id="s-wholesale" aria-labelledby="h-wholesale">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -429,7 +429,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
               </section>
 
               {/* 03 · Manufacturing (Light Theme) */}
-              <section className="fb lt" id="s-manufacturing" aria-labelledby="h-manufacturing">
+              <section className="fb sec-mist" id="s-manufacturing" aria-labelledby="h-manufacturing">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -552,7 +552,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
               </section>
 
               {/* 04 · Services & Freelancers (Dark Theme) */}
-              <section className="fb dk" id="s-services" aria-labelledby="h-services">
+              <section className="fb sec-teal" id="s-services" aria-labelledby="h-services">
                 <div className="fin">
                   <header className="fhd">
                     <div>
@@ -674,7 +674,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
               </section>
 
               {/* 05 · Business Owners (Light Theme) */}
-              <section className="fb lt" id="s-businessowners" aria-labelledby="h-businessowners">
+              <section className="fb sec-mist" id="s-businessowners" aria-labelledby="h-businessowners">
                 <div className="fin">
                   <header className="fhd">
                     <div>

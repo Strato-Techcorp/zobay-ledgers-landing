@@ -106,7 +106,7 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
   };
 
   return (
-    <div className="company-hub-view bg-white text-[#0A2645]">
+    <div className="company-hub-view bg-white text-[#0F2B5E]">
       <PageInteractiveHero
         pill="About"
         title="Building practical business software for India."
@@ -144,12 +144,12 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
             {/* Right Main Content (All Light Sections - No Blue Background) */}
             <div className="mn">
               {/* 01 · About Zobay */}
-              <section className="fb lt" id="s-about" aria-labelledby="h-about">
+              <section className="fb sec-mist" id="s-about" aria-labelledby="h-about">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>01 · ABOUT ZOBAY</span>
-                      <h2 id="h-about">Software built around how Indian businesses actually work.</h2>
+                      <span className="eyebrow">01 · ABOUT ZOBAY</span>
+                      <h2 id="h-about">Software built for how Indian businesses work.</h2>
                     </div>
                     <p>
                       Zobay, part of Fortune Techcorp, builds dependable operational and financial tools for small and mid-size businesses across India.
@@ -158,8 +158,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
-                      <span className="text-xs font-semibold tabular-nums text-[#0E9F78]">01</span>
-                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0A2645]">
+                      <span className="text-xs font-semibold tabular-nums text-[#1A8A9E]">01</span>
+                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0F2B5E]">
                         Focused Engineering
                       </h3>
                       <p className="mt-2 text-[13.5px] leading-relaxed text-[#5B6B85]">
@@ -168,8 +168,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                     </div>
 
                     <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
-                      <span className="text-xs font-semibold tabular-nums text-[#0E9F78]">02</span>
-                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0A2645]">
+                      <span className="text-xs font-semibold tabular-nums text-[#1A8A9E]">02</span>
+                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0F2B5E]">
                         Backed by Fortune Techcorp
                       </h3>
                       <p className="mt-2 text-[13.5px] leading-relaxed text-[#5B6B85]">
@@ -178,8 +178,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                     </div>
 
                     <div className="rounded-2xl border border-[#e5e7eb] bg-white p-6">
-                      <span className="text-xs font-semibold tabular-nums text-[#0E9F78]">03</span>
-                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0A2645]">
+                      <span className="text-xs font-semibold tabular-nums text-[#1A8A9E]">03</span>
+                      <h3 className="mt-3 text-[17px] font-semibold tracking-[-0.02em] text-[#0F2B5E]">
                         Customer-Led Roadmap
                       </h3>
                       <p className="mt-2 text-[13.5px] leading-relaxed text-[#5B6B85]">
@@ -191,11 +191,11 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
               </section>
 
               {/* 02 · Vision & Mission (Combined Section) */}
-              <section className="fb lt" id="s-vision-mission" aria-labelledby="h-vision-mission">
+              <section className="fb sec-teal" id="s-vision-mission" aria-labelledby="h-vision-mission">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>02 · VISION &amp; MISSION</span>
+                      <span className="eyebrow">02 · VISION &amp; MISSION</span>
                       <h2 id="h-vision-mission">Clarity today, confidence to grow tomorrow.</h2>
                     </div>
                     <p>
@@ -207,10 +207,10 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                     {/* Vision */}
                     <div className="rounded-2xl border border-[#e5e7eb] bg-white p-7 flex flex-col justify-between">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E9F78]">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1A8A9E]">
                           Our Vision
                         </div>
-                        <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0A2645]">
+                        <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0F2B5E]">
                           &ldquo;A country where every business, from the corner shop to the large factory, runs on clear numbers and has the confidence to grow.&rdquo;
                         </h3>
                         <p className="mt-3 text-[13.5px] leading-relaxed text-[#5B6B85]">
@@ -220,19 +220,19 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
 
                       <div className="mt-6 pt-5 border-t border-[#f1f5f9] grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Built for every scale</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Built for every scale</div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
                             Single-counter shops to multi-branch teams.
                           </p>
                         </div>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Confidence to grow</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Confidence to grow</div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
                             Decisions backed by real-time clarity.
                           </p>
                         </div>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Accessible everywhere</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Accessible everywhere</div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
                             Simple for any team member to learn fast.
                           </p>
@@ -243,10 +243,10 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                     {/* Mission */}
                     <div className="rounded-2xl border border-[#e5e7eb] bg-white p-7 flex flex-col justify-between">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0E9F78]">
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1A8A9E]">
                           Our Mission
                         </div>
-                        <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0A2645]">
+                        <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] leading-[1.35] text-[#0F2B5E]">
                           To give business owners practical software that saves their time, keeps them compliant and shows them where they stand today.
                         </h3>
                         <p className="mt-3 text-[13.5px] leading-relaxed text-[#5B6B85]">
@@ -256,8 +256,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
 
                       <div className="mt-6 pt-5 border-t border-[#f1f5f9] grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A2645]">
-                            <CheckCircle2 className="size-3.5 text-[#0E9F78] shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F2B5E]">
+                            <CheckCircle2 className="size-3.5 text-[#1A8A9E] shrink-0" />
                             Save hours daily
                           </div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
@@ -265,8 +265,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                           </p>
                         </div>
                         <div>
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A2645]">
-                            <CheckCircle2 className="size-3.5 text-[#0E9F78] shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F2B5E]">
+                            <CheckCircle2 className="size-3.5 text-[#1A8A9E] shrink-0" />
                             Stay compliant
                           </div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
@@ -274,8 +274,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                           </p>
                         </div>
                         <div>
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A2645]">
-                            <CheckCircle2 className="size-3.5 text-[#0E9F78] shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F2B5E]">
+                            <CheckCircle2 className="size-3.5 text-[#1A8A9E] shrink-0" />
                             Know where you stand
                           </div>
                           <p className="mt-1 text-xs leading-relaxed text-[#5B6B85]">
@@ -289,11 +289,11 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
               </section>
 
               {/* 03 · Contact */}
-              <section className="fb lt" id="s-contact" aria-labelledby="h-contact">
+              <section className="fb sec-mist" id="s-contact" aria-labelledby="h-contact">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="pill"><i></i>03 · CONTACT</span>
+                      <span className="eyebrow">03 · CONTACT</span>
                       <h2 id="h-contact">We would love to hear from you.</h2>
                     </div>
                     <p>Questions, feedback, or support—our team replies quickly.</p>
@@ -302,43 +302,43 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 space-y-4">
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Mail className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Email</div>
-                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0A2645]">
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Email</div>
+                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0F2B5E]">
                             support.ledgers@zobay.in
                           </a>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Phone className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Phone</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Phone</div>
                           <p className="text-sm text-[#5c6270]">+919845066216</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <MapPin className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Office</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Office</div>
                           <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
                         </div>
                       </div>
 
                       <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#0E9F78]">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Clock className="size-4" />
                         </span>
                         <div>
-                          <div className="text-xs font-semibold text-[#0A2645]">Working hours</div>
+                          <div className="text-xs font-semibold text-[#0F2B5E]">Working hours</div>
                           <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
                         </div>
                       </div>

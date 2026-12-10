@@ -98,13 +98,13 @@ export default function FeaturesSteps() {
                 <div className="relative z-10 w-full max-w-[300px] rounded-[14px] border border-[#D5DEEC] bg-white p-4 shadow-[0_12px_32px_rgba(10,38,69,0.09)] flex flex-col justify-between h-[204px]">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[13px] font-semibold text-[#0A2645] tracking-tight">
+                      <span className="text-[13px] font-semibold text-[#0F2B5E] tracking-tight">
                         Log in with your mobile
                       </span>
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                           otpCount > 0
-                            ? "bg-[#E6FAF3] text-[#0E9F78]"
+                            ? "bg-[#E6F0F4] text-[#1A8A9E]"
                             : "bg-[#f3f4f6] text-[#5B6B85]"
                         }`}
                       >
@@ -113,19 +113,19 @@ export default function FeaturesSteps() {
                     </div>
 
                     <div className="flex items-center justify-between gap-2 rounded-[10px] border border-[#D5DEEC] bg-[#F5F8FC] px-2.5 py-2 mb-3.5 h-[36px]">
-                      <span className="text-[12px] font-medium text-[#0A2645] tabular-nums whitespace-nowrap">
+                      <span className="text-[12px] font-medium text-[#0F2B5E] tabular-nums whitespace-nowrap">
                         {typedPhone || (
                           <span className="text-[#B4C4E0]">+919845066216</span>
                         )}
                         {!step1Done && phoneChars < FULL_PHONE.length && (
-                          <span className="inline-block w-[1.5px] h-3.5 bg-[#0E9F78] ml-0.5 align-middle animate-pulse" />
+                          <span className="inline-block w-[1.5px] h-3.5 bg-[#1A8A9E] ml-0.5 align-middle animate-pulse" />
                         )}
                       </span>
                       <span
                         className={`rounded-[6px] px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap shrink-0 transition-all ${
                           phoneChars >= FULL_PHONE.length
-                            ? "bg-[#0E9F78] text-white"
-                            : "bg-[#eef2ff] text-[#0E9F78]"
+                            ? "bg-[#1A8A9E] text-white"
+                            : "bg-[#eef2ff] text-[#1A8A9E]"
                         }`}
                       >
                         Send OTP
@@ -140,7 +140,7 @@ export default function FeaturesSteps() {
                             key={dIdx}
                             className={`h-9 rounded-[8px] border flex items-center justify-center text-[13px] font-bold transition-all duration-200 ${
                               filled
-                                ? "border-[#0A2645] bg-white text-[#0A2645] shadow-[0_1px_2px_rgba(0,0,0,0.05)] scale-100"
+                                ? "border-[#0F2B5E] bg-white text-[#0F2B5E] shadow-[0_1px_2px_rgba(0,0,0,0.05)] scale-100"
                                 : "border-[#D5DEEC] bg-[#F5F8FC] text-transparent scale-95"
                             }`}
                           >
@@ -154,7 +154,7 @@ export default function FeaturesSteps() {
                   <div
                     className={`mt-3 w-full rounded-[8px] py-1.5 text-center text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 ${
                       step1Done
-                        ? "bg-[#0A2645] text-white"
+                        ? "bg-[#0F2B5E] text-white"
                         : "bg-[#f3f4f6] text-[#5B6B85]"
                     }`}
                   >
@@ -169,14 +169,14 @@ export default function FeaturesSteps() {
                 <div className="relative z-10 w-full max-w-[300px] rounded-[14px] border border-[#D5DEEC] bg-white p-4 shadow-[0_12px_32px_rgba(10,38,69,0.09)] flex flex-col justify-between h-[204px]">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[13px] font-semibold text-[#0A2645] tracking-tight">
+                      <span className="text-[13px] font-semibold text-[#0F2B5E] tracking-tight">
                         Set up your business
                       </span>
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                           step2Done
-                            ? "bg-[#E6FAF3] text-[#0E9F78]"
-                            : "bg-[#eef2ff] text-[#0E9F78]"
+                            ? "bg-[#E6F0F4] text-[#1A8A9E]"
+                            : "bg-[#eef2ff] text-[#1A8A9E]"
                         }`}
                       >
                         {step2Done ? "Ready" : "Filling..."}
@@ -186,19 +186,19 @@ export default function FeaturesSteps() {
                     <div className="divide-y divide-[#D5DEEC] text-[12px]">
                       <div className="flex items-center justify-between py-2">
                         <span className="text-[#5B6B85]">Business name</span>
-                        <span className="font-semibold text-[#0A2645]">
+                        <span className="font-semibold text-[#0F2B5E]">
                           {typedBiz || <span className="text-[#cbd5e1]">—</span>}
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-2">
                         <span className="text-[#5B6B85]">GSTIN</span>
-                        <span className="font-semibold text-[#0A2645] tabular-nums text-[11px]">
+                        <span className="font-semibold text-[#0F2B5E] tabular-nums text-[11px]">
                           {typedGst || <span className="text-[#cbd5e1]">—</span>}
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-2">
                         <span className="text-[#5B6B85]">Products added</span>
-                        <span className="font-semibold text-[#0A2645] tabular-nums">
+                        <span className="font-semibold text-[#0F2B5E] tabular-nums">
                           {productsCount > 0 ? productsCount : "0"}
                         </span>
                       </div>
@@ -208,7 +208,7 @@ export default function FeaturesSteps() {
                   <div
                     className={`mt-2 w-full rounded-[8px] py-1.5 text-center text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 ${
                       step2Done
-                        ? "bg-[#0A2645] text-white"
+                        ? "bg-[#0F2B5E] text-white"
                         : "bg-[#f3f4f6] text-[#5B6B85]"
                     }`}
                   >
@@ -223,13 +223,13 @@ export default function FeaturesSteps() {
                 <div className="relative z-10 w-full max-w-[300px] rounded-[14px] border border-[#D5DEEC] bg-white p-4 shadow-[0_12px_32px_rgba(10,38,69,0.09)] flex flex-col justify-between h-[204px]">
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[13px] font-semibold text-[#0A2645] tracking-tight">
+                      <span className="text-[13px] font-semibold text-[#0F2B5E] tracking-tight">
                         Invoice #INV-1042
                       </span>
                       <span
                         className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                           step3Done
-                            ? "bg-[#E6FAF3] text-[#0E9F78]"
+                            ? "bg-[#E6F0F4] text-[#1A8A9E]"
                             : "bg-[#f3f4f6] text-[#5B6B85]"
                         }`}
                       >
@@ -242,7 +242,7 @@ export default function FeaturesSteps() {
                         <span className="text-[#5B6B85]">Cotton shirts × 20</span>
                         <span
                           className={`font-semibold tabular-nums transition-opacity duration-200 ${
-                            invLine1 ? "opacity-100 text-[#0A2645]" : "opacity-25 text-[#B4C4E0]"
+                            invLine1 ? "opacity-100 text-[#0F2B5E]" : "opacity-25 text-[#B4C4E0]"
                           }`}
                         >
                           {invLine1 ? "₹12,000" : "—"}
@@ -252,7 +252,7 @@ export default function FeaturesSteps() {
                         <span className="text-[#5B6B85]">Denim × 10</span>
                         <span
                           className={`font-semibold tabular-nums transition-opacity duration-200 ${
-                            invLine2 ? "opacity-100 text-[#0A2645]" : "opacity-25 text-[#B4C4E0]"
+                            invLine2 ? "opacity-100 text-[#0F2B5E]" : "opacity-25 text-[#B4C4E0]"
                           }`}
                         >
                           {invLine2 ? "₹9,500" : "—"}
@@ -262,17 +262,17 @@ export default function FeaturesSteps() {
                         <span className="text-[#5B6B85]">GST 12%</span>
                         <span
                           className={`font-semibold tabular-nums transition-opacity duration-200 ${
-                            invLine3 ? "opacity-100 text-[#0A2645]" : "opacity-25 text-[#B4C4E0]"
+                            invLine3 ? "opacity-100 text-[#0F2B5E]" : "opacity-25 text-[#B4C4E0]"
                           }`}
                         >
                           {invLine3 ? "₹2,580" : "—"}
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-1.5">
-                        <span className="font-semibold text-[#0A2645]">Total</span>
+                        <span className="font-semibold text-[#0F2B5E]">Total</span>
                         <span
                           className={`font-bold tabular-nums transition-opacity duration-200 ${
-                            invTotal ? "opacity-100 text-[#0A2645]" : "opacity-25 text-[#B4C4E0]"
+                            invTotal ? "opacity-100 text-[#0F2B5E]" : "opacity-25 text-[#B4C4E0]"
                           }`}
                         >
                           {invTotal ? "₹24,080" : "₹0"}
@@ -286,7 +286,7 @@ export default function FeaturesSteps() {
                     {!step3Done ? (
                       <div className="w-full h-[28px] rounded-[8px] bg-[#f3f4f6] overflow-hidden relative flex items-center justify-center">
                         <div
-                          className="absolute left-0 top-0 bottom-0 bg-[#0A2645]/10 transition-all duration-150"
+                          className="absolute left-0 top-0 bottom-0 bg-[#0F2B5E]/10 transition-all duration-150"
                           style={{ width: `${invProgress}%` }}
                         />
                         <span className="relative z-10 text-[11px] font-semibold text-[#5B6B85]">
@@ -294,7 +294,7 @@ export default function FeaturesSteps() {
                         </span>
                       </div>
                     ) : (
-                      <div className="w-full h-[28px] rounded-[8px] bg-[#0A2645] text-white text-[11px] font-semibold flex items-center justify-center gap-1.5">
+                      <div className="w-full h-[28px] rounded-[8px] bg-[#0F2B5E] text-white text-[11px] font-semibold flex items-center justify-center gap-1.5">
                         <Check className="w-3 h-3" />
                         Shared via WhatsApp →
                       </div>
@@ -314,7 +314,7 @@ export default function FeaturesSteps() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.7, opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] bg-[#0A2645] text-white shadow-xs"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] bg-[#0F2B5E] text-white shadow-xs"
                   >
                     <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   </motion.span>
@@ -323,7 +323,7 @@ export default function FeaturesSteps() {
                     key="pending"
                     initial={{ scale: 0.85, opacity: 0.7 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] border border-[#d1d5db] bg-white text-[11px] font-semibold text-[#0A2645]"
+                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] border border-[#d1d5db] bg-white text-[11px] font-semibold text-[#0F2B5E]"
                   >
                     {idx + 1}
                   </motion.span>
@@ -338,7 +338,7 @@ export default function FeaturesSteps() {
             {/* Card Text */}
             <div className="flex-1 flex flex-col justify-between">
               <div>
-                <h3 className="text-[17px] font-semibold text-[#0A2645] tracking-[-0.02em] mb-1.5">
+                <h3 className="text-[17px] font-semibold text-[#0F2B5E] tracking-[-0.02em] mb-1.5">
                   {card.title}
                 </h3>
                 <p className="text-[13.5px] leading-[1.55] text-[#5B6B85]">

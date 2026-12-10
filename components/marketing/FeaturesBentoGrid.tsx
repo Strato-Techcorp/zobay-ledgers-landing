@@ -45,7 +45,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         >
           <div className="p-6 sm:p-7 flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-[19px] sm:text-[21px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[19px] sm:text-[21px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 Invoices that get the tax right.
               </h3>
               <p className="mt-1.5 text-[13.5px] text-[#5B6B85] max-w-[440px] leading-[1.5]">
@@ -59,7 +59,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-invoices relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 sm:p-6 overflow-hidden min-h-[250px] flex flex-col sm:flex-row items-center justify-center gap-4"
             style={{
               background:
-                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.32) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.30) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 75%)",
+                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.12) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.12) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.45) 0%, #FFFFFF 75%)",
             }}
           >
             {/* Mobile Invoice Card */}
@@ -69,27 +69,27 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
               className="w-full sm:w-[210px] shrink-0 rounded-[16px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-center justify-between mb-2.5">
-                <span className="text-[11px] font-bold text-[#0A2645]">INV-1042</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#E6FAF3] px-2 py-0.5 text-[9.5px] font-semibold text-[#0E9F78] shrink-0 whitespace-nowrap">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4A0] animate-pulse" />
+                <span className="text-[11px] font-bold text-[#0F2B5E]">INV-1042</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F0F4] px-2 py-0.5 text-[9.5px] font-semibold text-[#1A8A9E] shrink-0 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1A8A9E] animate-pulse" />
                   Paid
                 </span>
               </div>
-              <div className="text-[20px] font-bold text-[#0A2645] tracking-tight tabular-nums">
+              <div className="text-[20px] font-bold text-[#0F2B5E] tracking-tight tabular-nums">
                 ₹24,080
               </div>
               <div className="text-[10px] text-[#5B6B85] mb-3">Sharma Traders · GST 12%</div>
               <div className="space-y-1.5 border-t border-[#D5DEEC] pt-2.5 text-[10.5px]">
                 <div className="flex justify-between">
                   <span className="text-[#5B6B85]">Subtotal</span>
-                  <span className="font-semibold text-[#0A2645]">₹21,500</span>
+                  <span className="font-semibold text-[#0F2B5E]">₹21,500</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#5B6B85]">CGST + SGST</span>
-                  <span className="font-semibold text-[#0A2645]">₹2,580</span>
+                  <span className="font-semibold text-[#0F2B5E]">₹2,580</span>
                 </div>
               </div>
-              <div className="mt-3 rounded-[8px] bg-[#0A2645] py-1.5 text-center text-[10.5px] font-semibold text-white">
+              <div className="mt-3 rounded-[8px] bg-[#0F2B5E] py-1.5 text-center text-[10.5px] font-semibold text-white">
                 Share via WhatsApp
               </div>
             </motion.div>
@@ -101,7 +101,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
               className="w-full flex-1 rounded-[16px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-center justify-between pb-2.5 border-b border-[#D5DEEC]">
-                <span className="text-[12px] font-semibold text-[#0A2645]">Tax Invoice Breakdown</span>
+                <span className="text-[12px] font-semibold text-[#0F2B5E]">Tax Invoice Breakdown</span>
                 <span className="inline-flex items-center text-[10px] font-medium text-[#2563eb] bg-[#eff6ff] px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
                   Auto GST Split
                 </span>
@@ -119,10 +119,10 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                     }`}
                   >
                     <span className="text-[#5B6B85]">{row.label}</span>
-                    <span className="font-semibold text-[#0A2645] tabular-nums">{row.val}</span>
+                    <span className="font-semibold text-[#0F2B5E] tabular-nums">{row.val}</span>
                   </div>
                 ))}
-                <div className="flex items-center justify-between pt-2.5 px-1.5 font-bold text-[#0A2645]">
+                <div className="flex items-center justify-between pt-2.5 px-1.5 font-bold text-[#0F2B5E]">
                   <span>Total</span>
                   <span className="tabular-nums">₹24,080</span>
                 </div>
@@ -141,7 +141,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         >
           <div className="p-6 sm:p-7 flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-[19px] sm:text-[21px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[19px] sm:text-[21px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 Record payment in two taps.
               </h3>
               <p className="mt-1.5 text-[13.5px] text-[#5B6B85] leading-[1.5]">
@@ -155,7 +155,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-payments relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-[16px] p-5 overflow-hidden min-h-[250px] flex flex-col justify-center gap-3"
             style={{
               background:
-                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.32) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.30) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 75%)",
+                "radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.12) 0%, transparent 45%), radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.12) 0%, transparent 48%), radial-gradient(circle at 50% 50%, rgba(239, 246, 255, 0.45) 0%, #FFFFFF 75%)",
             }}
           >
             <motion.div
@@ -163,11 +163,11 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
               transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
               className="rounded-[14px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_14px_30px_rgba(15,23,42,0.08)] text-center"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6FAF3] px-2.5 py-0.5 text-[10px] font-semibold text-[#0E9F78]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F0F4] px-2.5 py-0.5 text-[10px] font-semibold text-[#1A8A9E]">
                 <Check className="w-3 h-3" />
                 Payment recorded
               </span>
-              <div className="mt-2 text-[28px] font-bold text-[#0A2645] tracking-[-0.03em] tabular-nums">
+              <div className="mt-2 text-[28px] font-bold text-[#0F2B5E] tracking-[-0.03em] tabular-nums">
                 ₹24,500
               </div>
               <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#eff6ff] overflow-hidden">
@@ -182,7 +182,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             <div className="rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3 shadow-[0_10px_24px_rgba(15,23,42,0.06)] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#2563eb] animate-ping" />
-                <span className="text-[11px] font-semibold text-[#0A2645]">50K+ Businesses</span>
+                <span className="text-[11px] font-semibold text-[#0F2B5E]">50K+ Businesses</span>
               </div>
               <span className="text-[10.5px] font-medium text-[#2563eb]">Billing daily</span>
             </div>
@@ -202,7 +202,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-[18px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[18px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 Stock that updates itself.
               </h3>
               <p className="mt-1.5 text-[13px] text-[#5B6B85] leading-[1.5]">
@@ -216,19 +216,19 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-stock mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
               background:
-                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.20) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.18) 0%, transparent 45%), #FFFFFF",
+                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.08) 0%, transparent 45%), #FFFFFF",
             }}
           >
             <div className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
-              <div className="text-[11px] font-semibold text-[#0A2645] mb-2">Stock levels</div>
+              <div className="text-[11px] font-semibold text-[#0F2B5E] mb-2">Stock levels</div>
               <div className="divide-y divide-[#f3f4f6] text-[11.5px]">
                 <div className="flex justify-between py-1.5">
                   <span className="text-[#5B6B85]">Cotton shirts</span>
-                  <span className="font-semibold text-[#0A2645] tabular-nums">148</span>
+                  <span className="font-semibold text-[#0F2B5E] tabular-nums">148</span>
                 </div>
                 <div className="flex justify-between py-1.5">
                   <span className="text-[#5B6B85]">Denim jeans</span>
-                  <span className="font-semibold text-[#0A2645] tabular-nums">62</span>
+                  <span className="font-semibold text-[#0F2B5E] tabular-nums">62</span>
                 </div>
                 <div className="flex items-center justify-between py-1.5">
                   <span className="text-[#5B6B85]">Canvas shoes</span>
@@ -255,7 +255,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-[18px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[18px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 Buy with a paper trail.
               </h3>
               <p className="mt-1.5 text-[13px] text-[#5B6B85] leading-[1.5]">
@@ -269,15 +269,15 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-purchases mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
               background:
-                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.20) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.18) 0%, transparent 45%), #FFFFFF",
+                "radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 45%), radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.08) 0%, transparent 45%), #FFFFFF",
             }}
           >
             <div className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
-              <div className="text-[11px] font-semibold text-[#0A2645] mb-2">Purchase orders</div>
+              <div className="text-[11px] font-semibold text-[#0F2B5E] mb-2">Purchase orders</div>
               <div className="divide-y divide-[#f3f4f6] text-[11px]">
                 {[
                   { name: "PO-218 · Patel Hardware", chip: "Sent", cls: "bg-[#eff6ff] text-[#2563eb]" },
-                  { name: "PO-219 · Iyer Textiles", chip: "Received", cls: "bg-[#E6FAF3] text-[#0E9F78]" },
+                  { name: "PO-219 · Iyer Textiles", chip: "Received", cls: "bg-[#E6F0F4] text-[#1A8A9E]" },
                   { name: "PO-220 · Singh Agro", chip: "Overdue", cls: "bg-[#fef2f2] text-[#dc2626]" },
                 ].map((po, pIdx) => (
                   <div
@@ -307,7 +307,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
         >
           <div className="p-6 flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-[18px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[18px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 E-way bills &amp; IRN in one click.
               </h3>
               <p className="mt-1.5 text-[13px] text-[#5B6B85] leading-[1.5]">
@@ -321,7 +321,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-eway mx-4 mb-4 rounded-[14px] p-4 min-h-[195px] flex items-center justify-center"
             style={{
               background:
-                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.24) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.24) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
+                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.10) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.10) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
             }}
           >
             <AnimatePresence mode="wait">
@@ -335,23 +335,23 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                   className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold text-[#0A2645]">E-way bill</span>
-                    <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6FAF3] px-2 py-0.5 text-[9.5px] font-semibold text-[#0E9F78]">
+                    <span className="text-[11px] font-semibold text-[#0F2B5E]">E-way bill</span>
+                    <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6F0F4] px-2 py-0.5 text-[9.5px] font-semibold text-[#1A8A9E]">
                       Generated
                     </span>
                   </div>
                   <div className="divide-y divide-[#f3f4f6] text-[11px]">
                     <div className="flex justify-between py-1.5">
                       <span className="text-[#5B6B85]">Consignment</span>
-                      <span className="font-semibold text-[#0A2645]">₹84,500</span>
+                      <span className="font-semibold text-[#0F2B5E]">₹84,500</span>
                     </div>
                     <div className="flex justify-between py-1.5">
                       <span className="text-[#5B6B85]">Vehicle</span>
-                      <span className="font-semibold text-[#0A2645]">MH 12 AB 1234</span>
+                      <span className="font-semibold text-[#0F2B5E]">MH 12 AB 1234</span>
                     </div>
                     <div className="flex justify-between py-1.5">
                       <span className="text-[#5B6B85]">Valid till</span>
-                      <span className="font-semibold text-[#0A2645]">Valid 30 days</span>
+                      <span className="font-semibold text-[#0F2B5E]">Valid 30 days</span>
                     </div>
                   </div>
                 </motion.div>
@@ -365,8 +365,8 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                   className="w-full rounded-[12px] border border-white/90 bg-white/95 backdrop-blur-md p-3.5 shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
                 >
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-[11px] font-semibold text-[#0A2645]">E-invoice INV-1042</span>
-                    <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6FAF3] px-2 py-0.5 text-[9.5px] font-semibold text-[#0E9F78]">
+                    <span className="text-[11px] font-semibold text-[#0F2B5E]">E-invoice INV-1042</span>
+                    <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6F0F4] px-2 py-0.5 text-[9.5px] font-semibold text-[#1A8A9E]">
                       IRN generated
                     </span>
                   </div>
@@ -377,7 +377,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                       height="56"
                       className="shrink-0 bg-white border border-[#D5DEEC] rounded-[8px] p-1"
                     >
-                      <g fill="#0A2645">
+                      <g fill="#0F2B5E">
                         <rect x="0" y="7" width="1" height="1" />
                         <rect x="0" y="10" width="1" height="1" />
                         <rect x="1" y="7" width="1" height="1" />
@@ -400,7 +400,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
                     </svg>
                     <div className="min-w-0 text-[10.5px]">
                       <div className="text-[#5B6B85]">IRN</div>
-                      <div className="font-bold text-[#0A2645] truncate">9f3a6c1e…b7d204c1</div>
+                      <div className="font-bold text-[#0F2B5E] truncate">9f3a6c1e…b7d204c1</div>
                       <div className="text-[#5B6B85] mt-0.5">Ack no. 112410087431</div>
                     </div>
                   </div>
@@ -423,7 +423,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
           {/* Left Copy & Checklist */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <h3 className="text-[20px] sm:text-[22px] font-semibold text-[#0A2645] tracking-[-0.02em]">
+              <h3 className="text-[20px] sm:text-[22px] font-semibold text-[#0F2B5E] tracking-[-0.02em]">
                 Know your profit today.
               </h3>
               <p className="mt-2 text-[13.5px] text-[#5B6B85] leading-[1.55]">
@@ -432,15 +432,15 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
 
               <ul className="mt-5 space-y-2.5 text-[13px] text-[#374151]">
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0" />
                   <span>Profit &amp; Loss and Balance Sheet</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0" />
                   <span>GST payable and input credit</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#0E9F78] shrink-0" />
+                  <Check className="w-4 h-4 text-[#1A8A9E] shrink-0" />
                   <span>Party balances and stock value</span>
                 </li>
               </ul>
@@ -467,7 +467,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             className="bento-stage-reports lg:col-span-7 m-4 sm:m-5 lg:ml-0 rounded-[16px] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-center gap-4 overflow-hidden"
             style={{
               background:
-                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.24) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.24) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
+                "radial-gradient(circle at 8% 92%, rgba(251, 113, 133, 0.10) 0%, transparent 42%), radial-gradient(circle at 92% 88%, rgba(59, 130, 246, 0.10) 0%, transparent 45%), radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F8FAFC 100%)",
             }}
           >
             {/* Floating Profit Card with Animated Bars */}
@@ -478,11 +478,11 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
             >
               <div className="flex items-center justify-between text-[11px] text-[#5B6B85]">
                 <span>Profit this month</span>
-                <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6FAF3] px-2 py-0.5 text-[9.5px] font-semibold text-[#0E9F78]">
+                <span className="inline-flex items-center shrink-0 whitespace-nowrap rounded-full bg-[#E6F0F4] px-2 py-0.5 text-[9.5px] font-semibold text-[#1A8A9E]">
                   +14.2%
                 </span>
               </div>
-              <div className="mt-1 text-[26px] font-bold text-[#0A2645] tracking-[-0.03em] tabular-nums">
+              <div className="mt-1 text-[26px] font-bold text-[#0F2B5E] tracking-[-0.03em] tabular-nums">
                 ₹1,82,400
               </div>
               <div className="mt-4 h-[76px] flex items-end gap-2">
@@ -508,23 +508,23 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
 
             {/* Summary Breakdown Card */}
             <div className="w-full flex-1 rounded-[14px] border border-white/90 bg-white/95 backdrop-blur-md p-4 shadow-[0_14px_30px_rgba(15,23,42,0.08)]">
-              <div className="text-[11.5px] font-semibold text-[#0A2645] pb-2 border-b border-[#D5DEEC]">
+              <div className="text-[11.5px] font-semibold text-[#0F2B5E] pb-2 border-b border-[#D5DEEC]">
                 GST &amp; Cash Summary
               </div>
               <div className="divide-y divide-[#f3f4f6] text-[11.5px] mt-1">
                 <div className="flex justify-between py-2">
                   <span className="text-[#5B6B85]">Sales</span>
-                  <span className="font-semibold text-[#0A2645] tabular-nums">₹4,82,000</span>
+                  <span className="font-semibold text-[#0F2B5E] tabular-nums">₹4,82,000</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-[#5B6B85]">Input credit</span>
-                  <span className="font-semibold text-[#0E9F78] tabular-nums">₹31,400</span>
+                  <span className="font-semibold text-[#1A8A9E] tabular-nums">₹31,400</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-[#5B6B85]">Net GST payable</span>
-                  <span className="font-semibold text-[#0A2645] tabular-nums">₹16,800</span>
+                  <span className="font-semibold text-[#0F2B5E] tabular-nums">₹16,800</span>
                 </div>
-                <div className="flex justify-between pt-2 font-bold text-[#0A2645]">
+                <div className="flex justify-between pt-2 font-bold text-[#0F2B5E]">
                   <span>Closing balance</span>
                   <span className="tabular-nums">₹1,30,100</span>
                 </div>

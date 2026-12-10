@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { appRoute } from "@/lib/appUrl";
+import HeroBarsBackground from "./HeroBarsBackground";
 
 const HERO_TABS = [
   {
@@ -141,14 +142,14 @@ const HERO_TABS = [
 const BENTO_STYLES = `
   .zhb {
     --zhb-bg: #ffffff;
-    --zhb-card: #E8EEF7;
+    --zhb-card: #E6F0F4;
     --zhb-mid: #D5DEEC;
-    --zhb-dark: #0A2645;
+    --zhb-dark: #0F2B5E;
     --zhb-border: #D5DEEC;
-    --zhb-text: #0A2645;
+    --zhb-text: #0A1A33;
     --zhb-muted: #5B6B85;
-    --zhb-black: #0A2645;
-    --zhb-accent: #2DD4A0;
+    --zhb-black: #0F2B5E;
+    --zhb-accent: #1A8A9E;
     --zhb-onblack: #ffffff;
     --zhb-panel: rgba(255, 255, 255, 0.85);
     color: var(--zhb-text);
@@ -210,9 +211,9 @@ const BENTO_STYLES = `
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    background: linear-gradient(135deg, #3155D9 0%, #5146E5 55%, #6D5CE7 100%);
+    background: linear-gradient(180deg, #1A8A9E 0%, #0F2B5E 100%);
     color: #ffffff;
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 10px 20px;
     font: 500 13px var(--font-inter), Inter, sans-serif;
     text-decoration: none;
@@ -221,7 +222,7 @@ const BENTO_STYLES = `
   }
 
   .landing-root .zhb-top-cta a.zhb-cta-dk:hover {
-    background: linear-gradient(135deg, #263B9F 0%, #4437C7 55%, #5B4BD4 100%);
+    background: linear-gradient(180deg, #147283 0%, #0A1A33 100%);
     box-shadow: 0 10px 24px rgba(49, 85, 217, 0.30);
     transform: translateY(-1px);
   }
@@ -232,9 +233,9 @@ const BENTO_STYLES = `
     justify-content: center;
     min-height: 44px;
     background: #ffffff;
-    color: #0A2645;
+    color: #0F2B5E;
     border: 1px solid var(--zhb-border);
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 10px 20px;
     font: 500 13px var(--font-inter), Inter, sans-serif;
     text-decoration: none;
@@ -273,8 +274,8 @@ const BENTO_STYLES = `
 
   /* Left feature card */
   .zhb-feat {
-    background: linear-gradient(145deg, #2B65AD 0%, #123966 48%, #0A2645 100%);
-    border: 1px solid rgba(10, 38, 69, 0.9);
+    background: linear-gradient(135deg, #0F2B5E 0%, #1A8A9E 100%);
+    border: 1px solid rgba(15, 43, 94, 0.45);
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -424,7 +425,7 @@ const BENTO_STYLES = `
     width: 14px;
     height: 14px;
     pointer-events: none;
-    border-color: #0E9F78;
+    border-color: #1A8A9E;
     border-style: solid;
     border-width: 0;
     opacity: 0;
@@ -513,12 +514,12 @@ const BENTO_STYLES = `
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2DD4A0;
+    background: #1A8A9E;
     display: inline-block;
   }
 
   .zhb-lh b {
-    color: #0E9F78;
+    color: #1A8A9E;
     font-weight: 600;
   }
 
@@ -547,7 +548,7 @@ const BENTO_STYLES = `
   .zhb-lr em {
     font-style: normal;
     background: #dcfce7;
-    color: #0E9F78;
+    color: #1A8A9E;
     border-radius: 999px;
     padding: 2px 9px;
     font-size: 11px;
@@ -606,21 +607,62 @@ const BENTO_STYLES = `
 
   /* Middle steps column */
   .zhb-steps {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
+  .zhb-steps::before {
+    content: "";
+    position: absolute;
+    inset: 12px -10px;
+    border-radius: 28px;
+    background: radial-gradient(
+        circle at 20% 22%,
+        rgba(15, 23, 42, 0.09) 0%,
+        transparent 52%
+      ),
+      radial-gradient(
+        circle at 82% 78%,
+        rgba(71, 85, 105, 0.12) 0%,
+        transparent 56%
+      ),
+      radial-gradient(
+        circle at 50% 48%,
+        rgba(148, 163, 184, 0.14) 0%,
+        transparent 65%
+      );
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .zhb-step {
+    position: relative;
+    z-index: 1;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: var(--zhb-card);
-    border-radius: 20px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0.32) 100%
+    );
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border-radius: 22px;
     padding: 16px;
-    border: 1px solid var(--zhb-border);
-    transition: background 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 14px 34px rgba(15, 23, 42, 0.09),
+      0 0 0 1px rgba(15, 23, 42, 0.06),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1.5px 2px rgba(15, 23, 42, 0.05),
+      inset 0 0 22px rgba(255, 255, 255, 0.35);
+    transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   }
 
   .zhb-row {
@@ -654,8 +696,13 @@ const BENTO_STYLES = `
     flex-shrink: 0;
     gap: 5px;
     align-items: center;
-    background: var(--zhb-bg);
-    border: 1px solid var(--zhb-border);
+    background: rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 2px 10px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
     border-radius: 999px;
     padding: 3px 9px;
     font-size: 11px;
@@ -689,19 +736,30 @@ const BENTO_STYLES = `
   .zhb-detail {
     display: block;
     margin-top: 10px;
-    background: var(--zhb-bg);
-    border: 1px solid var(--zhb-border);
-    border-radius: 12px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow:
+      0 6px 20px rgba(15, 23, 42, 0.06),
+      0 0 0 1px rgba(15, 23, 42, 0.04),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 0 14px rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
     padding: 10px 12px;
     font-size: 11.5px;
     color: var(--zhb-muted);
-    opacity: 0.72;
+    opacity: 0.82;
     transition: opacity 0.25s ease, border-color 0.25s ease;
   }
 
   .zhb-step.open .zhb-detail {
     opacity: 1;
-    border-color: #d4d4dc;
+    border-color: rgba(255, 255, 255, 0.88);
   }
 
   .zhb-detail b {
@@ -852,7 +910,7 @@ const BENTO_STYLES = `
 
   .zhb-up {
     background: #dcfce7;
-    color: #0E9F78;
+    color: #1A8A9E;
     border-radius: 999px;
     padding: 2px 9px;
     font-size: 10.5px;
@@ -1034,7 +1092,7 @@ const BENTO_STYLES = `
   }
 
   .zhb-cta {
-    background: var(--zhb-dark);
+    background: linear-gradient(135deg, #0F2B5E 0%, #1A8A9E 100%);
     color: #ffffff;
     padding: 20px 22px;
     flex: 1;
@@ -1066,8 +1124,8 @@ const BENTO_STYLES = `
     min-height: 44px;
     width: fit-content;
     background: #ffffff;
-    color: #0A2645;
-    border-radius: 999px;
+    color: #0F2B5E;
+    border-radius: 8px;
     padding: 10px 18px;
     font: 600 13px var(--font-inter), Inter, sans-serif;
     text-decoration: none;
@@ -1231,58 +1289,13 @@ export default function HomeHeroBento() {
     el.style.setProperty("--c-br", "0");
   };
 
-  const leftBars = ["68%", "56%", "44%", "33%", "23%", "15%"];
-  const rightBars = ["15%", "23%", "33%", "44%", "56%", "68%"];
-
   return (
     <section
       className="zhb relative overflow-hidden bg-white"
       aria-label="Zobay Ledgers overview"
     >
       {/* Soft blurred rising vertical gradient bars framing the hero on white */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
-      >
-        {/* Left descending bars */}
-        <div className="absolute bottom-0 left-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
-          {leftBars.map((height, i) => (
-            <div
-              key={`l-${i}`}
-              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
-              style={{
-                height,
-                background:
-                  "linear-gradient(to top, rgba(49, 85, 217, 0.52) 0%, rgba(98, 80, 232, 0.28) 48%, rgba(238, 242, 255, 0) 100%)",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Right ascending bars */}
-        <div className="absolute bottom-0 right-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
-          {rightBars.map((height, i) => (
-            <div
-              key={`r-${i}`}
-              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
-              style={{
-                height,
-                background:
-                  "linear-gradient(to top, rgba(49, 85, 217, 0.52) 0%, rgba(98, 80, 232, 0.28) 48%, rgba(238, 242, 255, 0) 100%)",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Subtle bottom fade into white */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-16"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%)",
-          }}
-        />
-      </div>
+      <HeroBarsBackground />
       <style dangerouslySetInnerHTML={{ __html: BENTO_STYLES }} />
       <div className="container-x relative z-10">
         <div className="zhb-top">
@@ -1422,7 +1435,7 @@ export default function HomeHeroBento() {
                           padding: "4px 10px",
                           borderRadius: "6px",
                           border: "1px solid #D5DEEC",
-                          background: isExecuted ? "#2DD4A0" : "#0A2645",
+                          background: isExecuted ? "#1A8A9E" : "#0F2B5E",
                           color: "#ffffff",
                           fontSize: "11px",
                           fontWeight: 600,
@@ -1520,7 +1533,7 @@ export default function HomeHeroBento() {
             <div className="zhb-card zhb-cta">
               <h2>Put Zobay to work on your books.</h2>
               <p>See it run on your own invoices.</p>
-              <a className="zhb-btn" href={appRoute("/register")} style={{ color: "#0A2645" }}>
+              <a className="zhb-btn" href={appRoute("/register")} style={{ color: "#0F2B5E" }}>
                 Get Started &rarr;
               </a>
             </div>

@@ -44,7 +44,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
         <div className="g3">
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -53,7 +53,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -62,7 +62,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -71,7 +71,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -80,7 +80,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M4 9l1-5h14l1 5M4 9v11h16V9M10 20v-6h4v6"/>
               </svg>
             </span>
@@ -89,7 +89,7 @@ export default function InvoicingView({ onNavigate }: ViewProps) {
           </div>
           <div className="cd h">
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M13 3L5 14h6l-1 7 8-11h-6z"/>
               </svg>
             </span>

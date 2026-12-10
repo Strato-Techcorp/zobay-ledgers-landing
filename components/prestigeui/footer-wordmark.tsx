@@ -178,12 +178,13 @@ export function Wordmark({ text }: { text: string }) {
           >
             {text}
           </span>
-          {/* Ambient green color animation mask (matches hero #2DD4A0 / #0E9F78 accent). */}
+          {/* Ambient neon-teal (#1A8A9E) shimmer animation mask */}
           <span
             className={cn(letters, "wm-green-mask pointer-events-none absolute inset-0 bg-clip-text text-transparent")}
             style={{
               backgroundImage:
-                "linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 8%, rgba(45, 212, 160, 0.88) 56%, rgba(14, 159, 120, 0.72) 96%)",
+                "linear-gradient(to bottom, rgba(165, 243, 252, 0.96) 8%, rgba(34, 211, 238, 0.92) 48%, rgba(26, 138, 158, 0.85) 96%)",
+              filter: "drop-shadow(0 0 18px rgba(26, 138, 158, 0.8)) drop-shadow(0 0 36px rgba(34, 211, 238, 0.45))",
             }}
           >
             {text}
@@ -197,7 +198,8 @@ export function Wordmark({ text }: { text: string }) {
             )}
             style={{
               backgroundImage:
-                "linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 95%, transparent), color-mix(in oklab, var(--footer-accent, #2DD4A0) 80%, transparent) 92%)",
+                "linear-gradient(to bottom, rgba(165, 243, 252, 0.98) 0%, rgba(26, 138, 158, 0.92) 92%)",
+              filter: "drop-shadow(0 0 20px rgba(26, 138, 158, 0.85))",
               WebkitMaskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
               maskImage: "radial-gradient(240px circle at var(--wx) var(--wy), #000, transparent 70%)",
             }}

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import HeroBarsBackground from "../HeroBarsBackground";
 import { appRoute } from "@/lib/appUrl";
 
 interface ViewProps {
@@ -10,10 +11,8 @@ interface ViewProps {
 export default function FeaturesView({ onNavigate }: ViewProps) {
   return (
     <>
-      <section className="hero w" style={{ backgroundImage: 'url("/images/hero/hero-office.jpg")' }}>
-        <span className="pill">
-          <i />All Features
-        </span>
+      <section className="hero hero-wide hero-zhb relative overflow-hidden bg-white">
+        <HeroBarsBackground />
         <h1>Every Tool Your Business Needs.</h1>
         <p>Nine modules that work together, from the first quotation to the final balance sheet.</p>
         <div className="cta">
@@ -27,7 +26,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Invoicing */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Invoicing")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>
               </svg>
             </span>
@@ -51,7 +50,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* GST */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("GST")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
               </svg>
             </span>
@@ -72,7 +71,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Purchases */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Purchases")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 4h3l2 11h10l2-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>
               </svg>
             </span>
@@ -93,7 +92,7 @@ export default function FeaturesView({ onNavigate }: ViewProps) {
           {/* Inventory */}
           <div className="cd cursor-pointer" onClick={() => onNavigate("Inventory")}>
             <span className="ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0E9F78" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A8A9E" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>
               </svg>
             </span>

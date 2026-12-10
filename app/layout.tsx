@@ -1,37 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { Inter as InterFont, Geist, Outfit, Instrument_Serif } from "next/font/google";
+import { Inter as InterFont, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const instrumentSerifInstrument = Instrument_Serif({subsets:['latin'],weight:['400'],variable:'--font-instrument'});
-
-const outfitOutfit = Outfit({subsets:['latin'],variable:'--font-outfit'});
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const ember = localFont({
-  src: [
-    { path: "./fonts/ember-light.ttf", weight: "300" },
-    { path: "./fonts/ember-regular.ttf", weight: "400" },
-    { path: "./fonts/ember-medium.ttf", weight: "500" },
-    { path: "./fonts/ember-bold.ttf", weight: "700" },
-  ],
-  variable: "--font-ember",
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
   display: "swap",
-  preload: false,
-});
-
-const emberDisplay = localFont({
-  src: [
-    { path: "./fonts/ember-display-light.ttf", weight: "300" },
-    { path: "./fonts/ember-display-regular.ttf", weight: "400" },
-    { path: "./fonts/ember-display-medium.ttf", weight: "500" },
-    { path: "./fonts/ember-display-bold.ttf", weight: "700" },
-  ],
-  variable: "--font-ember-display",
-  display: "swap",
-  preload: false,
 });
 
 const inter = InterFont({
@@ -39,6 +14,7 @@ const inter = InterFont({
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
 });
 
 export const viewport: Viewport = {
@@ -54,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={cn(ember.variable, emberDisplay.variable, inter.variable, geist.variable, outfitOutfit.variable, instrumentSerifInstrument.variable)}>
+    <html lang="en" className={cn(inter.variable, geist.variable)}>
       <body>{children}</body>
     </html>
   );

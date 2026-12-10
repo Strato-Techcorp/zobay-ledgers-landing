@@ -1,24 +1,28 @@
 "use client";
 
-import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
-import Link from "next/link";
+import React, { Suspense, useState, useEffect, useLayoutEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ZobayLogo from "./ZobayLogo";
 import "@/app/landing.css";
 import { appRoute } from "@/lib/appUrl";
 
 import HomeHubView from "./views/HomeHubView";
-import ProductHubView from "./views/ProductHubView";
-import FeaturesView from "./views/FeaturesView";
-import SolutionsHubView from "./views/SolutionsHubView";
-import PricingHubView from "./views/PricingHubView";
-import ResourcesHubView from "./views/ResourcesHubView";
-import CompanyHubView from "./views/CompanyHubView";
-import BookDemoHubView from "./views/BookDemoHubView";
-import { TermsView, PrivacyView, CookiesView, RefundView, NotFoundHubView } from "./views/LegalHubViews";
-import ZobayMotionFooter from "./ZobayMotionFooter";
-import CookieConsent from "./CookieConsent";
+
+const ProductHubView = dynamic(() => import("./views/ProductHubView"));
+const FeaturesView = dynamic(() => import("./views/FeaturesView"));
+const SolutionsHubView = dynamic(() => import("./views/SolutionsHubView"));
+const PricingHubView = dynamic(() => import("./views/PricingHubView"));
+const ResourcesHubView = dynamic(() => import("./views/ResourcesHubView"));
+const CompanyHubView = dynamic(() => import("./views/CompanyHubView"));
+const BookDemoHubView = dynamic(() => import("./views/BookDemoHubView"));
+const TermsView = dynamic(() => import("./views/LegalHubViews").then((m) => m.TermsView));
+const PrivacyView = dynamic(() => import("./views/LegalHubViews").then((m) => m.PrivacyView));
+const CookiesView = dynamic(() => import("./views/LegalHubViews").then((m) => m.CookiesView));
+const RefundView = dynamic(() => import("./views/LegalHubViews").then((m) => m.RefundView));
+const NotFoundHubView = dynamic(() => import("./views/LegalHubViews").then((m) => m.NotFoundHubView));
+const ZobayMotionFooter = dynamic(() => import("./ZobayMotionFooter"));
+const CookieConsent = dynamic(() => import("./CookieConsent"), { ssr: false });
 
 // Aliases mapping old or deep links to [hubPage, sectionId]
 const ALIAS: Record<string, [string, string]> = {
@@ -248,7 +252,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
         window.history.replaceState(null, "", cleanPath);
       }
 
-      if (isPopState && page === currentPageRef.current && sec === currentSecRef.current) {
+      if (page === currentPageRef.current && sec === currentSecRef.current) {
         return;
       }
 
@@ -377,142 +381,81 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
     return () => observer.disconnect();
   }, [currentPage]);
 
-  // Scroll-driven hero parallax & below-the-fold section reveals (entrance handled cleanly by CSS slideInTop)
+  // Lightweight IntersectionObserver for below-the-fold section & grid reveals (replaces GSAP ScrollTrigger)
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
+    const viewportH = window.innerHeight || 800;
+    const isMobile = window.innerWidth < 768;
+    const revealY = isMobile ? 12 : 22;
+    const revealDuration = isMobile ? "420ms" : "600ms";
 
-    const ctx = gsap.context(() => {
-      // 1. Hero scroll-driven parallax & subtle fade (explicit fromTo guarantees opacity: 1 at scroll 0)
-      const hero = document.querySelector("main .hero, main .interactive-dark-hero, main .interactive-light-hero");
-      if (hero) {
-        gsap.fromTo(
-          hero,
-          { y: 0, opacity: 1 },
-          {
-            y: -26,
-            opacity: 0.45,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: "top 72px",
-              end: "bottom top",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
-
-      // 2. Hero showcase cards scroll parallax (Home page)
-      const heroCards = document.querySelector("main .hv");
-      if (heroCards) {
-        gsap.fromTo(
-          heroCards,
-          { y: 0, scale: 1 },
-          {
-            y: -20,
-            scale: 0.98,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroCards,
-              start: "top 80%",
-              end: "bottom top",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
-
-      const viewportH = window.innerHeight || 800;
-      const isMobile = window.innerWidth < 768;
-      const revealY = isMobile ? 12 : 22;
-      const revealDuration = isMobile ? 0.42 : 0.6;
-
-      // 3. Smooth scroll-reveal for below-the-fold section blocks (never hides above-the-fold text)
-      const revealBlocks = document.querySelectorAll(
+    const revealBlocks = Array.from(
+      document.querySelectorAll<HTMLElement>(
         "main .sec .ch, main .sec .sh, main .sec .cb, main .sec .gs, main .sec .tm, main .sec .faq, main .fs .fh, main .fs .cd.wide, main .fs .tm, main .fs .acc, main .fs .sky"
-      );
-      revealBlocks.forEach((el) => {
-        if (el.getBoundingClientRect().top <= viewportH * 0.98) return;
-        const animateIn = () => {
-          gsap.fromTo(
-            el,
-            { y: revealY, opacity: 0 },
-            { y: 0, opacity: 1, duration: revealDuration, ease: "power2.out", clearProps: "transform,opacity" }
-          );
-        };
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 98%",
-          once: true,
-          invalidateOnRefresh: true,
-          onEnter: animateIn,
-          onEnterBack: animateIn,
-        });
-      });
-
-      // 4. Staggered scroll-reveal for below-the-fold grid cards
-      const cardGrids = document.querySelectorAll(
+      )
+    );
+    const cardGrids = Array.from(
+      document.querySelectorAll<HTMLElement>(
         "main .g2, main .g3, main .g4, main .st4, main .tlv, main .security-cards-row"
-      );
-      cardGrids.forEach((grid) => {
-        if (grid.getBoundingClientRect().top <= viewportH * 0.98) return;
-        const items = Array.from(grid.children);
-        if (items.length === 0) return;
-        const animateGrid = () => {
-          gsap.fromTo(
-            items,
-            { y: revealY, opacity: 0 },
-            { y: 0, opacity: 1, duration: revealDuration, stagger: isMobile ? 0.04 : 0.06, ease: "power2.out", clearProps: "transform,opacity" }
-          );
-        };
-        ScrollTrigger.create({
-          trigger: grid,
-          start: "top 98%",
-          once: true,
-          invalidateOnRefresh: true,
-          onEnter: animateGrid,
-          onEnterBack: animateGrid,
-        });
+      )
+    );
+
+    // Batch all layout reads before any style writes to avoid forced reflows
+    const blocksBelowFold = revealBlocks.filter(
+      (el) => el.getBoundingClientRect().top > viewportH * 0.98
+    );
+    const gridsBelowFold = cardGrids.filter(
+      (grid) => grid.children.length > 0 && grid.getBoundingClientRect().top > viewportH * 0.98
+    );
+
+    if (blocksBelowFold.length === 0 && gridsBelowFold.length === 0) return;
+
+    const gridSet = new Set<Element>(gridsBelowFold);
+
+    blocksBelowFold.forEach((el) => {
+      el.style.opacity = "0";
+      el.style.transform = `translate3d(0, ${revealY}px, 0)`;
+    });
+    gridsBelowFold.forEach((grid) => {
+      Array.from(grid.children).forEach((child) => {
+        const el = child as HTMLElement;
+        el.style.opacity = "0";
+        el.style.transform = `translate3d(0, ${revealY}px, 0)`;
       });
     });
 
-    let rafId = 0;
-    const scheduleRefresh = () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      rafId = window.requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const target = entry.target as HTMLElement;
+          observer.unobserve(target);
 
-    const refreshTimer = window.setTimeout(scheduleRefresh, 120);
-    document.fonts?.ready?.then(scheduleRefresh).catch(() => {});
+          if (gridSet.has(target)) {
+            const staggerMs = isMobile ? 40 : 60;
+            Array.from(target.children).forEach((child, idx) => {
+              const el = child as HTMLElement;
+              el.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1) ${idx * staggerMs}ms, opacity ${revealDuration} ease-out ${idx * staggerMs}ms`;
+              el.style.opacity = "1";
+              el.style.transform = "translate3d(0, 0, 0)";
+            });
+          } else {
+            target.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1), opacity ${revealDuration} ease-out`;
+            target.style.opacity = "1";
+            target.style.transform = "translate3d(0, 0, 0)";
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: "0px 0px -2% 0px" }
+    );
 
-    const mainEl = document.querySelector("main");
-    const resizeObserver =
-      mainEl && typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(scheduleRefresh)
-        : null;
-    if (resizeObserver && mainEl) {
-      resizeObserver.observe(mainEl);
-    }
+    blocksBelowFold.forEach((el) => observer.observe(el));
+    gridsBelowFold.forEach((grid) => observer.observe(grid));
 
-    window.addEventListener("resize", scheduleRefresh, { passive: true });
-    window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
-
-    return () => {
-      window.clearTimeout(refreshTimer);
-      if (rafId) window.cancelAnimationFrame(rafId);
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", scheduleRefresh);
-      window.removeEventListener("orientationchange", scheduleRefresh);
-      ctx.revert();
-    };
+    return () => observer.disconnect();
   }, [currentPage]);
 
   // Global click delegator for links, modals, interactive solutions, pricing, etc.
@@ -795,8 +738,8 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
         <div className="navbar-holder">
           <div className="navbar">
             <header className="nav container-x">
-            <a className="logo cursor-pointer" href="/Home" onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
-              <span className="mk">Z</span>Zobay Ledgers
+            <a className="logo cursor-pointer shrink-0" href="/Home" onClick={(e) => { e.preventDefault(); navigateTo("Home"); }}>
+              <ZobayLogo variant="light" />
             </a>
 
             <nav id="main-nav" className={`nv ${mobileMenuOpen ? "open" : ""}`} aria-label="Main Navigation">
@@ -866,38 +809,44 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
           {currentPage === "Home" && (
             <HomeHubView onNavigate={navigateTo} onOpenModal={openModal} showToast={showToast} />
           )}
-          {currentPage === "Product" && (
-            <ProductHubView onNavigate={navigateTo} activeSec={currentSec} />
-          )}
-          {currentPage === "Features" && (
-            <FeaturesView onNavigate={navigateTo} />
-          )}
-          {currentPage === "Solutions" && (
-            <SolutionsHubView onNavigate={navigateTo} activeSec={currentSec} />
-          )}
-          {currentPage === "Pricing" && (
-            <PricingHubView onNavigate={navigateTo} />
-          )}
-          {currentPage === "Resources" && (
-            <ResourcesHubView onNavigate={navigateTo} onOpenModal={openModal} activeSec={currentSec} />
-          )}
-          {currentPage === "About" && (
-            <CompanyHubView onNavigate={navigateTo} showToast={showToast} activeSec={currentSec} />
-          )}
-          {currentPage === "BookDemo" && (
-            <BookDemoHubView showToast={showToast} />
-          )}
-          {currentPage === "Terms" && <TermsView onNavigate={navigateTo} />}
-          {currentPage === "Privacy" && <PrivacyView onNavigate={navigateTo} />}
-          {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} showToast={showToast} />}
-          {currentPage === "Refund" && <RefundView onNavigate={navigateTo} />}
-          {!["Home", "Product", "Features", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
-            <NotFoundHubView onNavigate={navigateTo} />
+          {currentPage !== "Home" && (
+            <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
+              {currentPage === "Product" && (
+                <ProductHubView onNavigate={navigateTo} activeSec={currentSec} />
+              )}
+              {currentPage === "Features" && (
+                <FeaturesView onNavigate={navigateTo} />
+              )}
+              {currentPage === "Solutions" && (
+                <SolutionsHubView onNavigate={navigateTo} activeSec={currentSec} />
+              )}
+              {currentPage === "Pricing" && (
+                <PricingHubView onNavigate={navigateTo} />
+              )}
+              {currentPage === "Resources" && (
+                <ResourcesHubView onNavigate={navigateTo} onOpenModal={openModal} activeSec={currentSec} />
+              )}
+              {currentPage === "About" && (
+                <CompanyHubView onNavigate={navigateTo} showToast={showToast} activeSec={currentSec} />
+              )}
+              {currentPage === "BookDemo" && (
+                <BookDemoHubView showToast={showToast} />
+              )}
+              {currentPage === "Terms" && <TermsView onNavigate={navigateTo} />}
+              {currentPage === "Privacy" && <PrivacyView onNavigate={navigateTo} />}
+              {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} showToast={showToast} />}
+              {currentPage === "Refund" && <RefundView onNavigate={navigateTo} />}
+              {!["Home", "Product", "Features", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
+                <NotFoundHubView onNavigate={navigateTo} />
+              )}
+            </Suspense>
           )}
         </main>
 
         {/* ===================== FOOTER ===================== */}
-        <ZobayMotionFooter onNavigate={navigateTo} />
+        <Suspense fallback={null}>
+          <ZobayMotionFooter onNavigate={navigateTo} />
+        </Suspense>
 
         {/* ===================== COOKIE CONSENT ===================== */}
         <CookieConsent onNavigate={navigateTo} showToast={showToast} />
