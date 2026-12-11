@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { appRoute } from "@/lib/appUrl";
 import {
   ArrowRight,
-  Clock,
   FileText,
   Files,
-  LifeBuoy,
-  Mail,
-  MapPin,
-  Phone,
   ShieldCheck,
 } from "lucide-react";
 import TerracottaCtaBanner from "../TerracottaCtaBanner";
@@ -23,16 +18,15 @@ interface ResourcesHubViewProps {
 }
 
 const RESOURCES_TABS = [
-  { id: "blog", label: "Blog", icon: FileText },
   { id: "templates", label: "Invoice Templates", icon: Files },
+  { id: "blog", label: "Blog", icon: FileText },
   { id: "gstguide", label: "GST Guide", icon: ShieldCheck },
-  { id: "help", label: "Help Centre", icon: LifeBuoy },
 ] as const;
 
 type ResourcesTabId = (typeof RESOURCES_TABS)[number]["id"];
 
 function resolveTab(sec: string): ResourcesTabId {
-  return RESOURCES_TABS.some((t) => t.id === sec) ? (sec as ResourcesTabId) : "blog";
+  return RESOURCES_TABS.some((t) => t.id === sec) ? (sec as ResourcesTabId) : "templates";
 }
 
 const BLOG_CATEGORIES = ["All", "GST", "Accounting", "Inventory", "Productivity"] as const;
@@ -283,7 +277,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
     const updateActiveOnScroll = () => {
       if (isManualScrollingRef.current) return;
       const triggerY = Math.round(window.innerHeight * 0.42);
-      let current: ResourcesTabId = "blog";
+      let current: ResourcesTabId = "templates";
       for (const tab of RESOURCES_TABS) {
         const el = document.getElementById(`s-${tab.id}`);
         if (!el) continue;
@@ -292,7 +286,7 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
         }
       }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
-        current = "help";
+        current = "gstguide";
       }
       setActiveTab((prev) => (prev === current ? prev : current));
     };
@@ -328,35 +322,21 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
     }, 750);
   };
 
+  const isDarkActive = activeTab === "blog";
+
   return (
     <div className="resources-hub-view bg-white text-[#0F2B5E]">
       <PageInteractiveHero
         pill="Resources"
         title="Latest guides, product updates, and billing templates."
-        description={
-          <>
-            Explore recent articles on GST and cash flow, platform release notes, ready-to-use invoice formats, and answers in the{" "}
-            <a
-              href="/Resources/help"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("Resources", "help");
-              }}
-            >
-              Help Centre
-            </a>
-            .
-          </>
-        }
+        description="Explore recent articles on GST and cash flow, ready-to-use invoice formats, and clear GST guides."
         primaryBtnText="Get Started Free"
-        secondaryBtnText="Help Centre"
-        secondaryBtnHref="/Resources/help"
       />
 
       <div className="features-shell" id="resources">
         <div className="container-x">
-          <div className="features-layout pl">
-            {/* Left Sticky Navigation (Same as ProductHubView / CompanyHubView) */}
+          <div className={`features-layout pl ${isDarkActive ? "dk" : ""}`}>
+            {/* Left Sticky Navigation (Same as ProductHubView / SolutionsHubView) */}
             <aside className="sd">
               <b>Resources</b>
               {RESOURCES_TABS.map((item) => {
@@ -380,67 +360,12 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
 
             {/* Right Main Content */}
             <div className="mn">
-              {/* 01 · Blog */}
-              <section className="fb sec-mist" id="s-blog" aria-labelledby="h-blog">
+              {/* 01 · Invoice Templates */}
+              <section className="fb sec-mist" id="s-templates" aria-labelledby="h-templates">
                 <div className="fin">
                   <header className="fhd">
                     <div>
-                      <span className="eyebrow">01 · BLOG</span>
-                      <h2 id="h-blog">Guides for sharper business.</h2>
-                    </div>
-                    <p>GST, accounting and stock in plain words.</p>
-                  </header>
-
-                  <div className="tg" id="blogf" style={{ justifyContent: "flex-start", marginBottom: "24px" }}>
-                    <div>
-                      {BLOG_CATEGORIES.map((cat) => (
-                        <button
-                          key={cat}
-                          type="button"
-                          className={blogCategory === cat ? "on" : ""}
-                          data-f={cat}
-                          onClick={() => setBlogCategory(cat)}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 bl">
-                    {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
-                      <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
-                        <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E6F0F4]">
-                          <img
-                            src={post.img}
-                            alt={post.alt}
-                            className="w-full aspect-[16/10] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.04]"
-                          />
-                        </div>
-                        <div className="px-2 break-words">
-                          <small className="block">{post.meta}</small>
-                          <h3>{post.title}</h3>
-                          <em className="inline-flex items-center gap-1 whitespace-nowrap">
-                            Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
-                          </em>
-                        </div>
-                        <div className="art" hidden>
-                          {post.body.map((para, idx) => (
-                            <p key={idx}>{para}</p>
-                          ))}
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              {/* 02 · Invoice Templates */}
-              <section className="fb sec-teal" id="s-templates" aria-labelledby="h-templates">
-                <div className="fin">
-                  <header className="fhd">
-                    <div>
-                      <span className="eyebrow">02 · INVOICE TEMPLATES</span>
+                      <span className="eyebrow">01 · INVOICE TEMPLATES</span>
                       <h2 id="h-templates">Invoice Templates</h2>
                     </div>
                     <p>Pick a design and start billing. Preview any template before you use it.</p>
@@ -524,6 +449,61 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                 </div>
               </section>
 
+              {/* 02 · Blog */}
+              <section className="fb sec-teal" id="s-blog" aria-labelledby="h-blog">
+                <div className="fin">
+                  <header className="fhd">
+                    <div>
+                      <span className="eyebrow">02 · BLOG</span>
+                      <h2 id="h-blog">Guides for sharper business.</h2>
+                    </div>
+                    <p>GST, accounting and stock in plain words.</p>
+                  </header>
+
+                  <div className="tg" id="blogf" style={{ justifyContent: "flex-start", marginBottom: "24px" }}>
+                    <div>
+                      {BLOG_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          className={blogCategory === cat ? "on" : ""}
+                          data-f={cat}
+                          onClick={() => setBlogCategory(cat)}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 bl">
+                    {BLOG_POSTS.filter((p) => blogCategory === "All" || p.cat === blogCategory).map((post) => (
+                      <a key={post.title} href="#" data-modal data-cat={post.cat} className="group w-full min-w-0 block">
+                        <div className="w-full overflow-hidden rounded-2xl mb-3 bg-[#E6F0F4]">
+                          <img
+                            src={post.img}
+                            alt={post.alt}
+                            className="w-full aspect-[16/10] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.04]"
+                          />
+                        </div>
+                        <div className="px-2 break-words">
+                          <small className="block">{post.meta}</small>
+                          <h3>{post.title}</h3>
+                          <em className="inline-flex items-center gap-1 whitespace-nowrap">
+                            Read More <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                          </em>
+                        </div>
+                        <div className="art" hidden>
+                          {post.body.map((para, idx) => (
+                            <p key={idx}>{para}</p>
+                          ))}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
               {/* 03 · GST Guide */}
               <section className="fb sec-mist" id="s-gstguide" aria-labelledby="h-gstguide">
                 <div className="fin">
@@ -548,87 +528,6 @@ export default function ResourcesHubView({ onNavigate, activeSec }: ResourcesHub
                         </div>
                       </a>
                     ))}
-                  </div>
-                </div>
-              </section>
-
-              {/* 04 · Help Centre (Same layout as Company page Contact section) */}
-              <section className="fb sec-teal" id="s-help" aria-labelledby="h-help">
-                <div className="fin">
-                  <header className="fhd">
-                    <div>
-                      <span className="eyebrow">04 · HELP CENTRE</span>
-                      <h2 id="h-help">We would love to hear from you.</h2>
-                    </div>
-                    <p>Questions, feedback, or support—our team replies quickly.</p>
-                  </header>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div className="lg:col-span-5 space-y-4">
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
-                          <Mail className="size-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Email</div>
-                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0F2B5E]">
-                            support.ledgers@zobay.in
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
-                          <Phone className="size-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Phone</div>
-                          <p className="text-sm text-[#5c6270]">+919845066216</p>
-                        </div>
-                      </div>
-
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
-                          <MapPin className="size-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Office</div>
-                          <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
-                        </div>
-                      </div>
-
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
-                          <Clock className="size-4" />
-                        </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Working hours</div>
-                          <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-7">
-                      <form
-                        className="form rounded-2xl border p-6 sm:p-8"
-                        style={{
-                          background: "linear-gradient(180deg, #ffffff 0%, #F5F8FC 100%)",
-                          borderColor: "#D5DEEC",
-                        }}
-                        data-k="contact"
-                        noValidate
-                      >
-                        <label>Full name</label>
-                        <input required type="text" placeholder="Your name" />
-                        <label>Email</label>
-                        <input required type="email" placeholder="you@company.com" />
-                        <label>Message</label>
-                        <textarea required placeholder="How can we help?"></textarea>
-                        <button className="btn dk" type="submit">
-                          Send Message
-                        </button>
-                      </form>
-                    </div>
                   </div>
                 </div>
               </section>

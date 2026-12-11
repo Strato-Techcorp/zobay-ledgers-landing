@@ -94,7 +94,7 @@ export default function LandingNav() {
           <MegaNavItem label="Solutions" href="/Solutions" items={SOLUTIONS_MEGA} graphics={null} defaultKey={null} />
           <Link href="#pricing" className="font-[--font-inter] text-[12.5px] font-normal text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors relative">Pricing</Link>
           <Link href="#resources" className="font-[--font-inter] text-[12.5px] font-normal text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors relative">Resources</Link>
-          <Link href="/About" className="font-[--font-inter] text-[12.5px] font-normal text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors relative">About</Link>
+          <Link href="/Contact" className="font-[--font-inter] text-[12.5px] font-normal text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors relative">Contact Us</Link>
         </nav>
         <div className="hidden md:flex items-center gap-[18px] shrink-0">
           <a href={appRoute("/login")} className="font-[--font-inter] text-[12px] font-medium text-[#0F2B5E] hover:text-[#0F2B5E] transition-colors">Login</a>
@@ -111,7 +111,7 @@ export default function LandingNav() {
             <Link href="#solutions" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>Solutions</Link>
             <Link href="#pricing" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>Pricing</Link>
             <Link href="#resources" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>Resources</Link>
-            <Link href="/About" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>About</Link>
+            <Link href="/Contact" className="text-sm font-medium text-[#0F2B5E]" onClick={() => setOpen(false)}>Contact Us</Link>
             <div className="flex flex-col gap-2.5 border-t border-[#D5DEEC] pt-4 mt-2">
               <a href={appRoute("/login")} className="text-center py-2 text-sm font-medium text-[#0F2B5E] hover:bg-[#E6F0F4] rounded-lg" onClick={() => setOpen(false)}>Login</a>
               <a href={appRoute("/register")} className="inline-flex h-9 items-center justify-center rounded-[8px] bg-[#0F2B5E] hover:bg-[#0A1A33] px-4 text-xs font-semibold text-white shadow-xs transition-colors" onClick={() => setOpen(false)}>Get Started</a>

@@ -252,51 +252,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                         <span className="bn">Fewer stock surprises and fewer promises you cannot fulfil.</span>
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Close the day with clarity</h3>
-                        <p>Review daily sales, cash, digital payments, GST and low-stock items from one simple view.</p>
-                        <span className="bn">Know how the day performed without checking multiple registers.</span>
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>Cash · UPI · Card</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Day-end summary</b>
-                              </div>
-                              <span className="z-tag chip-green">Today</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Today’s sales</small>
-                                <strong>₹1,24,800</strong>
-                              </div>
-                              <div>
-                                <small>Low-stock items</small>
-                                <span>3 items</span>
-                              </div>
-                            </div>
-                            <div className="z-bars" aria-hidden="true">
-                              <span style={{ width: "52%" }} className="bar-green" />
-                              <span style={{ width: "33%" }} className="bar-blue" />
-                              <span style={{ width: "15%" }} className="bar-amber" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
-                  <footer className="spf">
-                    <span>Best for retail shops, counters and owner-operated businesses.</span>
-                    <button className="btn dk sm" onClick={() => onNavigate("Product", "inventory")}>
-                      See retail benefits →
-                    </button>
-                  </footer>
                 </div>
               </section>
 
@@ -381,50 +337,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                         <span className="bn">Follow up with customers using facts instead of guesswork.</span>
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Keep suppliers and stock aligned</h3>
-                        <p>Connect supplier quotations, purchase orders, vendor bills and received stock in one traceable flow.</p>
-                        <span className="bn">Avoid missing stock, duplicate ordering and unclear supplier dues.</span>
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>RFQ → Purchase order → Received → Vendor bill</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Purchase flow</b>
-                              </div>
-                              <span className="z-tag chip-green">In progress</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Current step</small>
-                                <strong>Received</strong>
-                              </div>
-                              <div>
-                                <small>Next</small>
-                                <span>Vendor bill</span>
-                              </div>
-                            </div>
-                            <div className="z-bars" aria-hidden="true">
-                              <span style={{ width: "75%" }} className="bar-green" />
-                              <span style={{ width: "25%" }} className="bar-muted" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
-                  <footer className="spf">
-                    <span>Best for distributors, traders and businesses managing many customers or suppliers.</span>
-                    <button className="btn wh sm" onClick={() => onNavigate("Product", "purchases")}>
-                      See wholesale benefits →
-                    </button>
-                  </footer>
                 </div>
               </section>
 
@@ -508,46 +421,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                         <span className="bn">Create a clearer trail from supplier request to material receipt.</span>
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>See the numbers behind every sale</h3>
-                        <p>Review purchase costs, margins, input credit, GST and e-way bill information before goods move out.</p>
-                        <span className="bn">Make margin and dispatch decisions with more confidence.</span>
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>Outward e-way bill · Generated</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Before dispatch</b>
-                              </div>
-                              <span className="z-tag chip-blue">Compliance</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Purchase cost</small>
-                                <strong>₹2,91,500</strong>
-                              </div>
-                              <div>
-                                <small>GST credit</small>
-                                <span>₹31,400</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
-                  <footer className="spf">
-                    <span>Best for small and growing manufacturers managing raw materials, finished goods and margins.</span>
-                    <button className="btn dk sm" onClick={() => onNavigate("Product", "inventory")}>
-                      See manufacturing benefits →
-                    </button>
-                  </footer>
                 </div>
               </section>
 
@@ -630,46 +504,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                         <span className="bn">Bill sooner without rebuilding the document from scratch.</span>
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>See what is still due</h3>
-                        <p>Track sent, paid, partially paid and overdue invoices, then share statements when a client needs a reminder.</p>
-                        <span className="bn">Improve cash flow without awkward manual tracking.</span>
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>Statement · Ready to share</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Invoice #INV-2051</b>
-                              </div>
-                              <span className="z-tag chip-blue">Partially paid</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Balance due</small>
-                                <strong>₹54,280</strong>
-                              </div>
-                              <div>
-                                <small>Statement</small>
-                                <span>Ready to share</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
-                  <footer className="spf">
-                    <span>Best for consultants, agencies, designers, contractors and independent professionals.</span>
-                    <button className="btn wh sm" onClick={() => onNavigate("Product", "accounting")}>
-                      See services benefits →
-                    </button>
-                  </footer>
                 </div>
               </section>
 
@@ -749,50 +584,7 @@ export default function SolutionsHubView({ onNavigate, activeSec }: SolutionsHub
                         <span className="bn">Delegate work without losing control.</span>
                       </div>
                     </article>
-
-                    <article className="fc c3">
-                      <div className="ft2">
-                        <h3>Plan with real numbers</h3>
-                        <p>Use current cash, profit, stock and dues information to decide what to reorder, collect, spend or improve next.</p>
-                        <span className="bn">Replace delayed updates with practical daily decisions.</span>
-                      </div>
-                      <div className="z-panel">
-                        <div className="z-stack z-offset-wide">
-                          <div className="z-card-back" aria-hidden="true">
-                            <span>6-month trend</span>
-                          </div>
-                          <div className="z-card-main">
-                            <div className="z-card-top">
-                              <div className="z-head-line">
-                                <b>Profit this month</b>
-                              </div>
-                              <span className="z-tag chip-green">Nov 2026</span>
-                            </div>
-                            <div className="z-metrics">
-                              <div>
-                                <small>Net profit</small>
-                                <strong>₹1,82,400</strong>
-                              </div>
-                              <div className="z-spark" aria-hidden="true">
-                                <i style={{ height: "35%" }} />
-                                <i style={{ height: "50%" }} />
-                                <i style={{ height: "42%" }} />
-                                <i style={{ height: "90%", opacity: 1 }} />
-                                <i style={{ height: "58%" }} />
-                                <i style={{ height: "70%" }} />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
                   </div>
-                  <footer className="spf">
-                    <span>Best for owners who want control without waiting for an accountant’s month-end update.</span>
-                    <button className="btn dk sm" onClick={() => onNavigate("Product", "accounting")}>
-                      See owner benefits →
-                    </button>
-                  </footer>
                 </div>
               </section>
             </div>

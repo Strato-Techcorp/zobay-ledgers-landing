@@ -132,32 +132,6 @@ export function Wordmark({ text }: { text: string }) {
       onPointerCancel={() => setLit(false)}
       className="group/wm relative overflow-hidden select-none pb-4 sm:pb-6 [--wx:50%] [--wy:50%]"
     >
-      <style>{`
-        @keyframes wm-green-sweep {
-          0% {
-            -webkit-mask-position: 140% 0;
-            mask-position: 140% 0;
-          }
-          100% {
-            -webkit-mask-position: -40% 0;
-            mask-position: -40% 0;
-          }
-        }
-        .wm-green-mask {
-          -webkit-mask-image: linear-gradient(105deg, transparent 20%, rgba(0, 0, 0, 0.9) 45%, #000 50%, rgba(0, 0, 0, 0.9) 55%, transparent 80%);
-          mask-image: linear-gradient(105deg, transparent 20%, rgba(0, 0, 0, 0.9) 45%, #000 50%, rgba(0, 0, 0, 0.9) 55%, transparent 80%);
-          -webkit-mask-size: 220% 100%;
-          mask-size: 220% 100%;
-          animation: wm-green-sweep 5.5s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .wm-green-mask {
-            animation: none;
-            -webkit-mask-position: 50% 0;
-            mask-position: 50% 0;
-          }
-        }
-      `}</style>
       <span ref={measureRef} className="invisible absolute top-0 left-0 font-[family-name:var(--font-wordmark)] font-bold tracking-[-0.02em] whitespace-nowrap [font-size:100px]">
         {text}
       </span>
@@ -178,18 +152,7 @@ export function Wordmark({ text }: { text: string }) {
           >
             {text}
           </span>
-          {/* Ambient neon-teal (#1A8A9E) shimmer animation mask */}
-          <span
-            className={cn(letters, "wm-green-mask pointer-events-none absolute inset-0 bg-clip-text text-transparent")}
-            style={{
-              backgroundImage:
-                "linear-gradient(to bottom, rgba(165, 243, 252, 0.96) 8%, rgba(34, 211, 238, 0.92) 48%, rgba(26, 138, 158, 0.85) 96%)",
-              filter: "drop-shadow(0 0 18px rgba(26, 138, 158, 0.8)) drop-shadow(0 0 36px rgba(34, 211, 238, 0.45))",
-            }}
-          >
-            {text}
-          </span>
-          {/* Lit copy, revealed only around the pointer. */}
+          {/* Lit copy, revealed only around the pointer on hover. */}
           <span
             className={cn(
               letters,

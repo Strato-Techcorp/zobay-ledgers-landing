@@ -5,15 +5,13 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import HomeHeroBento from "../HomeHeroBento";
+import TrustSecuritySection from "../TrustSecuritySection";
+import AnywhereAccessSection from "../AnywhereAccessSection";
 import { appRoute } from "@/lib/appUrl";
 
 const FeaturesBentoGrid = dynamic(() => import("../FeaturesBentoGrid"), {
   ssr: false,
   loading: () => <div style={{ minHeight: "620px" }} aria-hidden="true" />,
-});
-const SecurityIsometricCards = dynamic(() => import("../SecurityIsometricCards"), {
-  ssr: false,
-  loading: () => <div style={{ minHeight: "380px" }} aria-hidden="true" />,
 });
 const AnimatedPricingCards = dynamic(() => import("../AnimatedPricingCards"), {
   ssr: false,
@@ -498,7 +496,7 @@ const SOLUTIONS = [
     c: "a",
     n: "5K+",
     cap: "retailers billing at checkout counters every day",
-    img: "/images/people/retail-owner.jpg",
+    img: "/images/people/retail-owner-v2.jpg",
   },
   {
     num: "02",
@@ -509,7 +507,7 @@ const SOLUTIONS = [
     c: "b",
     n: "2K+",
     cap: "distributors tracking dues and statements with ease",
-    img: "/images/people/wholesale-trader.jpg",
+    img: "/images/people/wholesale-trader-v2.jpg",
   },
   {
     num: "03",
@@ -886,22 +884,8 @@ export default function HomeView({ onNavigate, showToast }: HomeViewProps) {
         <SolutionsShowcase onNavigate={onNavigate} />
       </section>
 
-      {/* Full Screen Width Plain Black Security Section */}
-      <section className="security-fullscreen-section" id="security">
-        <div className="container-x">
-          <div className="ch" style={{ marginBottom: "40px" }}>
-            <span className="pill"><i></i>Trust &amp; Security</span>
-            <h2 style={{ color: "#ffffff" }}>Your data stays yours.</h2>
-            <p style={{ color: "#B4C4E0", maxWidth: "520px" }}>
-              Encrypted. Backed up daily. Visible only to people you invite.
-            </p>
-          </div>
-
-          <Suspense fallback={<div style={{ minHeight: "380px" }} aria-hidden="true" />}>
-            <SecurityIsometricCards />
-          </Suspense>
-        </div>
-      </section>
+      {/* Full Screen Width Trust & Security Section */}
+      <TrustSecuritySection />
       <section className="pricing-fullscreen-section" id="pricing">
         <div className="container-x">
           <div className="ch">
@@ -1088,10 +1072,11 @@ export default function HomeView({ onNavigate, showToast }: HomeViewProps) {
             </div>
           </a>
         </div>
-        <div className="cta" style={{ marginTop: "30px" }}>
+        <div className="cta" style={{ marginTop: "30px", paddingBottom: "56px" }}>
           <a className="btn dk" href="/Resources/blog">See all blogs</a>
         </div>
       </section>
+      <AnywhereAccessSection />
       <TerracottaCtaBanner onNavigate={onNavigate} />
     </div>
   );
