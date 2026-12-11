@@ -299,54 +299,55 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                     <p>Questions, feedback, or support—our team replies quickly.</p>
                   </header>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div className="lg:col-span-5 space-y-4">
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                    <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+                      <div className="flex-1 rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-center gap-3.5">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Mail className="size-4" />
                         </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Email</div>
-                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0F2B5E]">
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#0F2B5E] mb-0.5">Email</div>
+                          <a href="mailto:support.ledgers@zobay.in" className="text-sm text-[#5c6270] hover:text-[#0F2B5E] break-all">
                             support.ledgers@zobay.in
                           </a>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
+                      <div className="flex-1 rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-center gap-3.5">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Phone className="size-4" />
                         </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Phone</div>
-                          <p className="text-sm text-[#5c6270]">+919845066216</p>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#0F2B5E] mb-0.5">Phone</div>
+                          <p className="text-sm text-[#5c6270] m-0">+919845066216</p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
+                      <div className="flex-1 rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-center gap-3.5">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <MapPin className="size-4" />
                         </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Office</div>
-                          <p className="text-sm text-[#5c6270]">Zobay HQ, Bengaluru, India</p>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#0F2B5E] mb-0.5">Office</div>
+                          <p className="text-sm text-[#5c6270] m-0">Zobay HQ, Bengaluru, India</p>
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-start gap-3.5">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
+                      <div className="flex-1 rounded-2xl border border-[#e5e7eb] bg-white p-5 flex items-center gap-3.5">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f4f6fb] text-[#1A8A9E]">
                           <Clock className="size-4" />
                         </span>
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2B5E]">Working hours</div>
-                          <p className="text-sm text-[#5c6270]">Mon – Sat, 9 AM – 6 PM IST</p>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[#0F2B5E] mb-0.5">Working hours</div>
+                          <p className="text-sm text-[#5c6270] m-0">Mon – Sat, 9 AM – 6 PM IST</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="lg:col-span-7">
+                    <div className="lg:col-span-7 flex">
                       <form
-                        className="form rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                        className="form w-full h-full flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                        style={{ backgroundColor: "#ffffff" }}
                         data-k="contact"
                         noValidate
                       >
@@ -355,8 +356,8 @@ export default function CompanyHubView({ onNavigate, activeSec }: CompanyHubView
                         <label>Email</label>
                         <input required type="email" placeholder="you@company.com" />
                         <label>Message</label>
-                        <textarea required placeholder="How can we help?"></textarea>
-                        <button className="btn dk" type="submit">
+                        <textarea required className="flex-1 min-h-[120px]" placeholder="How can we help?"></textarea>
+                        <button className="btn dk self-start" type="submit">
                           Send Message
                         </button>
                       </form>

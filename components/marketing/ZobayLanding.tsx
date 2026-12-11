@@ -15,6 +15,7 @@ const SolutionsHubView = dynamic(() => import("./views/SolutionsHubView"));
 const PricingHubView = dynamic(() => import("./views/PricingHubView"));
 const ResourcesHubView = dynamic(() => import("./views/ResourcesHubView"));
 const CompanyHubView = dynamic(() => import("./views/CompanyHubView"));
+const ContactUsHubView = dynamic(() => import("./views/ContactUsHubView"));
 const BookDemoHubView = dynamic(() => import("./views/BookDemoHubView"));
 const TermsView = dynamic(() => import("./views/LegalHubViews").then((m) => m.TermsView));
 const PrivacyView = dynamic(() => import("./views/LegalHubViews").then((m) => m.PrivacyView));
@@ -48,7 +49,6 @@ const ALIAS: Record<string, [string, string]> = {
   CustomerStories: ["Resources", "stories"],
   Company: ["About", "about"],
   Careers: ["About", "careers"],
-  Contact: ["About", "contact"],
   Partners: ["About", "partners"],
   Security: ["About", "security"],
 };
@@ -61,6 +61,7 @@ const CANONICAL_PAGES: Record<string, string> = {
   pricing: "Pricing",
   resources: "Resources",
   about: "About",
+  contact: "Contact",
   bookdemo: "BookDemo",
   terms: "Terms",
   privacy: "Privacy",
@@ -769,8 +770,8 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
                 </a>
               </div>
               <div className="ni">
-                <a href="/About" className={currentPage === "About" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("About"); }}>
-                  About
+                <a href="/Contact" className={currentPage === "Contact" ? "act" : ""} onClick={(e) => { e.preventDefault(); navigateTo("Contact"); }}>
+                  Contact Us
                 </a>
               </div>
               <div className="ni mobile-only-login">
@@ -829,6 +830,9 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               {currentPage === "About" && (
                 <CompanyHubView onNavigate={navigateTo} showToast={showToast} activeSec={currentSec} />
               )}
+              {currentPage === "Contact" && (
+                <ContactUsHubView onNavigate={navigateTo} />
+              )}
               {currentPage === "BookDemo" && (
                 <BookDemoHubView showToast={showToast} />
               )}
@@ -836,7 +840,7 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
               {currentPage === "Privacy" && <PrivacyView onNavigate={navigateTo} />}
               {currentPage === "Cookies" && <CookiesView onNavigate={navigateTo} showToast={showToast} />}
               {currentPage === "Refund" && <RefundView onNavigate={navigateTo} />}
-              {!["Home", "Product", "Features", "Solutions", "Pricing", "Resources", "About", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
+              {!["Home", "Product", "Features", "Solutions", "Pricing", "Resources", "About", "Contact", "BookDemo", "Terms", "Privacy", "Cookies", "Refund"].includes(currentPage) && (
                 <NotFoundHubView onNavigate={navigateTo} />
               )}
             </Suspense>
