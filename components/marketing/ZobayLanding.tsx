@@ -783,7 +783,10 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
 
             <div className="nr">
               <a href={appRoute("/login")}>Log in</a>
-              <a className="btn dk sm" href={appRoute("/register")}>
+              <a
+                className="btn dk sm"
+                href={appRoute("/register")}
+              >
                 Get Started
               </a>
               <button
