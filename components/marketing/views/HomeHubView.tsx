@@ -844,27 +844,6 @@ export default function HomeView({ onNavigate, showToast }: HomeViewProps) {
     <div className={`home-view ${heroEntered ? "is-entered" : "is-entering"}`}>
       <style dangerouslySetInnerHTML={{ __html: marqueeKeyframes }} />
       <HomeHeroBento />
-
-      <div className="container-x">
-        <div className="trust">Run by <b>owners across India</b></div>
-        <div className="logos-marquee-wrapper" aria-label="Trusted company logos">
-          <div className="logos-marquee-track">
-            {/* Set 1 */}
-            <span className="logos-marquee-item">Sharma Traders</span>
-            <span className="logos-marquee-item">Kapoor &amp; Sons</span>
-            <span className="logos-marquee-item">Patel Hardware</span>
-            <span className="logos-marquee-item">Iyer Textiles</span>
-            <span className="logos-marquee-item">Singh Agro</span>
-
-            {/* Set 2 (for seamless continuous infinite scroll) */}
-            <span className="logos-marquee-item">Sharma Traders</span>
-            <span className="logos-marquee-item">Kapoor &amp; Sons</span>
-            <span className="logos-marquee-item">Patel Hardware</span>
-            <span className="logos-marquee-item">Iyer Textiles</span>
-            <span className="logos-marquee-item">Singh Agro</span>
-          </div>
-        </div>
-      </div>
       <section className="sec container-x" id="features">
         <div className="ch">
           <span className="pill"><i></i>Product</span>
