@@ -297,20 +297,20 @@ export default function ZobayMotionFooter({ onNavigate }: ZobayMotionFooterProps
         </div>
 
         {/* ================= BOTTOM BAR ================= */}
-        <div className="pt-8 border-t border-[#1e222a] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e7481] text-center sm:text-left">
+        <div className="pt-8 border-t border-[#1e222a] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B4C4E0] text-center sm:text-left">
           <div>© 2026 Zobay, a Fortune Techcorp company.</div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5 sm:gap-8">
-            <a href="/Terms" onClick={nav("Terms")} className="text-[#6e7481] hover:text-white transition-colors">
+            <a href="/Terms" onClick={nav("Terms")} className="text-[#B4C4E0] hover:text-white transition-colors">
               Terms of Service
             </a>
-            <a href="/Privacy" onClick={nav("Privacy")} className="text-[#6e7481] hover:text-white transition-colors">
+            <a href="/Privacy" onClick={nav("Privacy")} className="text-[#B4C4E0] hover:text-white transition-colors">
               Privacy Policy
             </a>
-            <a href="/Cookies" onClick={nav("Cookies")} className="text-[#6e7481] hover:text-white transition-colors">
+            <a href="/Cookies" onClick={nav("Cookies")} className="text-[#B4C4E0] hover:text-white transition-colors">
               Cookies
             </a>
-            <a href="/Refund" onClick={nav("Refund")} className="text-[#6e7481] hover:text-white transition-colors">
+            <a href="/Refund" onClick={nav("Refund")} className="text-[#B4C4E0] hover:text-white transition-colors">
               Refund Policy
             </a>
 

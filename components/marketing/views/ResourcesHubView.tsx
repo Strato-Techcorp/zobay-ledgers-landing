@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { appRoute } from "@/lib/appUrl";
 import {
   ArrowRight,
@@ -8,8 +9,9 @@ import {
   Files,
   ShieldCheck,
 } from "lucide-react";
-import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import PageInteractiveHero from "../PageInteractiveHero";
+
+const TerracottaCtaBanner = dynamic(() => import("../TerracottaCtaBanner"));
 
 interface ResourcesHubViewProps {
   onNavigate: (page: string, sec?: string) => void;

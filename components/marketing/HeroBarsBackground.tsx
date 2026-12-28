@@ -22,11 +22,11 @@ export function HeroBarsBackground() {
         }}
       >
         {/* Left descending bars */}
-        <div className="absolute bottom-0 left-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
+        <div className="absolute bottom-0 left-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full blur-[10px] sm:blur-[14px]">
           {LEFT_BARS.map((height, i) => (
             <div
               key={`l-${i}`}
-              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
+              className="w-8 sm:w-12 md:w-16 rounded-t-2xl"
               style={{
                 height,
                 background:
@@ -37,11 +37,11 @@ export function HeroBarsBackground() {
         </div>
 
         {/* Right ascending bars */}
-        <div className="absolute bottom-0 right-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full">
+        <div className="absolute bottom-0 right-0 flex items-end gap-2 sm:gap-3 px-2 sm:px-4 h-full blur-[10px] sm:blur-[14px]">
           {RIGHT_BARS.map((height, i) => (
             <div
               key={`r-${i}`}
-              className="w-8 sm:w-12 md:w-16 rounded-t-2xl blur-[10px] sm:blur-[14px]"
+              className="w-8 sm:w-12 md:w-16 rounded-t-2xl"
               style={{
                 height,
                 background:

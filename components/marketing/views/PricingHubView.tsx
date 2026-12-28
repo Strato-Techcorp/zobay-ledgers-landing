@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import AnimatedPricingCards from "../AnimatedPricingCards";
-import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import PageInteractiveHero from "../PageInteractiveHero";
+
+const TerracottaCtaBanner = dynamic(() => import("../TerracottaCtaBanner"));
 import { appRoute } from "@/lib/appUrl";
 
 interface PricingHubViewProps {

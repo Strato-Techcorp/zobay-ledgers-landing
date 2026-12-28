@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 
@@ -12,15 +12,34 @@ const REPORT_BARS = [38, 54, 46, 86, 64, 76];
 
 export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps) {
   const [pulseStep, setPulseStep] = useState(0);
+  const [inView, setInView] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const cardInitial = prefersReducedMotion ? false : { opacity: 0, y: 16 };
 
   useEffect(() => {
+    const el = gridRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || prefersReducedMotion) return;
     const id = setInterval(() => {
-      setPulseStep((prev) => (prev + 1) % 6);
+      if (!document.hidden) {
+        setPulseStep((prev) => (prev + 1) % 6);
+      }
     }, 1800);
     return () => clearInterval(id);
-  }, []);
+  }, [inView, prefersReducedMotion]);
 
   const showEInvoice = pulseStep >= 3;
 
@@ -32,7 +51,7 @@ export default function FeaturesBentoGrid({ onNavigate }: FeaturesBentoGridProps
   };
 
   return (
-    <div className="w-full space-y-5">
+    <div ref={gridRef} className="w-full space-y-5">
       {/* ================= ROW 1: 8 cols + 4 cols ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* 1. GST Invoicing (Wide 8-col card) */}

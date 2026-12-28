@@ -31,15 +31,34 @@ function StatusBar({ time }: { time: string }) {
 }
 
 export default function FeaturesSteps() {
-  // Same 100ms tick cycle (0..94) as the previous design
+  // Same 100ms tick cycle (0..94) as the previous design, paused when offscreen
   const [tick, setTick] = useState(0);
+  const [inView, setInView] = useState(false);
+  const wrapRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     const interval = setInterval(() => {
-      setTick((prev) => (prev + 1) % 95);
+      if (!document.hidden) {
+        setTick((prev) => (prev + 1) % 95);
+      }
     }, 100);
     return () => clearInterval(interval);
-  }, []);
+  }, [inView]);
 
   // --- Step 1 timing (ticks 0..28) ---
   const phoneChars = Math.min(FULL_PHONE.length, Math.max(0, Math.floor((tick - 1) * 1.4)));
@@ -78,7 +97,7 @@ export default function FeaturesSteps() {
     done ? "Done" : active ? "In progress" : `Step ${idx + 1}`;
 
   return (
-    <div className="fst-wrap">
+    <div ref={wrapRef} className="fst-wrap">
       <div className="fst-board">
         {/* STEP 1 */}
         <button
