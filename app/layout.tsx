@@ -7,6 +7,7 @@ const geist = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  preload: false,
 });
 
 const inter = InterFont({
@@ -22,6 +23,7 @@ const wordmarkFont = Bai_Jamjuree({
   weight: ["600", "700"],
   variable: "--font-wordmark",
   display: "swap",
+  preload: false,
 });
 
 const jakartaFont = Plus_Jakarta_Sans({

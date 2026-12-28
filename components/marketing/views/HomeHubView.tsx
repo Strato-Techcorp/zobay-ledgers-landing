@@ -923,7 +923,7 @@ export default function HomeView({ onNavigate, showToast }: HomeViewProps) {
       <section className="sec container-x">
         <div className="ch" style={{ textAlign: "center", marginBottom: "32px" }}>
           <span className="pill"><i></i>Reviews</span>
-          <h2 style={{ fontSize: "36px", fontWeight: "700", letterSpacing: "-0.03em", color: "#0F2B5E" }}>
+          <h2 style={{ fontSize: "clamp(26px, 6vw, 36px)", fontWeight: "700", letterSpacing: "-0.03em", color: "#0F2B5E" }}>
             Owners say it better.
           </h2>
           <p style={{ color: "#5B6B85", fontSize: "16px", maxWidth: "620px", margin: "10px auto 0" }}>

@@ -388,75 +388,95 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
     if (typeof IntersectionObserver === "undefined") return;
 
-    const viewportH = window.innerHeight || 800;
-    const isMobile = window.innerWidth < 768;
-    const revealY = isMobile ? 12 : 22;
-    const revealDuration = isMobile ? "420ms" : "600ms";
+    let observer: IntersectionObserver | null = null;
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    const revealBlocks = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "main .sec .ch, main .sec .sh, main .sec .cb, main .sec .gs, main .sec .tm, main .sec .faq, main .fs .fh, main .fs .cd.wide, main .fs .tm, main .fs .acc, main .fs .sky"
-      )
-    );
-    const cardGrids = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        "main .g2, main .g3, main .g4, main .st4, main .tlv, main .security-cards-row"
-      )
-    );
+    const setupReveals = () => {
+      const viewportH = window.innerHeight || 800;
+      const isMobile = window.innerWidth < 768;
+      const revealY = isMobile ? 12 : 22;
+      const revealDuration = isMobile ? "420ms" : "600ms";
 
-    // Batch all layout reads before any style writes to avoid forced reflows
-    const blocksBelowFold = revealBlocks.filter(
-      (el) => el.getBoundingClientRect().top > viewportH * 0.98
-    );
-    const gridsBelowFold = cardGrids.filter(
-      (grid) => grid.children.length > 0 && grid.getBoundingClientRect().top > viewportH * 0.98
-    );
+      const revealBlocks = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          "main .sec .ch, main .sec .sh, main .sec .cb, main .sec .gs, main .sec .tm, main .sec .faq, main .fs .fh, main .fs .cd.wide, main .fs .tm, main .fs .acc, main .fs .sky"
+        )
+      );
+      const cardGrids = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          "main .g2, main .g3, main .g4, main .st4, main .tlv, main .security-cards-row"
+        )
+      );
 
-    if (blocksBelowFold.length === 0 && gridsBelowFold.length === 0) return;
+      // Batch all layout reads before any style writes to avoid forced reflows
+      const blocksBelowFold = revealBlocks.filter(
+        (el) => el.getBoundingClientRect().top > viewportH * 0.98
+      );
+      const gridsBelowFold = cardGrids.filter(
+        (grid) => grid.children.length > 0 && grid.getBoundingClientRect().top > viewportH * 0.98
+      );
 
-    const gridSet = new Set<Element>(gridsBelowFold);
+      if (blocksBelowFold.length === 0 && gridsBelowFold.length === 0) return;
 
-    blocksBelowFold.forEach((el) => {
-      el.style.opacity = "0";
-      el.style.transform = `translate3d(0, ${revealY}px, 0)`;
-    });
-    gridsBelowFold.forEach((grid) => {
-      Array.from(grid.children).forEach((child) => {
-        const el = child as HTMLElement;
+      const gridSet = new Set<Element>(gridsBelowFold);
+
+      blocksBelowFold.forEach((el) => {
         el.style.opacity = "0";
         el.style.transform = `translate3d(0, ${revealY}px, 0)`;
       });
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = entry.target as HTMLElement;
-          observer.unobserve(target);
-
-          if (gridSet.has(target)) {
-            const staggerMs = isMobile ? 40 : 60;
-            Array.from(target.children).forEach((child, idx) => {
-              const el = child as HTMLElement;
-              el.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1) ${idx * staggerMs}ms, opacity ${revealDuration} ease-out ${idx * staggerMs}ms`;
-              el.style.opacity = "1";
-              el.style.transform = "translate3d(0, 0, 0)";
-            });
-          } else {
-            target.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1), opacity ${revealDuration} ease-out`;
-            target.style.opacity = "1";
-            target.style.transform = "translate3d(0, 0, 0)";
-          }
+      gridsBelowFold.forEach((grid) => {
+        Array.from(grid.children).forEach((child) => {
+          const el = child as HTMLElement;
+          el.style.opacity = "0";
+          el.style.transform = `translate3d(0, ${revealY}px, 0)`;
         });
-      },
-      { threshold: 0.02, rootMargin: "0px 0px -2% 0px" }
-    );
+      });
 
-    blocksBelowFold.forEach((el) => observer.observe(el));
-    gridsBelowFold.forEach((grid) => observer.observe(grid));
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target as HTMLElement;
+            observer?.unobserve(target);
 
-    return () => observer.disconnect();
+            if (gridSet.has(target)) {
+              const staggerMs = isMobile ? 40 : 60;
+              Array.from(target.children).forEach((child, idx) => {
+                const el = child as HTMLElement;
+                el.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1) ${idx * staggerMs}ms, opacity ${revealDuration} ease-out ${idx * staggerMs}ms`;
+                el.style.opacity = "1";
+                el.style.transform = "translate3d(0, 0, 0)";
+              });
+            } else {
+              target.style.transition = `transform ${revealDuration} cubic-bezier(0.22, 1, 0.36, 1), opacity ${revealDuration} ease-out`;
+              target.style.opacity = "1";
+              target.style.transform = "translate3d(0, 0, 0)";
+            }
+          });
+        },
+        { threshold: 0.02, rootMargin: "0px 0px -2% 0px" }
+      );
+
+      blocksBelowFold.forEach((el) => observer?.observe(el));
+      gridsBelowFold.forEach((grid) => observer?.observe(grid));
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(setupReveals, { timeout: 200 });
+    } else {
+      timeoutId = setTimeout(setupReveals, 120);
+    }
+
+    return () => {
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+      observer?.disconnect();
+    };
   }, [currentPage]);
 
   // Global click delegator for links, modals, interactive solutions, pricing, etc.
@@ -713,11 +733,12 @@ export default function ZobayLanding({ initialPage = "Home", initialSec = "" }: 
     return () => document.removeEventListener("submit", onFormSubmit as any);
   }, []);
 
-  // Escape key closes modal
+  // Escape key closes modal and mobile menu
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         closeModal();
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);

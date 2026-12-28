@@ -4,19 +4,19 @@ import React from "react";
 import {
   ArrowRight,
   Bell,
+  Check,
+  ChevronDown,
   Clock,
   Download,
   FileText,
   Home,
-  LayoutGrid,
   MonitorSmartphone,
+  Package,
   Plus,
   Receipt,
   RefreshCw,
-  User,
+  TrendingUp,
   Users,
-  Wallet,
-  BarChart3,
 } from "lucide-react";
 import { appRoute } from "@/lib/appUrl";
 import ZobayLogo from "./ZobayLogo";
@@ -163,147 +163,145 @@ export default function AnywhereAccessSection() {
             <div className="abk-base" />
 
             <div className="abk-phone">
-              <div className="abk-pscreen">
+              <div className="abk-pscreen abk-pscreen-light">
                 <div className="abk-notch" />
-                <div className="abk-ptop">
-                  <div className="abk-sbar">
-                    9:41
-                    <span className="abk-si">
-                      <svg viewBox="0 0 16 12">
-                        <rect x="0" y="8" width="3" height="4" rx="1" />
-                        <rect x="4.5" y="5" width="3" height="7" rx="1" />
-                        <rect x="9" y="2" width="3" height="10" rx="1" />
-                      </svg>
-                      <svg viewBox="0 0 16 12">
-                        <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z" />
-                      </svg>
-                      <svg viewBox="0 0 24 12">
-                        <rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" />
-                        <rect x="2.5" y="2.5" width="14" height="7" rx="1.5" />
-                        <rect x="21.5" y="4" width="2" height="4" rx="1" />
-                      </svg>
-                    </span>
-                  </div>
+                <div className="abk-sbar abk-sbar-light">
+                  9:41
+                  <span className="abk-si">
+                    <svg viewBox="0 0 16 12">
+                      <rect x="0" y="8" width="3" height="4" rx="1" />
+                      <rect x="4.5" y="5" width="3" height="7" rx="1" />
+                      <rect x="9" y="2" width="3" height="10" rx="1" />
+                    </svg>
+                    <svg viewBox="0 0 16 12">
+                      <path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z" />
+                    </svg>
+                    <svg viewBox="0 0 24 12">
+                      <rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" />
+                      <rect x="2.5" y="2.5" width="14" height="7" rx="1.5" />
+                      <rect x="21.5" y="4" width="2" height="4" rx="1" />
+                    </svg>
+                  </span>
+                </div>
 
-                  <div className="abk-ahead">
-                    <span className="abk-av">ST</span>
+                <div className="abk-phead">
+                  <div className="abk-phead-brand">
+                    <img src="/icon.svg" alt="" width={18} height={18} className="abk-phead-logo" />
                     <span>
-                      <small>Good morning</small>
-                      <b>Sample Traders</b>
-                    </span>
-                    <span className="abk-bell">
-                      <Bell size={13} strokeWidth={2} />
-                      <i />
+                      <b>Zobay Ledgers</b>
+                      <small>Mehta Trading Co. <ChevronDown size={7} strokeWidth={2.5} className="inline" /></small>
                     </span>
                   </div>
+                  <span className="abk-pbell">
+                    <Bell size={12} strokeWidth={2} />
+                    <i />
+                  </span>
+                </div>
 
-                  <div className="abk-bal">
-                    <small>Net receivable</small>
-                    <div className="abk-big">₹86,300</div>
-                    <div className="abk-split">
-                      <span>
-                        To collect
-                        <b>₹1,24,500</b>
-                      </span>
-                      <span>
-                        To pay
-                        <b>₹38,200</b>
-                      </span>
+                <div className="abk-pov-head">
+                  <div>
+                    <b>Business overview</b>
+                    <small>September 2026</small>
+                  </div>
+                  <span className="abk-psep">
+                    Sep <ChevronDown size={8} strokeWidth={2.2} />
+                  </span>
+                </div>
+
+                <div className="abk-pcard-navy">
+                  <div className="abk-pcard-top">
+                    <div>
+                      <small>Outstanding invoices</small>
+                      <div className="abk-pcard-val">₹84,250</div>
                     </div>
+                    <span className="abk-pcard-ico">
+                      <FileText size={11} strokeWidth={2} />
+                    </span>
+                  </div>
+                  <div className="abk-pcard-foot">5 unpaid invoices</div>
+                </div>
+
+                <div className="abk-pmetrics">
+                  <div className="abk-pmetric">
+                    <div className="abk-pmetric-top">
+                      <span>Collected</span>
+                      <TrendingUp size={10} strokeWidth={2.2} className="text-[#16845B]" />
+                    </div>
+                    <b>₹1,42,800</b>
+                  </div>
+                  <div className="abk-pmetric">
+                    <div className="abk-pmetric-top">
+                      <span>GST payable</span>
+                      <Receipt size={10} strokeWidth={2} className="text-[#D4553F]" />
+                    </div>
+                    <b>₹12,860</b>
                   </div>
                 </div>
 
-                <div className="abk-quick">
-                  <span>
-                    <em>
-                      <FileText size={14} strokeWidth={2} />
-                    </em>
-                    Invoice
-                  </span>
-                  <span>
-                    <em>
-                      <Wallet size={14} strokeWidth={2} />
-                    </em>
-                    Receive
-                  </span>
-                  <span>
-                    <em>
-                      <Receipt size={14} strokeWidth={2} />
-                    </em>
-                    Expense
-                  </span>
-                  <span>
-                    <em>
-                      <User size={14} strokeWidth={2} />
-                    </em>
-                    Party
-                  </span>
+                <div className="abk-psec abk-psec-act">
+                  Recent activity
+                  <span className="abk-psec-view">View all →</span>
                 </div>
 
-                <div className="abk-psec">
-                  Recent invoices
-                  <span className="abk-psec-link">See all</span>
-                </div>
-
-                <div className="abk-txns">
-                  <div className="abk-txn">
-                    <span className="abk-ta">ST</span>
+                <div className="abk-ptxns">
+                  <div className="abk-ptxn">
+                    <span className="abk-ptxn-ico green">
+                      <Check size={10} strokeWidth={2.5} />
+                    </span>
                     <span className="abk-tn">
-                      <b>Sample Traders</b>
-                      <small>INV-0042 · Today</small>
+                      <b>Patel Hardware</b>
+                      <small>INV-1048 · Paid</small>
                     </span>
-                    <span className="abk-tr">
-                      <b>₹56,640</b>
-                      <i className="abk-st paid">Paid</i>
-                    </span>
+                    <span className="abk-ptxn-amt green">+₹24,500</span>
                   </div>
 
-                  <div className="abk-txn">
-                    <span className="abk-ta">DE</span>
+                  <div className="abk-ptxn">
+                    <span className="abk-ptxn-ico red">
+                      <Receipt size={10} strokeWidth={2} />
+                    </span>
                     <span className="abk-tn">
-                      <b>Demo Enterprises</b>
-                      <small>INV-0041 · 2d ago</small>
+                      <b>Kiran Electricals</b>
+                      <small>INV-1049 · Sent</small>
                     </span>
-                    <span className="abk-tr">
-                      <b>₹21,240</b>
-                      <i className="abk-st due">Due soon</i>
-                    </span>
+                    <span className="abk-ptxn-amt">₹18,400</span>
                   </div>
 
-                  <div className="abk-txn">
-                    <span className="abk-ta">TI</span>
+                  <div className="abk-ptxn">
+                    <span className="abk-ptxn-ico amber">
+                      <Clock size={10} strokeWidth={2} />
+                    </span>
                     <span className="abk-tn">
-                      <b>Test Industries</b>
-                      <small>INV-0038 · 9d ago</small>
+                      <b>Omkar Supplies</b>
+                      <small>INV-1036 · Overdue</small>
                     </span>
-                    <span className="abk-tr">
-                      <b>₹42,480</b>
-                      <i className="abk-st over">Overdue</i>
-                    </span>
+                    <span className="abk-ptxn-amt">₹18,400</span>
                   </div>
                 </div>
 
-                <div className="abk-tabbar">
+                <div className="abk-ptabbar">
                   <span className="on">
-                    <Home size={14} strokeWidth={2} />
+                    <em className="abk-ptab-pill">
+                      <Home size={11} strokeWidth={2.2} />
+                    </em>
                     Home
                   </span>
                   <span>
-                    <FileText size={14} strokeWidth={2} />
-                    Bills
+                    <FileText size={11} strokeWidth={1.9} />
+                    Invoices
                   </span>
-                  <span className="abk-fab-wrap">
-                    <em className="abk-fab">
-                      <Plus size={16} strokeWidth={2.6} />
+                  <span>
+                    <em className="abk-ptab-new">
+                      <Plus size={12} strokeWidth={2.5} />
                     </em>
+                    <b>New</b>
                   </span>
                   <span>
-                    <BarChart3 size={14} strokeWidth={2} />
-                    Reports
+                    <Package size={11} strokeWidth={1.9} />
+                    Inventory
                   </span>
                   <span>
-                    <LayoutGrid size={14} strokeWidth={2} />
-                    More
+                    <Users size={11} strokeWidth={1.9} />
+                    Parties
                   </span>
                 </div>
                 <div className="abk-home-ind" />

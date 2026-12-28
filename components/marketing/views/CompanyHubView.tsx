@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { Mail, Phone, MapPin, Clock, CheckCircle2, Eye, Users } from "lucide-react";
-import TerracottaCtaBanner from "../TerracottaCtaBanner";
 import PageInteractiveHero from "../PageInteractiveHero";
+
+const TerracottaCtaBanner = dynamic(() => import("../TerracottaCtaBanner"));
 
 interface CompanyHubViewProps {
   onNavigate: (page: string, sec?: string) => void;

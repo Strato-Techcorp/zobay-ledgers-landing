@@ -11,7 +11,7 @@ export function ProductInteractiveHero() {
       <div className="container-x relative z-10 py-8 md:py-10 text-center flex flex-col items-center">
         {/* Exact original Heading in One Line, No Shadow */}
         <h1
-          className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] sm:whitespace-nowrap select-none"
+          className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.14] md:whitespace-nowrap select-none"
           style={{ letterSpacing: "-0.035em", textShadow: "none" }}
         >
           One app. Your whole business.

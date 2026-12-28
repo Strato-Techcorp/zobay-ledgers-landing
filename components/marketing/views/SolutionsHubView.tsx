@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import PageInteractiveHero from "../PageInteractiveHero";
-import TerracottaCtaBanner from "../TerracottaCtaBanner";
+
+const TerracottaCtaBanner = dynamic(() => import("../TerracottaCtaBanner"));
 
 interface SolutionsHubViewProps {
   onNavigate: (page: string, sec?: string) => void;
