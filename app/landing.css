@@ -1141,7 +1141,7 @@ html {
 
   /* Cards */
   .cd {
-    background: linear-gradient(180deg, #ffffff 0%, #F5F8FC 100%);
+    background: #F5F8FC;
     border: 1px solid #D5DEEC;
     border-radius: 20px;
     padding: 24px;
@@ -1154,25 +1154,11 @@ html {
       background-color 0.3s ease;
   }
 
-  .cd::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(260px circle at 15% 0%, rgba(45, 212, 160, 0.07), transparent 70%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-
-  .cd:hover::before {
-    opacity: 1;
-  }
-
   a.cd:hover,
   .cd.h:hover {
     transform: translateY(-4px);
     border-color: #B4C4E0;
-    box-shadow: 0 16px 34px -10px rgba(10, 38, 69, 0.09), 0 4px 12px rgba(45, 212, 160, 0.06);
+    box-shadow: 0 16px 34px -10px rgba(10, 38, 69, 0.09);
   }
 
   .cd.wide {
@@ -1572,12 +1558,12 @@ html {
   }
 
   .lr.on {
-    background: #1A8A9E;
-    color: #fff;
+    background: rgba(10, 38, 69, 0.06);
+    color: #0F2B5E;
   }
 
   .lr.on span {
-    color: rgba(255, 255, 255, 0.8);
+    color: #5B6B85;
   }
 
   .lr span {
@@ -1599,7 +1585,7 @@ html {
   }
 
   .lr.on p {
-    color: rgba(255, 255, 255, 0.88);
+    color: #5B6B85;
   }
 
   .lr-arrow {
@@ -1618,13 +1604,13 @@ html {
   }
 
   .lr.on .lr-arrow {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
+    background: #fff;
+    color: #0F2B5E;
   }
 
   .lr-arrow:hover {
-    background: #1A8A9E !important;
-    color: #fff !important;
+    background: rgba(10, 38, 69, 0.12) !important;
+    color: #0F2B5E !important;
     transform: translateX(3px) scale(1.06);
   }
 
