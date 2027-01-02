@@ -45,6 +45,8 @@ export default function HomeHeroBento() {
             alt="Zobay Ledgers mobile app"
             width={1089}
             height={1120}
+            loading="eager"
+            decoding="async"
             fetchPriority="high"
             className="h-auto w-full max-w-[640px]"
           />

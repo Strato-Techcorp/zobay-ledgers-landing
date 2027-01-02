@@ -31,6 +31,7 @@ const jakartaFont = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
   variable: "--font-jakarta",
   display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -38,7 +39,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://zobay-ledgers-landing.vercel.app"
+).replace(/\/+$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Zobay Ledgers — Modern Billing, GST & Accounting for Indian Businesses",
   description:
     "Create invoices in seconds, not hours. Billing, GST, e-way bills, e-invoicing, inventory, and accounting with Zobay Ledgers.",
@@ -47,6 +53,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={cn(inter.variable, geist.variable, wordmarkFont.variable, jakartaFont.variable)}>
+      <head>
+        <link rel="preload" as="image" href="/images/heroSection.svg?v=8" fetchPriority="high" />
+      </head>
       <body>{children}</body>
     </html>
   );

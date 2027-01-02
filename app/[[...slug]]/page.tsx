@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ZobayLanding from "@/components/marketing/ZobayLanding";
 
@@ -40,6 +41,21 @@ const VALID_PAGES = new Set([
   "partners",
   "security",
 ]);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const canonicalPath = slug && slug.length > 0 ? `/${slug.join("/")}` : "/";
+
+  return {
+    alternates: {
+      canonical: canonicalPath,
+    },
+  };
+}
 
 export default async function LandingPage({
   params,

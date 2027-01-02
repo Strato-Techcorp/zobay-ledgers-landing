@@ -5,9 +5,16 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import HomeHeroBento from "../HomeHeroBento";
-import TrustSecuritySection from "../TrustSecuritySection";
-import AnywhereAccessSection from "../AnywhereAccessSection";
 import { appRoute } from "@/lib/appUrl";
+
+const TrustSecuritySection = dynamic(() => import("../TrustSecuritySection"), {
+  ssr: false,
+  loading: () => <div style={{ minHeight: "480px" }} aria-hidden="true" />,
+});
+const AnywhereAccessSection = dynamic(() => import("../AnywhereAccessSection"), {
+  ssr: false,
+  loading: () => <div style={{ minHeight: "480px" }} aria-hidden="true" />,
+});
 
 const FeaturesBentoGrid = dynamic(() => import("../FeaturesBentoGrid"), {
   ssr: false,
