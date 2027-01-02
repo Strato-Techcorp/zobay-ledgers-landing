@@ -186,7 +186,7 @@ export default function AnywhereAccessSection() {
 
                 <div className="abk-phead">
                   <div className="abk-phead-brand">
-                    <img src="/icon.svg" alt="" width={18} height={18} className="abk-phead-logo" />
+                    <img src="/icon.svg" alt="Zobay Ledgers" width={18} height={18} className="abk-phead-logo" />
                     <span>
                       <b>Zobay Ledgers</b>
                       <small>Mehta Trading Co. <ChevronDown size={7} strokeWidth={2.5} className="inline" /></small>
